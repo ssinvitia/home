@@ -4,14 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SS Invitia — Digital Wedding Invitation Platform</title>
-  <meta name="description" content="Platform Undangan Pernikahan Digital Berkelas dengan Desain Eksklusif, Animasi Interaktif, RSVP Realtime, dan Amplop Digital." />
+  <meta name="description" content="Platform Undangan Pernikahan Digital Berkelas dengan Desain Eksklusif, Visual Template Builder, Animasi Interaktif, RSVP Realtime, dan Amplop Digital." />
 
-  <!-- Preconnect untuk loading font & CDN super cepat -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Great+Vibes&family=Montserrat:wght@500;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Tailwind CSS & React Production (Tanpa Babel compiler agar loading instan) -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
   <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
@@ -56,7 +54,6 @@
 <body class="bg-[#F0F9FF] text-slate-900 antialiased">
   <div id="root"></div>
 
-  <!-- Firebase Modular SDK (Authentication + Cloud Firestore 100% Gratis Spark Plan) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, signInWithEmailAndPassword, signInAnonymously, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -88,11 +85,8 @@
 
   <script>
     const e = React.createElement;
-    const { useState, useEffect, useMemo, useRef } = React;
+    const { useState, useEffect, useRef } = React;
 
-    // =========================================================================
-    // DATA KONFIGURASI & TEMPLATE KATALOG
-    // =========================================================================
     const DEFAULT_SETTINGS = {
       brandName: "SS Invitia",
       tagline: "Digital Wedding Invitation",
@@ -104,7 +98,7 @@
       whatsappText: "Halo SS Invitia, saya tertarik membuat undangan pernikahan digital.",
       heroHeadline: "Abadikan Momen Suci dalam Undangan Digital Berkelas",
       heroSubheadline: "Desain eksklusif, animasi memukau, fitur lengkap mulai dari RSVP otomatis, amplop digital, hingga galeri sinematik. Siap dibagikan dalam hitungan jam.",
-      heroBadge: "✨ Platform Undangan Digital #1 di Indonesia",
+      heroBadge: "Platform Undangan Digital Eksklusif",
       footerText: "© 2026 SS Invitia Digital Wedding. Hak Cipta Dilindungi.",
       instagram: "@ssinvitia.id",
       advantages: [
@@ -123,6 +117,36 @@
       ]
     };
 
+    const COLOR_PALETTES = [
+      { name: 'Soft Sky & Baby Blue', bg: '#F0F9FF', surface: '#E0F2FE', text: '#0F172A', accent: '#0284C7', darkSectionBg: '#0C4A6E', darkSectionText: '#F0F9FF' },
+      { name: 'Royal Gold & Ivory', bg: '#FDFBF7', surface: '#F7F1E5', text: '#2C241E', accent: '#B8860B', darkSectionBg: '#2C241E', darkSectionText: '#FDFBF7' },
+      { name: 'Sage & Cream Botanical', bg: '#F4F7F4', surface: '#EAF0EA', text: '#223325', accent: '#4D7354', darkSectionBg: '#1E2E21', darkSectionText: '#F4F7F4' },
+      { name: 'Burgundy & Champagne', bg: '#FAF3F3', surface: '#F3E4E6', text: '#3B181E', accent: '#80182A', darkSectionBg: '#3B1219', darkSectionText: '#FAF3F3' },
+      { name: 'Midnight Starlight Noir', bg: '#12141A', surface: '#1B1E26', text: '#F5F0E6', accent: '#D4AF37', darkSectionBg: '#090A0D', darkSectionText: '#F5F0E6' },
+      { name: 'Dusty Rose & Pearl', bg: '#FDF7F8', surface: '#F5E6E9', text: '#422B30', accent: '#C47D8A', darkSectionBg: '#3B2328', darkSectionText: '#FDF7F8' }
+    ];
+
+    const FONT_OPTIONS = [
+      { label: 'Cormorant Garamond (Luxury Serif)', value: "'Cormorant Garamond', Georgia, serif" },
+      { label: 'Playfair Display (Editorial Serif)', value: "'Playfair Display', Georgia, serif" },
+      { label: 'Cinzel (Royal Display)', value: "'Cinzel', serif" },
+      { label: 'Montserrat (Modern Clean)', value: "'Montserrat', sans-serif" },
+      { label: 'Plus Jakarta Sans', value: "'Plus Jakarta Sans', sans-serif" }
+    ];
+
+    const DEFAULT_SECTIONS = [
+      { id: 'hero', label: 'Hero Utama', visible: true },
+      { id: 'quote', label: 'Kutipan & Doa', visible: true },
+      { id: 'couple', label: 'Profil Mempelai', visible: true },
+      { id: 'countdown', label: 'Hitung Mundur', visible: true },
+      { id: 'events', label: 'Detail Akad & Resepsi', visible: true },
+      { id: 'story', label: 'Love Story Timeline', visible: true },
+      { id: 'gallery', label: 'Galeri Foto', visible: true },
+      { id: 'gift', label: 'Amplop Digital', visible: true },
+      { id: 'rsvp', label: 'RSVP & Buku Tamu', visible: true },
+      { id: 'closing', label: 'Penutup', visible: true }
+    ];
+
     const INITIAL_PRODUCTS = [
       {
         id: 'prod-royal-gold-01', name: 'Royal Gold Arch 01', slug: 'royal-gold-arch-01',
@@ -136,7 +160,7 @@
           headingFont: "'Cormorant Garamond', Georgia, serif", scriptFont: "'Great Vibes', cursive",
           specialEffect: 'petals', ornamentStyle: 'royal-flourish', photoFrame: 'arch', bgPattern: 'none',
           photoAnimation: 'zoom-in', textAnimation: 'fade-up', ornamentAnimation: 'sway', hidePhotos: false,
-          darkSectionBg: '#2C241E', darkSectionText: '#FDFBF7'
+          darkSectionBg: '#2C241E', darkSectionText: '#FDFBF7', sections: DEFAULT_SECTIONS
         }
       },
       {
@@ -151,7 +175,7 @@
           headingFont: "'Playfair Display', Georgia, serif", scriptFont: "'Great Vibes', cursive",
           specialEffect: 'sparkles', ornamentStyle: 'floral-vine', photoFrame: 'oval', bgPattern: 'dots',
           photoAnimation: 'zoom-in', textAnimation: 'fade-up', ornamentAnimation: 'sway', hidePhotos: false,
-          darkSectionBg: '#1E2E21', darkSectionText: '#F4F7F4'
+          darkSectionBg: '#1E2E21', darkSectionText: '#F4F7F4', sections: DEFAULT_SECTIONS
         }
       },
       {
@@ -166,7 +190,7 @@
           headingFont: "'Cinzel', serif", scriptFont: "'Great Vibes', cursive",
           specialEffect: 'fireflies', ornamentStyle: 'islamic-star', photoFrame: 'none', bgPattern: 'grid',
           photoAnimation: 'blur-in', textAnimation: 'fade-up', ornamentAnimation: 'sway', hidePhotos: true,
-          darkSectionBg: '#241E17', darkSectionText: '#FAF7F0'
+          darkSectionBg: '#241E17', darkSectionText: '#FAF7F0', sections: DEFAULT_SECTIONS
         }
       },
       {
@@ -181,7 +205,7 @@
           headingFont: "'Montserrat', sans-serif", scriptFont: "'Great Vibes', cursive",
           specialEffect: 'butterflies', ornamentStyle: 'minimal-diamond', photoFrame: 'rounded', bgPattern: 'none',
           photoAnimation: 'slide-left', textAnimation: 'fade-up', ornamentAnimation: 'sway', hidePhotos: false,
-          darkSectionBg: '#0C4A6E', darkSectionText: '#F0F9FF'
+          darkSectionBg: '#0C4A6E', darkSectionText: '#F0F9FF', sections: DEFAULT_SECTIONS
         }
       },
       {
@@ -196,7 +220,7 @@
           headingFont: "'Cinzel', serif", scriptFont: "'Great Vibes', cursive",
           specialEffect: 'petals', ornamentStyle: 'royal-flourish', photoFrame: 'circle', bgPattern: 'dots',
           photoAnimation: 'zoom-in', textAnimation: 'fade-up', ornamentAnimation: 'sway', hidePhotos: false,
-          darkSectionBg: '#3B1219', darkSectionText: '#FAF3F3'
+          darkSectionBg: '#3B1219', darkSectionText: '#FAF3F3', sections: DEFAULT_SECTIONS
         }
       },
       {
@@ -211,7 +235,7 @@
           headingFont: "'Playfair Display', Georgia, serif", scriptFont: "'Great Vibes', cursive",
           specialEffect: 'snow', ornamentStyle: 'minimal-diamond', photoFrame: 'circle', bgPattern: 'grid',
           photoAnimation: 'blur-in', textAnimation: 'fade-up', ornamentAnimation: 'sway', hidePhotos: false,
-          darkSectionBg: '#090A0D', darkSectionText: '#F5F0E6'
+          darkSectionBg: '#090A0D', darkSectionText: '#F5F0E6', sections: DEFAULT_SECTIONS
         }
       }
     ];
@@ -248,9 +272,6 @@
       theme: INITIAL_PRODUCTS[0].theme
     };
 
-    // =========================================================================
-    // ORNAMEN & PARTIKEL SVG RINGAN
-    // =========================================================================
     function LuxuryOrnament({ color = "#B8860B", style = "royal-flourish", className = "w-32 h-8" }) {
       if (style === 'floral-vine') {
         return e('svg', { viewBox: '0 0 200 40', fill: 'none', className },
@@ -282,11 +303,11 @@
       );
     }
 
-    function FallingEffectOverlay({ type }) {
+    function FallingEffectOverlay({ type, contained = false }) {
       if (!type || type === 'none') return null;
       const items = Array.from({ length: 12 });
       const isFloatUp = type === 'butterflies' || type === 'fireflies';
-      return e('div', { className: 'pointer-events-none fixed inset-0 overflow-hidden z-20' },
+      return e('div', { className: `pointer-events-none ${contained ? 'absolute' : 'fixed'} inset-0 overflow-hidden z-20` },
         items.map((_, i) => e('div', {
           key: i,
           className: `absolute ${isFloatUp ? '-bottom-6 animate-float-up' : '-top-6 animate-fall'} opacity-75`,
@@ -301,10 +322,11 @@
       );
     }
 
-    function ScrollAnimate({ animation = 'fade-up', delay = 0, className = '', children }) {
-      const [inView, setInView] = useState(false);
+    function ScrollAnimate({ animation = 'fade-up', delay = 0, forceVisible = false, className = '', children }) {
+      const [inView, setInView] = useState(forceVisible);
       const ref = useRef(null);
       useEffect(() => {
+        if (forceVisible) { setInView(true); return; }
         const el = ref.current;
         if (!el || typeof IntersectionObserver === 'undefined') { setInView(true); return; }
         const obs = new IntersectionObserver(([entry]) => {
@@ -312,7 +334,7 @@
         }, { threshold: 0.1 });
         obs.observe(el);
         return () => obs.disconnect();
-      }, []);
+      }, [forceVisible]);
       const animClass = inView && animation !== 'none' ? `anim-${animation}` : '';
       return e('div', {
         ref,
@@ -321,14 +343,11 @@
       }, children);
     }
 
-    // =========================================================================
-    // KOMPONEN HALAMAN UNDANGAN DIGITAL LENGKAP
-    // =========================================================================
-    function InvitationView({ data, themeConfig, guestName = "Tamu Undangan", onBack }) {
-      const [opened, setOpened] = useState(false);
+    function InvitationView({ data, themeConfig, guestName = "Tamu Undangan", isBuilderPreview = false, onBack }) {
+      const [opened, setOpened] = useState(isBuilderPreview);
       const [playing, setPlaying] = useState(false);
       const [copiedIdx, setCopiedIdx] = useState(null);
-      const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+      const [timeLeft, setTimeLeft] = useState({ days: 14, hours: 8, minutes: 32, seconds: 45 });
       const [rsvpList, setRsvpList] = useState([
         { id: 1, name: 'Bapak Dr. Hendra & Keluarga', attendance: 'Hadir', guests: 2, message: 'Selamat menempuh hidup baru Habib & Adiba! Semoga menjadi keluarga sakinah mawaddah warahmah.' },
         { id: 2, name: 'dr. Nabila Putri', attendance: 'Hadir', guests: 1, message: 'MasyaAllah tabarakallah, lancar sampai hari H ya Adiba sayang!' }
@@ -338,9 +357,17 @@
       const audioRef = useRef(null);
 
       const theme = { ...INITIAL_PRODUCTS[0].theme, ...(themeConfig || data.theme || {}) };
+      const sections = theme.sections || DEFAULT_SECTIONS;
+      const isSectionVisible = (id) => {
+        const found = sections.find(s => s.id === id);
+        return found ? found.visible : true;
+      };
       const isNoPhoto = theme.hidePhotos || theme.photoFrame === 'none';
 
-      useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' }); }, []);
+      useEffect(() => {
+        if (isBuilderPreview) setOpened(true);
+        else window.scrollTo({ top: 0, behavior: 'instant' });
+      }, [isBuilderPreview]);
 
       useEffect(() => {
         const target = new Date(`${data.events?.akadDate || '2026-12-20'}T08:00:00`).getTime();
@@ -363,9 +390,7 @@
       const handleOpen = () => {
         setOpened(true);
         window.scrollTo({ top: 0, behavior: 'instant' });
-        if (audioRef.current) {
-          audioRef.current.play().then(() => setPlaying(true)).catch(() => {});
-        }
+        if (audioRef.current) audioRef.current.play().then(() => setPlaying(true)).catch(() => {});
       };
 
       const toggleAudio = () => {
@@ -401,14 +426,14 @@
       const coupleFrame = theme.photoFrame === 'circle' ? 'w-36 h-36 rounded-full' : theme.photoFrame === 'oval' ? 'w-32 h-44 rounded-[50%]' : theme.photoFrame === 'rounded' ? 'w-36 h-40 rounded-3xl' : 'w-32 h-44 rounded-t-full';
       const patternBg = theme.bgPattern === 'dots' ? { backgroundImage: `radial-gradient(${theme.accent}22 1px, transparent 1px)`, backgroundSize: '18px 18px' } : theme.bgPattern === 'grid' ? { backgroundImage: `linear-gradient(to right, ${theme.accent}14 1px, transparent 1px), linear-gradient(to bottom, ${theme.accent}14 1px, transparent 1px)`, backgroundSize: '24px 24px' } : {};
 
-      return e('div', { className: 'min-h-screen relative overflow-x-hidden', style: { backgroundColor: theme.bg, color: theme.text, ...patternBg } },
+      return e('div', { className: 'min-h-full relative overflow-x-hidden', style: { backgroundColor: theme.bg, color: theme.text, ...patternBg } },
         e('audio', { ref: audioRef, src: data.content?.musicUrl, loop: true }),
-        opened && e(FallingEffectOverlay, { type: theme.specialEffect }),
+        opened && e(FallingEffectOverlay, { type: theme.specialEffect, contained: isBuilderPreview }),
         onBack && e('button', { onClick: onBack, className: 'fixed top-4 left-4 z-50 px-4 py-2 rounded-full bg-slate-900/90 text-white text-xs font-semibold shadow-lg backdrop-blur-md border border-white/15' }, '← Kembali ke Katalog'),
-        opened && e('button', { onClick: toggleAudio, className: 'fixed bottom-5 right-5 z-40 w-11 h-11 rounded-full shadow-xl flex items-center justify-center text-white text-sm font-bold', style: { backgroundColor: theme.accent } }, playing ? '🔊' : '🔇'),
+        opened && !isBuilderPreview && e('button', { onClick: toggleAudio, title: playing ? 'Matikan Musik' : 'Putar Musik', className: 'fixed bottom-5 right-5 z-40 px-3.5 py-2.5 rounded-full shadow-xl flex items-center justify-center text-white text-xs font-semibold tracking-wider uppercase', style: { backgroundColor: theme.accent } }, playing ? 'Musik: On' : 'Musik: Off'),
 
         // COVER PEMBUKA
-        !opened && e('div', {
+        !opened && !isBuilderPreview && e('div', {
           className: 'fixed inset-0 z-40 flex items-center justify-center p-6 text-center text-white',
           style: {
             backgroundColor: '#161310',
@@ -424,57 +449,54 @@
               e('p', { className: 'text-xs text-white/75' }, 'Kepada Yth. Bapak/Ibu/Saudara/i:'),
               e('p', { className: 'text-lg font-bold mt-1 text-white' }, guestName)
             ),
-            e('button', { onClick: handleOpen, className: 'w-full py-3.5 rounded-full font-semibold text-sm text-white shadow-lg transition hover:scale-105', style: { backgroundColor: theme.accent } }, '✨ Buka Undangan')
+            e('button', { onClick: handleOpen, className: 'w-full py-3.5 rounded-full font-semibold text-sm tracking-wider uppercase text-white shadow-lg transition hover:scale-105', style: { backgroundColor: theme.accent } }, 'Buka Undangan')
           )
         ),
 
         // KONTEN LENGKAP UNDANGAN
         e('div', { className: 'max-w-xl mx-auto shadow-2xl min-h-screen relative' },
-          // HERO
-          e('section', { className: 'px-6 py-16 text-center' },
+          isSectionVisible('hero') && e('section', { className: 'px-6 py-16 text-center' },
             e('div', { className: 'p-6 pt-10 pb-8 border rounded-t-full relative', style: { borderColor: `${theme.accent}55` } },
-              e(ScrollAnimate, { animation: theme.textAnimation }, e('p', { className: 'text-xs uppercase tracking-[0.25em] opacity-75 mb-4' }, 'We Are Getting Married')),
+              e(ScrollAnimate, { animation: theme.textAnimation, forceVisible: isBuilderPreview }, e('p', { className: 'text-xs uppercase tracking-[0.25em] opacity-75 mb-4' }, 'We Are Getting Married')),
               isNoPhoto
-                ? e(ScrollAnimate, { animation: theme.photoAnimation, delay: 120 },
+                ? e(ScrollAnimate, { animation: theme.photoAnimation, delay: 120, forceVisible: isBuilderPreview },
                     e('div', { className: 'w-36 h-36 mx-auto rounded-full border-2 flex items-center justify-center mb-6', style: { borderColor: theme.accent, backgroundColor: `${theme.accent}14` } },
                       e('span', { className: 'text-4xl', style: { fontFamily: theme.scriptFont, color: theme.accent } }, `${data.groom?.nickName?.[0]} & ${data.bride?.nickName?.[0]}`)
                     )
                   )
-                : e(ScrollAnimate, { animation: theme.photoAnimation, delay: 120 },
+                : e(ScrollAnimate, { animation: theme.photoAnimation, delay: 120, forceVisible: isBuilderPreview },
                     e('div', { className: `${heroFrame} mx-auto overflow-hidden border-4 shadow-xl mb-6`, style: { borderColor: theme.accent } },
                       e('img', { src: data.content?.coverPhoto, alt: 'Couple', className: 'w-full h-full object-cover' })
                     )
                   ),
-              e(ScrollAnimate, { animation: theme.textAnimation, delay: 220 },
+              e(ScrollAnimate, { animation: theme.textAnimation, delay: 220, forceVisible: isBuilderPreview },
                 e('h2', { className: 'text-5xl mb-2', style: { fontFamily: theme.scriptFont, color: theme.accent } }, `${data.groom?.nickName} & ${data.bride?.nickName}`),
                 e('p', { className: 'text-xs uppercase tracking-widest opacity-80 mt-2' }, new Date(data.events?.akadDate || '2026-12-20').toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }))
               ),
-              e(ScrollAnimate, { animation: theme.ornamentAnimation, delay: 300 }, e(LuxuryOrnament, { color: theme.accent, style: theme.ornamentStyle, className: 'w-36 h-8 mx-auto mt-5' }))
+              e(ScrollAnimate, { animation: theme.ornamentAnimation, delay: 300, forceVisible: isBuilderPreview }, e(LuxuryOrnament, { color: theme.accent, style: theme.ornamentStyle, className: 'w-36 h-8 mx-auto mt-5' }))
             )
           ),
 
-          // KUTIPAN
-          e('section', { className: 'px-8 py-12 text-center', style: { backgroundColor: theme.surface } },
-            e(ScrollAnimate, { animation: theme.ornamentAnimation }, e(LuxuryOrnament, { color: theme.accent, style: theme.ornamentStyle, className: 'w-28 h-6 mx-auto mb-4' })),
-            e(ScrollAnimate, { animation: theme.textAnimation, delay: 150 },
+          isSectionVisible('quote') && e('section', { className: 'px-8 py-12 text-center', style: { backgroundColor: theme.surface } },
+            e(ScrollAnimate, { animation: theme.ornamentAnimation, forceVisible: isBuilderPreview }, e(LuxuryOrnament, { color: theme.accent, style: theme.ornamentStyle, className: 'w-28 h-6 mx-auto mb-4' })),
+            e(ScrollAnimate, { animation: theme.textAnimation, delay: 150, forceVisible: isBuilderPreview },
               e('p', { className: 'italic text-sm leading-relaxed mb-3 opacity-90', style: { fontFamily: theme.headingFont } }, data.content?.quote),
               e('p', { className: 'text-xs font-bold uppercase tracking-widest', style: { color: theme.accent } }, `— ${data.content?.quoteSource} —`)
             )
           ),
 
-          // PROFIL MEMPELAI
-          e('section', { className: 'px-6 py-16 text-center space-y-8' },
-            e(ScrollAnimate, { animation: theme.textAnimation },
+          isSectionVisible('couple') && e('section', { className: 'px-6 py-16 text-center space-y-8' },
+            e(ScrollAnimate, { animation: theme.textAnimation, forceVisible: isBuilderPreview },
               e('p', { className: 'text-xs uppercase tracking-[0.25em] mb-1', style: { color: theme.accent } }, 'Assalamu’alaikum Wr. Wb.'),
-              e('h3', { className: 'font-serif text-3xl font-bold' }, 'Mempelai Berbahagia')
+              e('h3', { className: 'font-serif text-3xl font-bold', style: { fontFamily: theme.headingFont } }, 'Mempelai Berbahagia')
             ),
             e('div', null,
-              !isNoPhoto && e(ScrollAnimate, { animation: theme.photoAnimation },
+              !isNoPhoto && e(ScrollAnimate, { animation: theme.photoAnimation, forceVisible: isBuilderPreview },
                 e('div', { className: `${coupleFrame} mx-auto overflow-hidden border-2 p-1 mb-4 shadow-md`, style: { borderColor: theme.accent } },
                   e('img', { src: data.groom?.photo, alt: data.groom?.nickName, className: `w-full h-full object-cover ${theme.photoFrame === 'arch' ? 'rounded-t-full' : theme.photoFrame === 'rounded' ? 'rounded-2xl' : 'rounded-full'}` })
                 )
               ),
-              e(ScrollAnimate, { animation: theme.textAnimation, delay: 150 },
+              e(ScrollAnimate, { animation: theme.textAnimation, delay: 150, forceVisible: isBuilderPreview },
                 e('h4', { className: 'text-3xl', style: { fontFamily: theme.scriptFont, color: theme.accent } }, data.groom?.fullName),
                 e('p', { className: 'text-xs opacity-80 mt-1' }, `${data.groom?.childOrder} dari pasangan`),
                 e('p', { className: 'text-sm font-medium mt-0.5' }, `${data.groom?.fatherName} & ${data.groom?.motherName}`)
@@ -482,12 +504,12 @@
             ),
             e('div', { className: 'text-3xl font-serif', style: { color: theme.accent } }, '&'),
             e('div', null,
-              !isNoPhoto && e(ScrollAnimate, { animation: theme.photoAnimation },
+              !isNoPhoto && e(ScrollAnimate, { animation: theme.photoAnimation, forceVisible: isBuilderPreview },
                 e('div', { className: `${coupleFrame} mx-auto overflow-hidden border-2 p-1 mb-4 shadow-md`, style: { borderColor: theme.accent } },
                   e('img', { src: data.bride?.photo, alt: data.bride?.nickName, className: `w-full h-full object-cover ${theme.photoFrame === 'arch' ? 'rounded-t-full' : theme.photoFrame === 'rounded' ? 'rounded-2xl' : 'rounded-full'}` })
                 )
               ),
-              e(ScrollAnimate, { animation: theme.textAnimation, delay: 150 },
+              e(ScrollAnimate, { animation: theme.textAnimation, delay: 150, forceVisible: isBuilderPreview },
                 e('h4', { className: 'text-3xl', style: { fontFamily: theme.scriptFont, color: theme.accent } }, data.bride?.fullName),
                 e('p', { className: 'text-xs opacity-80 mt-1' }, `${data.bride?.childOrder} dari pasangan`),
                 e('p', { className: 'text-sm font-medium mt-0.5' }, `${data.bride?.fatherName} & ${data.bride?.motherName}`)
@@ -495,10 +517,9 @@
             )
           ),
 
-          // COUNTDOWN
-          e('section', { className: 'px-6 py-12 text-center', style: { backgroundColor: theme.darkSectionBg, color: theme.darkSectionText } },
+          isSectionVisible('countdown') && e('section', { className: 'px-6 py-12 text-center', style: { backgroundColor: theme.darkSectionBg, color: theme.darkSectionText } },
             e('p', { className: 'text-xs uppercase tracking-[0.25em] mb-1 opacity-80' }, 'Menuju Hari Bahagia'),
-            e('h3', { className: 'font-serif text-3xl font-bold mb-6' }, 'Save The Date'),
+            e('h3', { className: 'font-serif text-3xl font-bold mb-6', style: { fontFamily: theme.headingFont } }, 'Save The Date'),
             e('div', { className: 'grid grid-cols-4 gap-3 max-w-sm mx-auto' },
               [{ label: 'Hari', val: timeLeft.days }, { label: 'Jam', val: timeLeft.hours }, { label: 'Menit', val: timeLeft.minutes }, { label: 'Detik', val: timeLeft.seconds }].map((it, i) =>
                 e('div', { key: i, className: 'rounded-2xl p-3 border border-white/15 bg-white/5' },
@@ -509,31 +530,29 @@
             )
           ),
 
-          // DETAIL ACARA
-          e('section', { className: 'px-6 py-16 text-center space-y-5' },
-            e('h3', { className: 'font-serif text-3xl font-bold mb-4' }, 'Rangkaian Acara'),
+          isSectionVisible('events') && e('section', { className: 'px-6 py-16 text-center space-y-5' },
+            e('h3', { className: 'font-serif text-3xl font-bold mb-4', style: { fontFamily: theme.headingFont } }, 'Rangkaian Acara'),
             [
               { title: 'Akad Nikah', date: data.events?.akadDate, time: data.events?.akadTime, venue: data.events?.akadVenue, map: data.events?.akadMapUrl },
               { title: 'Resepsi Pernikahan', date: data.events?.resepsiDate, time: data.events?.resepsiTime, venue: data.events?.resepsiVenue, map: data.events?.resepsiMapUrl }
             ].map((evItem, idx) =>
-              e(ScrollAnimate, { key: idx, animation: idx === 0 ? 'slide-left' : 'slide-right' },
+              e(ScrollAnimate, { key: idx, animation: idx === 0 ? 'slide-left' : 'slide-right', forceVisible: isBuilderPreview },
                 e('div', { className: 'p-6 rounded-3xl bg-white/95 text-slate-800 border shadow-sm', style: { borderColor: `${theme.accent}44` } },
-                  e('h4', { className: 'font-serif text-2xl font-bold mb-3', style: { color: theme.accent } }, evItem.title),
+                  e('h4', { className: 'font-serif text-2xl font-bold mb-3', style: { fontFamily: theme.headingFont, color: theme.accent } }, evItem.title),
                   e('p', { className: 'text-sm font-medium' }, new Date(evItem.date || '2026-12-20').toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })),
                   e('p', { className: 'text-sm mt-1' }, evItem.time),
                   e('p', { className: 'text-xs opacity-80 mt-2' }, evItem.venue),
-                  e('a', { href: evItem.map, target: '_blank', className: 'inline-block mt-4 px-5 py-2.5 rounded-full text-xs font-semibold text-white shadow', style: { backgroundColor: theme.accent } }, '📍 Buka Google Maps')
+                  e('a', { href: evItem.map, target: '_blank', className: 'inline-block mt-4 px-5 py-2.5 rounded-full text-xs font-semibold text-white shadow', style: { backgroundColor: theme.accent } }, 'Buka Google Maps')
                 )
               )
             )
           ),
 
-          // LOVE STORY
-          e('section', { className: 'px-6 py-14', style: { backgroundColor: theme.surface } },
-            e('h3', { className: 'font-serif text-3xl font-bold text-center mb-8' }, 'Kisah Cinta Kami'),
+          isSectionVisible('story') && e('section', { className: 'px-6 py-14', style: { backgroundColor: theme.surface } },
+            e('h3', { className: 'font-serif text-3xl font-bold text-center mb-8', style: { fontFamily: theme.headingFont } }, 'Kisah Cinta Kami'),
             e('div', { className: 'space-y-5 border-l-2 pl-5 ml-3 text-left', style: { borderColor: theme.accent } },
               (data.content?.loveStory || []).map((st, idx) =>
-                e(ScrollAnimate, { key: idx, animation: theme.textAnimation, delay: idx * 100 },
+                e(ScrollAnimate, { key: idx, animation: theme.textAnimation, delay: idx * 100, forceVisible: isBuilderPreview },
                   e('div', { className: 'relative' },
                     e('span', { className: 'w-3 h-3 rounded-full absolute -left-[27px] top-1.5', style: { backgroundColor: theme.accent } }),
                     e('span', { className: 'text-xs font-bold px-2.5 py-0.5 rounded-full text-white', style: { backgroundColor: theme.accent } }, st.year),
@@ -545,12 +564,11 @@
             )
           ),
 
-          // GALERI FOTO
-          !isNoPhoto && e('section', { className: 'px-6 py-16 text-center' },
-            e('h3', { className: 'font-serif text-3xl font-bold mb-6' }, 'Galeri Bahagia'),
+          isSectionVisible('gallery') && !isNoPhoto && e('section', { className: 'px-6 py-16 text-center' },
+            e('h3', { className: 'font-serif text-3xl font-bold mb-6', style: { fontFamily: theme.headingFont } }, 'Galeri Bahagia'),
             e('div', { className: 'grid grid-cols-2 gap-3' },
               (data.content?.gallery || []).map((imgUrl, idx) =>
-                e(ScrollAnimate, { key: idx, animation: theme.photoAnimation, delay: idx * 100 },
+                e(ScrollAnimate, { key: idx, animation: theme.photoAnimation, delay: idx * 100, forceVisible: isBuilderPreview },
                   e('div', { className: `aspect-[3/4] overflow-hidden shadow-md border-2 ${theme.photoFrame === 'arch' ? 'rounded-t-full' : theme.photoFrame === 'oval' ? 'rounded-[45%]' : 'rounded-2xl'}`, style: { borderColor: `${theme.accent}55` } },
                     e('img', { src: imgUrl, alt: 'Gallery', loading: 'lazy', className: 'w-full h-full object-cover' })
                   )
@@ -559,9 +577,8 @@
             )
           ),
 
-          // AMPLOP DIGITAL
-          e('section', { className: 'px-6 py-14 text-center', style: { backgroundColor: theme.surface } },
-            e('h3', { className: 'font-serif text-3xl font-bold mb-2' }, 'Amplop Digital'),
+          isSectionVisible('gift') && e('section', { className: 'px-6 py-14 text-center', style: { backgroundColor: theme.surface } },
+            e('h3', { className: 'font-serif text-3xl font-bold mb-2', style: { fontFamily: theme.headingFont } }, 'Amplop Digital'),
             e('p', { className: 'text-xs opacity-75 mb-6 max-w-sm mx-auto' }, 'Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Namun jika memberi adalah ungkapan tanda kasih, Anda dapat memberi kado secara cashless.'),
             e('div', { className: 'space-y-3' },
               (data.content?.bankAccounts || []).map((acc, idx) =>
@@ -571,15 +588,14 @@
                     e('p', { className: 'text-base font-mono font-bold mt-0.5' }, acc.number),
                     e('p', { className: 'text-xs opacity-75' }, `a.n. ${acc.holder}`)
                   ),
-                  e('button', { onClick: () => copyText(acc.number, idx), className: 'px-3.5 py-2 rounded-xl text-xs font-semibold text-white', style: { backgroundColor: copiedIdx === idx ? '#16a34a' : theme.accent } }, copiedIdx === idx ? '✓ Tersalin' : 'Salin')
+                  e('button', { onClick: () => copyText(acc.number, idx), className: 'px-3.5 py-2 rounded-xl text-xs font-semibold text-white', style: { backgroundColor: copiedIdx === idx ? '#16a34a' : theme.accent } }, copiedIdx === idx ? 'Tersalin' : 'Salin')
                 )
               )
             )
           ),
 
-          // RSVP & BUKU TAMU
-          e('section', { className: 'px-6 py-16' },
-            e('h3', { className: 'font-serif text-3xl font-bold text-center mb-6' }, 'RSVP & Ucapan Doa'),
+          isSectionVisible('rsvp') && e('section', { className: 'px-6 py-16' },
+            e('h3', { className: 'font-serif text-3xl font-bold text-center mb-6', style: { fontFamily: theme.headingFont } }, 'RSVP & Ucapan Doa'),
             e('form', { onSubmit: submitRsvp, className: 'p-5 rounded-3xl bg-white text-slate-800 border shadow-sm space-y-3 mb-6', style: { borderColor: `${theme.accent}44` } },
               e('input', { type: 'text', required: true, placeholder: 'Nama Lengkap Anda', value: rsvpForm.name, onChange: ev => setRsvpForm({ ...rsvpForm, name: ev.target.value }), className: 'w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm' }),
               e('div', { className: 'grid grid-cols-2 gap-3' },
@@ -610,8 +626,7 @@
             )
           ),
 
-          // PENUTUP
-          e('section', { className: 'px-6 py-14 text-center', style: { backgroundColor: theme.darkSectionBg, color: theme.darkSectionText } },
+          isSectionVisible('closing') && e('section', { className: 'px-6 py-14 text-center', style: { backgroundColor: theme.darkSectionBg, color: theme.darkSectionText } },
             e('p', { className: 'text-xs leading-relaxed opacity-85 max-w-sm mx-auto mb-4' }, 'Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.'),
             e('h4', { className: 'text-4xl mb-2', style: { fontFamily: theme.scriptFont, color: theme.accent } }, `${data.groom?.nickName} & ${data.bride?.nickName}`),
             e(LuxuryOrnament, { color: theme.accent, style: theme.ornamentStyle, className: 'w-32 h-7 mx-auto mt-3' }),
@@ -621,9 +636,232 @@
       );
     }
 
-    // =========================================================================
-    // APLIKASI UTAMA (PUBLIC + ADMIN DASHBOARD + INVITATION VIEW)
-    // =========================================================================
+    function VisualTemplateBuilder({ initialProduct, onSave, onClose }) {
+      const [name, setName] = useState(initialProduct?.name || 'Template Undangan Baru');
+      const [styleBadge, setStyleBadge] = useState(initialProduct?.styleBadge || 'Bingkai Arch • Animasi Scroll');
+      const [description, setDescription] = useState(initialProduct?.description || 'Desain undangan digital eksklusif dengan animasi interaktif dan fitur lengkap.');
+      const [normalPrice, setNormalPrice] = useState(initialProduct?.normalPrice || 250000);
+      const [promoPrice, setPromoPrice] = useState(initialProduct?.promoPrice || 149000);
+      const [coverImage, setCoverImage] = useState(initialProduct?.coverImage || 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=700&q=75');
+      const [theme, setTheme] = useState(() => ({
+        ...INITIAL_PRODUCTS[0].theme,
+        ...(initialProduct?.theme || {}),
+        sections: initialProduct?.theme?.sections || DEFAULT_SECTIONS
+      }));
+      const [activeLeftTab, setActiveLeftTab] = useState('design');
+      const [viewport, setViewport] = useState('mobile');
+      const [saving, setSaving] = useState(false);
+
+      const updateTheme = (key, val) => setTheme(prev => ({ ...prev, [key]: val }));
+
+      const toggleSection = (secId) => {
+        const updated = (theme.sections || DEFAULT_SECTIONS).map(s => s.id === secId ? { ...s, visible: !s.visible } : s);
+        updateTheme('sections', updated);
+      };
+
+      const handlePublish = async () => {
+        setSaving(true);
+        const id = initialProduct?.id || `prod-${Date.now()}`;
+        const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        const payload = {
+          id,
+          name,
+          slug,
+          styleBadge,
+          description,
+          normalPrice: Number(normalPrice),
+          promoPrice: Number(promoPrice),
+          hasPhoto: !theme.hidePhotos && theme.photoFrame !== 'none',
+          isBestSeller: true,
+          status: 'published',
+          categories: ['Custom Builder', !theme.hidePhotos ? 'Dengan Foto' : 'Tanpa Foto', 'Pernikahan'],
+          coverImage,
+          theme
+        };
+        await onSave(payload);
+        setSaving(false);
+      };
+
+      return e('div', { className: 'fixed inset-0 z-50 bg-slate-950 text-white flex flex-col' },
+        e('div', { className: 'h-14 bg-slate-900 border-b border-slate-800 px-4 flex items-center justify-between gap-4' },
+          e('div', { className: 'flex items-center gap-3' },
+            e('button', { onClick: onClose, className: 'px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs' }, '← Kembali'),
+            e('div', null,
+              e('input', { type: 'text', value: name, onChange: ev => setName(ev.target.value), className: 'bg-transparent font-bold text-sm text-white border-b border-slate-700 focus:border-sky-500 focus:outline-none px-1' }),
+              e('span', { className: 'block text-[10px] text-sky-400 px-1' }, 'SS Invitia Visual Template Builder')
+            )
+          ),
+          e('div', { className: 'hidden md:flex items-center gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800 text-xs' },
+            e('button', { onClick: () => setViewport('mobile'), className: `px-3 py-1 rounded-lg ${viewport === 'mobile' ? 'bg-sky-600 text-white' : 'text-slate-400'}` }, 'Mobile'),
+            e('button', { onClick: () => setViewport('tablet'), className: `px-3 py-1 rounded-lg ${viewport === 'tablet' ? 'bg-sky-600 text-white' : 'text-slate-400'}` }, 'Tablet'),
+            e('button', { onClick: () => setViewport('desktop'), className: `px-3 py-1 rounded-lg ${viewport === 'desktop' ? 'bg-sky-600 text-white' : 'text-slate-400'}` }, 'Desktop')
+          ),
+          e('button', { onClick: handlePublish, disabled: saving, className: 'px-5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-xs font-bold shadow-lg' }, saving ? 'Menyimpan...' : 'Simpan & Publish ke Katalog')
+        ),
+
+        e('div', { className: 'flex-1 flex overflow-hidden' },
+          e('div', { className: 'w-80 bg-slate-900 border-r border-slate-800 flex flex-col shrink-0' },
+            e('div', { className: 'grid grid-cols-4 border-b border-slate-800 text-[11px] font-semibold' },
+              [{ id: 'design', label: 'Desain' }, { id: 'anim', label: 'Animasi' }, { id: 'sections', label: 'Section' }, { id: 'info', label: 'Harga' }].map(t =>
+                e('button', { key: t.id, onClick: () => setActiveLeftTab(t.id), className: `py-3 border-b-2 ${activeLeftTab === t.id ? 'border-sky-500 text-sky-400 bg-slate-800/60' : 'border-transparent text-slate-400'}` }, t.label)
+              )
+            ),
+
+            e('div', { className: 'flex-1 overflow-y-auto p-4 space-y-5 text-xs' },
+              activeLeftTab === 'design' && e('div', { className: 'space-y-4' },
+                e('div', null,
+                  e('label', { className: 'block font-bold text-slate-300 mb-2' }, 'Palet Warna Cepat'),
+                  e('div', { className: 'space-y-1.5' },
+                    COLOR_PALETTES.map((p, idx) =>
+                      e('button', {
+                        key: idx,
+                        onClick: () => setTheme(prev => ({ ...prev, bg: p.bg, surface: p.surface, text: p.text, accent: p.accent, darkSectionBg: p.darkSectionBg, darkSectionText: p.darkSectionText })),
+                        className: 'w-full p-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 flex items-center justify-between'
+                      },
+                        e('span', null, p.name),
+                        e('div', { className: 'flex gap-1' },
+                          e('span', { className: 'w-3.5 h-3.5 rounded-full border border-white/20', style: { backgroundColor: p.bg } }),
+                          e('span', { className: 'w-3.5 h-3.5 rounded-full border border-white/20', style: { backgroundColor: p.accent } })
+                        )
+                      )
+                    )
+                  )
+                ),
+                e('div', { className: 'pt-3 border-t border-slate-800 space-y-2.5' },
+                  e('label', { className: 'block font-bold text-slate-300' }, 'Kustom Warna Manual'),
+                  [{ label: 'Warna Latar Utama', key: 'bg' }, { label: 'Warna Card / Surface', key: 'surface' }, { label: 'Warna Aksen & Ornamen', key: 'accent' }, { label: 'Warna Teks Utama', key: 'text' }].map(c =>
+                    e('div', { key: c.key, className: 'flex items-center justify-between' },
+                      e('span', { className: 'text-slate-400' }, c.label),
+                      e('input', { type: 'color', value: theme[c.key] || '#0284C7', onChange: ev => updateTheme(c.key, ev.target.value), className: 'w-8 h-7 bg-transparent cursor-pointer' })
+                    )
+                  )
+                ),
+                e('div', { className: 'pt-3 border-t border-slate-800 space-y-3' },
+                  e('label', { className: 'block font-bold text-slate-300' }, 'Bentuk Bingkai Foto'),
+                  e('div', { className: 'grid grid-cols-2 gap-1.5' },
+                    [{ id: 'arch', label: 'Kubah Arch' }, { id: 'circle', label: 'Lingkaran' }, { id: 'oval', label: 'Oval Klasik' }, { id: 'rounded', label: 'Kotak Halus' }, { id: 'none', label: 'Tanpa Foto (Syar’i)' }].map(fr =>
+                      e('button', {
+                        key: fr.id,
+                        onClick: () => { updateTheme('photoFrame', fr.id); updateTheme('hidePhotos', fr.id === 'none'); },
+                        className: `py-2 px-2 rounded-lg border text-[11px] ${theme.photoFrame === fr.id ? 'bg-sky-600 border-sky-500 text-white font-semibold' : 'bg-slate-800 border-slate-700 text-slate-300'}`
+                      }, fr.label)
+                    )
+                  )
+                ),
+                e('div', { className: 'pt-3 border-t border-slate-800 space-y-2.5' },
+                  e('label', { className: 'block font-bold text-slate-300' }, 'Ornamen & Pola Latar'),
+                  e('select', { value: theme.ornamentStyle, onChange: ev => updateTheme('ornamentStyle', ev.target.value), className: 'w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2' },
+                    e('option', { value: 'royal-flourish' }, 'Ornamen: Royal Flourish'),
+                    e('option', { value: 'floral-vine' }, 'Ornamen: Floral Botanical'),
+                    e('option', { value: 'islamic-star' }, 'Ornamen: Islamic Geometric'),
+                    e('option', { value: 'minimal-diamond' }, 'Ornamen: Minimalist Diamond')
+                  ),
+                  e('select', { value: theme.bgPattern, onChange: ev => updateTheme('bgPattern', ev.target.value), className: 'w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2' },
+                    e('option', { value: 'none' }, 'Tekstur Latar: Polos'),
+                    e('option', { value: 'dots' }, 'Tekstur Latar: Polka Halus'),
+                    e('option', { value: 'grid' }, 'Tekstur Latar: Garis Geometris')
+                  ),
+                  e('select', { value: theme.headingFont, onChange: ev => updateTheme('headingFont', ev.target.value), className: 'w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2' },
+                    FONT_OPTIONS.map(f => e('option', { key: f.value, value: f.value }, f.label))
+                  )
+                )
+              ),
+
+              activeLeftTab === 'anim' && e('div', { className: 'space-y-4' },
+                e('div', null,
+                  e('label', { className: 'block font-bold text-slate-300 mb-2' }, 'Efek Partikel Pernikahan'),
+                  e('div', { className: 'space-y-1.5' },
+                    [
+                      { id: 'petals', label: 'Kelopak Mawar Jatuh' },
+                      { id: 'sparkles', label: 'Kilau Cahaya Emas' },
+                      { id: 'butterflies', label: 'Kupu-Kupu Terbang' },
+                      { id: 'fireflies', label: 'Kunang-Kunang Cahaya' },
+                      { id: 'snow', label: 'Salju & Bintang Lembut' },
+                      { id: 'none', label: 'Tanpa Partikel' }
+                    ].map(ef =>
+                      e('button', { key: ef.id, onClick: () => updateTheme('specialEffect', ef.id), className: `w-full p-2.5 rounded-xl border text-left ${theme.specialEffect === ef.id ? 'bg-sky-600/30 border-sky-500 text-sky-200 font-semibold' : 'bg-slate-800 border-slate-700 text-slate-300'}` }, ef.label)
+                    )
+                  )
+                ),
+                e('div', { className: 'pt-3 border-t border-slate-800 space-y-3' },
+                  e('label', { className: 'block font-bold text-slate-300' }, 'Animasi Gerakan Objek Saat Di-Scroll'),
+                  e('div', null,
+                    e('span', { className: 'text-slate-400 block mb-1' }, 'Gerakan Objek Foto'),
+                    e('select', { value: theme.photoAnimation, onChange: ev => updateTheme('photoAnimation', ev.target.value), className: 'w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2' },
+                      e('option', { value: 'zoom-in' }, 'Royal Zoom In'),
+                      e('option', { value: 'fade-up' }, 'Elegant Fade Up'),
+                      e('option', { value: 'blur-in' }, 'Cinematic Blur Reveal'),
+                      e('option', { value: 'slide-left' }, 'Slide From Left'),
+                      e('option', { value: 'slide-right' }, 'Slide From Right')
+                    )
+                  ),
+                  e('div', null,
+                    e('span', { className: 'text-slate-400 block mb-1' }, 'Gerakan Objek Teks & Judul'),
+                    e('select', { value: theme.textAnimation, onChange: ev => updateTheme('textAnimation', ev.target.value), className: 'w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2' },
+                      e('option', { value: 'fade-up' }, 'Elegant Fade Up'),
+                      e('option', { value: 'fade-in' }, 'Smooth Fade In'),
+                      e('option', { value: 'slide-left' }, 'Slide From Left'),
+                      e('option', { value: 'blur-in' }, 'Cinematic Blur Reveal')
+                    )
+                  ),
+                  e('div', null,
+                    e('span', { className: 'text-slate-400 block mb-1' }, 'Gerakan Ornamen'),
+                    e('select', { value: theme.ornamentAnimation, onChange: ev => updateTheme('ornamentAnimation', ev.target.value), className: 'w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2' },
+                      e('option', { value: 'sway' }, 'Floral Breeze Sway'),
+                      e('option', { value: 'floating' }, 'Gentle Floating'),
+                      e('option', { value: 'zoom-in' }, 'Zoom In')
+                    )
+                  )
+                )
+              ),
+
+              activeLeftTab === 'sections' && e('div', { className: 'space-y-2' },
+                e('p', { className: 'text-slate-400 mb-2' }, 'Aktifkan atau sembunyikan bagian undangan:'),
+                (theme.sections || DEFAULT_SECTIONS).map(sec =>
+                  e('div', { key: sec.id, className: 'p-3 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-between' },
+                    e('span', { className: sec.visible ? 'text-white font-medium' : 'text-slate-500 line-through' }, sec.label),
+                    e('input', { type: 'checkbox', checked: sec.visible, onChange: () => toggleSection(sec.id), className: 'w-4 h-4 accent-sky-500 cursor-pointer' })
+                  )
+                )
+              ),
+
+              activeLeftTab === 'info' && e('div', { className: 'space-y-3' },
+                e('div', null,
+                  e('label', { className: 'text-slate-400 block mb-1' }, 'Badge Gaya Katalog'),
+                  e('input', { type: 'text', value: styleBadge, onChange: ev => setStyleBadge(ev.target.value), className: 'w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2' })
+                ),
+                e('div', null,
+                  e('label', { className: 'text-slate-400 block mb-1' }, 'URL Foto Thumbnail Katalog'),
+                  e('input', { type: 'url', value: coverImage, onChange: ev => setCoverImage(ev.target.value), className: 'w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2' })
+                ),
+                e('div', null,
+                  e('label', { className: 'text-slate-400 block mb-1' }, 'Harga Normal (Rp)'),
+                  e('input', { type: 'number', value: normalPrice, onChange: ev => setNormalPrice(ev.target.value), className: 'w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2' })
+                ),
+                e('div', null,
+                  e('label', { className: 'text-slate-400 block mb-1' }, 'Harga Promo (Rp)'),
+                  e('input', { type: 'number', value: promoPrice, onChange: ev => setPromoPrice(ev.target.value), className: 'w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2' })
+                ),
+                e('div', null,
+                  e('label', { className: 'text-slate-400 block mb-1' }, 'Deskripsi Produk'),
+                  e('textarea', { rows: 3, value: description, onChange: ev => setDescription(ev.target.value), className: 'w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2' })
+                )
+              )
+            )
+          ),
+
+          e('div', { className: 'flex-1 bg-slate-950 overflow-y-auto p-6 flex justify-center items-start' },
+            e('div', {
+              className: 'transition-all duration-300 shadow-2xl rounded-[2.5rem] border-[8px] border-slate-800 overflow-hidden bg-white',
+              style: { width: viewport === 'mobile' ? '390px' : viewport === 'tablet' ? '620px' : '100%', maxWidth: '100%' }
+            },
+              e(InvitationView, { data: SAMPLE_INVITATION, themeConfig: theme, isBuilderPreview: true })
+            )
+          )
+        )
+      );
+    }
+
     function App() {
       const [settings, setSettings] = useState(DEFAULT_SETTINGS);
       const [products, setProducts] = useState(INITIAL_PRODUCTS);
@@ -635,9 +873,10 @@
       const [orderSuccess, setOrderSuccess] = useState(false);
       const [orderForm, setOrderForm] = useState({ customerName: '', customerPhone: '', groomNick: '', brideNick: '', akadDate: '2026-12-20', akadVenue: '' });
 
-      // Admin States
       const [adminUser, setAdminUser] = useState(null);
       const [adminTab, setAdminTab] = useState('overview');
+      const [builderOpen, setBuilderOpen] = useState(false);
+      const [builderTarget, setBuilderTarget] = useState(null);
       const [loginEmail, setLoginEmail] = useState('');
       const [loginPass, setLoginPass] = useState('');
       const [loginErr, setLoginErr] = useState('');
@@ -694,6 +933,22 @@
         }
       };
 
+      const handleSaveBuilderTemplate = async (payload) => {
+        try {
+          const fb = window.__FIREBASE__;
+          if (fb) {
+            await fb.fns.setDoc(fb.fns.doc(fb.db, 'artifacts', 'ssinvitia-prod', 'public', 'data', 'products', payload.id), payload);
+          }
+        } catch (err) {}
+        setProducts(prev => {
+          const exists = prev.some(p => p.id === payload.id);
+          return exists ? prev.map(p => p.id === payload.id ? payload : p) : [payload, ...prev];
+        });
+        setBuilderOpen(false);
+        setBuilderTarget(null);
+        alert(`Template "${payload.name}" berhasil disimpan dan dipublikasikan ke katalog!`);
+      };
+
       const handleCreateOrder = async (ev) => {
         ev.preventDefault();
         const ordId = `ORD-${Date.now().toString().slice(-6)}`;
@@ -747,7 +1002,7 @@
           return e('div', { className: 'min-h-screen bg-slate-950 text-white flex items-center justify-center p-4' },
             e('div', { className: 'max-w-md w-full bg-slate-900 border border-slate-800 rounded-3xl p-8 shadow-2xl' },
               e('h1', { className: 'font-serif text-2xl font-bold mb-1' }, `${settings.brandName} Control Panel`),
-              e('p', { className: 'text-xs text-slate-400 mb-6' }, 'Login Administrator (100% Gratis Firebase Spark Plan).'),
+              e('p', { className: 'text-xs text-slate-400 mb-6' }, 'Login Administrator (Firebase Spark Plan).'),
               loginErr && e('p', { className: 'text-xs text-rose-300 bg-rose-950/60 border border-rose-500/40 p-3 rounded-xl mb-4' }, loginErr),
               e('form', { onSubmit: handleAdminLogin, className: 'space-y-4' },
                 e('input', { type: 'email', required: true, placeholder: 'Email Admin', value: loginEmail, onChange: ev => setLoginEmail(ev.target.value), className: 'w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-sm' }),
@@ -760,21 +1015,33 @@
         }
 
         return e('div', { className: 'min-h-screen bg-slate-950 text-white p-6 lg:p-10' },
+          builderOpen && e(VisualTemplateBuilder, {
+            initialProduct: builderTarget,
+            onSave: handleSaveBuilderTemplate,
+            onClose: () => { setBuilderOpen(false); setBuilderTarget(null); }
+          }),
+
           e('div', { className: 'max-w-6xl mx-auto space-y-6' },
             e('div', { className: 'flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4' },
               e('div', null,
                 e('h1', { className: 'text-2xl font-bold' }, `${settings.brandName} — Dashboard Admin`),
-                e('p', { className: 'text-xs text-emerald-400' }, `● Terhubung Firebase Gratis (${adminUser.email})`)
+                e('p', { className: 'text-xs text-emerald-400' }, `Terhubung Firebase (${adminUser.email})`)
               ),
-              e('div', { className: 'flex gap-2' },
+              e('div', { className: 'flex flex-wrap gap-2' },
+                e('button', { onClick: () => { setBuilderTarget(null); setBuilderOpen(true); }, className: 'px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-xs font-bold shadow' }, '+ Desain Template Baru (Builder)'),
                 e('button', { onClick: () => { window.location.hash = ''; setView('home'); }, className: 'px-4 py-2 rounded-xl bg-slate-800 text-xs' }, 'Lihat Website'),
                 e('button', { onClick: async () => { await window.__FIREBASE__?.fns.signOut(window.__FIREBASE__.auth); window.location.hash = ''; setView('home'); }, className: 'px-4 py-2 rounded-xl bg-rose-950 text-rose-300 text-xs' }, 'Logout')
               )
             ),
 
-            e('div', { className: 'flex gap-2 border-b border-slate-800 pb-3' },
-              [{ id: 'overview', label: 'Overview & Link Tamu' }, { id: 'orders', label: `Pesanan (${orders.length})` }, { id: 'settings', label: 'Pengaturan Website' }].map(t =>
-                e('button', { key: t.id, onClick: () => setAdminTab(t.id), className: `px-4 py-2 rounded-xl text-xs font-semibold ${adminTab === t.id ? 'bg-sky-600 text-white' : 'bg-slate-900 text-slate-400'}` }, t.label)
+            e('div', { className: 'flex flex-wrap gap-2 border-b border-slate-800 pb-3' },
+              [
+                { id: 'overview', label: 'Overview & Link Tamu' },
+                { id: 'builder', label: `Katalog & Template Builder (${products.length})` },
+                { id: 'orders', label: `Pesanan (${orders.length})` },
+                { id: 'settings', label: 'Pengaturan Website' }
+              ].map(t =>
+                e('button', { key: t.id, onClick: () => setAdminTab(t.id), className: `px-4 py-2 rounded-xl text-xs font-semibold ${adminTab === t.id ? 'bg-sky-600 text-white' : 'bg-slate-900 text-slate-400 hover:text-white'}` }, t.label)
               )
             ),
 
@@ -796,6 +1063,43 @@
               )
             ),
 
+            adminTab === 'builder' && e('div', { className: 'space-y-5' },
+              e('div', { className: 'flex flex-wrap items-center justify-between gap-3' },
+                e('div', null,
+                  e('h2', { className: 'text-lg font-bold' }, 'Kelola Template & Visual Builder'),
+                  e('p', { className: 'text-xs text-slate-400' }, 'Klik tombol "Buka Visual Builder" pada template untuk mengubah warna, bingkai foto, efek partikel, dan animasi.')
+                ),
+                e('button', { onClick: () => { setBuilderTarget(null); setBuilderOpen(true); }, className: 'px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-xs font-bold' }, '+ Buat Desain Template Baru')
+              ),
+              e('div', { className: 'grid sm:grid-cols-2 lg:grid-cols-3 gap-5' },
+                products.map(prod =>
+                  e('div', { key: prod.id, className: 'bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden flex flex-col' },
+                    e('div', { className: 'h-44 relative bg-slate-800' },
+                      e('img', { src: prod.coverImage, alt: prod.name, className: 'w-full h-full object-cover' }),
+                      e('span', { className: 'absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-950/80 text-sky-300' }, prod.styleBadge)
+                    ),
+                    e('div', { className: 'p-4 flex-1 flex flex-col justify-between' },
+                      e('div', null,
+                        e('h3', { className: 'font-bold text-sm text-white' }, prod.name),
+                        e('p', { className: 'text-xs text-sky-400 font-semibold mt-1' }, `Rp ${(prod.promoPrice || prod.normalPrice).toLocaleString('id-ID')}`)
+                      ),
+                      e('div', { className: 'grid grid-cols-2 gap-2 mt-4 pt-3 border-t border-slate-800' },
+                        e('button', { onClick: () => { setBuilderTarget(prod); setBuilderOpen(true); }, className: 'py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold' }, 'Buka Visual Builder'),
+                        e('button', { onClick: async () => {
+                          if (!confirm(`Hapus template "${prod.name}"?`)) return;
+                          try {
+                            const fb = window.__FIREBASE__;
+                            if (fb) await fb.fns.deleteDoc(fb.fns.doc(fb.db, 'artifacts', 'ssinvitia-prod', 'public', 'data', 'products', prod.id));
+                          } catch (err) {}
+                          setProducts(prev => prev.filter(p => p.id !== prod.id));
+                        }, className: 'py-2 rounded-xl bg-rose-950/60 hover:bg-rose-800 text-rose-300 text-xs font-semibold' }, 'Hapus')
+                      )
+                    )
+                  )
+                )
+              )
+            ),
+
             adminTab === 'orders' && e('div', { className: 'space-y-3' },
               orders.length === 0
                 ? e('p', { className: 'text-xs text-slate-400 p-8 bg-slate-900 rounded-2xl text-center' }, 'Belum ada pesanan masuk.')
@@ -806,7 +1110,7 @@
                         e('h4', { className: 'font-bold text-base' }, `${ord.groomNick} & ${ord.brideNick}`),
                         e('p', { className: 'text-xs text-slate-400' }, `Pemesan: ${ord.customerName} (${ord.customerPhone}) • Status: ${ord.status}`)
                       ),
-                      e('button', { onClick: () => handlePublishInvitation(ord), className: 'px-4 py-2 rounded-xl bg-emerald-600 text-xs font-semibold' }, '✨ Terbitkan Link Undangan')
+                      e('button', { onClick: () => handlePublishInvitation(ord), className: 'px-4 py-2 rounded-xl bg-emerald-600 text-xs font-semibold' }, 'Terbitkan Link Undangan')
                     )
                   )
             ),
@@ -833,13 +1137,12 @@
       const formatRupiah = (n) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(n);
 
       return e('div', { className: 'min-h-screen flex flex-col' },
-        orderSuccess && e('div', { className: 'fixed bottom-5 left-5 z-50 px-5 py-3.5 rounded-2xl bg-slate-900 text-sky-100 border border-sky-500/40 text-xs font-semibold shadow-2xl' }, '✓ Pesanan berhasil dikirim! Tim kami akan segera menghubungi Anda via WhatsApp.'),
+        orderSuccess && e('div', { className: 'fixed bottom-5 left-5 z-50 px-5 py-3.5 rounded-2xl bg-slate-900 text-sky-100 border border-sky-500/40 text-xs font-semibold shadow-2xl' }, 'Pesanan berhasil dikirim! Tim kami akan segera menghubungi Anda via WhatsApp.'),
 
-        // NAVBAR
         e('header', { className: 'sticky top-0 z-30 backdrop-blur-md bg-[#F0F9FF]/90 border-b border-sky-900/10' },
           e('div', { className: 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between' },
             e('div', { className: 'flex items-center gap-3' },
-              e('div', { className: 'w-10 h-10 rounded-full bg-sky-600 flex items-center justify-center text-white font-bold shadow' }, '💎'),
+              e('div', { className: 'w-10 h-10 rounded-full bg-sky-600 flex items-center justify-center text-white font-serif font-bold text-sm tracking-wider shadow' }, 'SS'),
               e('div', null,
                 e('span', { className: 'font-serif text-xl font-bold block leading-none' }, settings.brandName),
                 e('span', { className: 'text-[10px] uppercase tracking-[0.2em] text-sky-800/70' }, 'Digital Wedding')
@@ -858,7 +1161,6 @@
           )
         ),
 
-        // HERO
         e('section', { id: 'beranda', className: 'py-16 lg:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto grid lg:grid-cols-12 gap-12 items-center' },
           e('div', { className: 'lg:col-span-7 space-y-6 text-center lg:text-left anim-fade-up' },
             e('span', { className: 'inline-block px-4 py-1.5 rounded-full text-xs font-semibold bg-sky-100 text-sky-900 border border-sky-300/60' }, settings.heroBadge),
@@ -880,14 +1182,13 @@
                 e('div', { className: 'relative z-10 bg-slate-950/65 backdrop-blur-md border border-sky-300/30 rounded-2xl p-4' },
                   e('p', { className: 'text-[10px] text-sky-200' }, 'Kepada Yth.'),
                   e('p', { className: 'text-sm font-semibold mt-0.5' }, 'Bapak/Ibu Tamu Spesial'),
-                  e('button', { onClick: () => { window.location.hash = '#/undangan/habib-adiba'; }, className: 'mt-3 w-full py-2.5 rounded-full bg-sky-600 text-xs font-semibold' }, '✨ Buka Undangan')
+                  e('button', { onClick: () => { window.location.hash = '#/undangan/habib-adiba'; }, className: 'mt-3 w-full py-2.5 rounded-full bg-sky-600 text-xs font-semibold uppercase tracking-wider' }, 'Buka Undangan')
                 )
               )
             )
           )
         ),
 
-        // KEUNGGULAN
         e('section', { id: 'keunggulan', className: 'py-20 px-4 sm:px-6 lg:px-8 bg-white border-y border-sky-900/10' },
           e('div', { className: 'max-w-7xl mx-auto' },
             e('div', { className: 'text-center max-w-2xl mx-auto mb-14' },
@@ -906,7 +1207,6 @@
           )
         ),
 
-        // KATALOG
         e('section', { id: 'katalog', className: 'py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full' },
           e('div', { className: 'text-center max-w-2xl mx-auto mb-12' },
             e('span', { className: 'text-xs font-bold uppercase tracking-[0.25em] text-sky-600' }, 'Koleksi Eksklusif'),
@@ -928,7 +1228,7 @@
                     : e('div', { className: `${frameCls} overflow-hidden border-[3px] shadow-lg`, style: { borderColor: th.accent } },
                         e('img', { src: prod.coverImage, alt: prod.name, loading: 'lazy', className: 'w-full h-full object-cover' })
                       ),
-                  e('span', { className: 'mt-4 px-3 py-1 rounded-full text-[10px] font-semibold border shadow-sm', style: { backgroundColor: th.surface, color: th.text, borderColor: `${th.accent}55` } }, `✨ ${prod.styleBadge}`)
+                  e('span', { className: 'mt-4 px-3 py-1 rounded-full text-[10px] font-semibold border shadow-sm', style: { backgroundColor: th.surface, color: th.text, borderColor: `${th.accent}55` } }, prod.styleBadge)
                 ),
                 e('div', { className: 'p-5 flex-1 flex flex-col justify-between' },
                   e('div', null,
@@ -949,7 +1249,6 @@
           )
         ),
 
-        // FAQ
         e('section', { id: 'faq', className: 'py-16 px-4 sm:px-6 lg:px-8 max-w-3xl mx-auto w-full' },
           e('h2', { className: 'font-serif text-3xl font-bold text-center mb-10' }, 'Pertanyaan yang Sering Diajukan'),
           e('div', { className: 'space-y-4' },
@@ -962,7 +1261,6 @@
           )
         ),
 
-        // MODAL PEMESANAN
         orderModal && e('div', { className: 'fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4' },
           e('div', { className: 'bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl space-y-4' },
             e('div', { className: 'flex items-center justify-between border-b pb-3' },
@@ -970,7 +1268,7 @@
                 e('span', { className: 'text-[11px] font-bold uppercase text-sky-600' }, 'Form Pemesanan'),
                 e('h3', { className: 'font-serif text-xl font-bold' }, orderModal.name)
               ),
-              e('button', { onClick: () => setOrderModal(null), className: 'p-2 rounded-full hover:bg-slate-100' }, '✕')
+              e('button', { onClick: () => setOrderModal(null), className: 'p-2 rounded-full hover:bg-slate-100 text-xs font-bold' }, 'Tutup')
             ),
             e('form', { onSubmit: handleCreateOrder, className: 'space-y-3 text-sm' },
               e('input', { required: true, type: 'text', placeholder: 'Nama Pemesan *', value: orderForm.customerName, onChange: ev => setOrderForm({ ...orderForm, customerName: ev.target.value }), className: 'w-full px-3.5 py-2.5 rounded-xl border border-slate-200' }),
@@ -986,7 +1284,6 @@
           )
         ),
 
-        // FOOTER
         e('footer', { className: 'bg-slate-950 text-sky-100/80 py-12 px-4 mt-auto' },
           e('div', { className: 'max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs' },
             e('div', null,
