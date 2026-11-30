@@ -5,56 +5,49 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SS Invitia — Digital Wedding Invitation Platform</title>
   <meta name="description" content="Platform Undangan Pernikahan Digital Berkelas dengan Desain Eksklusif, Animasi Interaktif, RSVP Realtime, dan Amplop Digital." />
-  
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  
-  <!-- Google Fonts -->
+
+  <!-- Preconnect untuk loading font & CDN super cepat -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Great+Vibes&family=Montserrat:wght@400;500;600&family=Playfair+Display:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Great+Vibes&family=Montserrat:wght@500;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- React & Babel Standalone -->
+  <!-- Tailwind CSS & React Production (Tanpa Babel compiler agar loading instan) -->
+  <script src="https://cdn.tailwindcss.com"></script>
   <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
   <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-  
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
 
   <style>
+    html { scroll-behavior: smooth; }
     body { font-family: 'Plus Jakarta Sans', sans-serif; }
     .font-serif { font-family: 'Cormorant Garamond', Georgia, serif; }
 
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-    @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes zoomIn { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
-    @keyframes slideLeft { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: translateX(0); } }
-    @keyframes slideRight { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: translateX(0); } }
-    @keyframes blurIn { from { opacity: 0; filter: blur(8px); } to { opacity: 1; filter: blur(0); } }
-    @keyframes floating { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
-    @keyframes pulseGlow { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes zoomIn { from { opacity: 0; transform: scale(0.93); } to { opacity: 1; transform: scale(1); } }
+    @keyframes slideLeft { from { opacity: 0; transform: translateX(-22px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes slideRight { from { opacity: 0; transform: translateX(22px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes blurIn { from { opacity: 0; filter: blur(6px); } to { opacity: 1; filter: blur(0); } }
+    @keyframes floating { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-9px); } }
     @keyframes sway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
     @keyframes fall {
-      0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+      0% { transform: translateY(-8vh) rotate(0deg); opacity: 0; }
       15% { opacity: 0.85; }
       100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
     }
     @keyframes floatUp {
-      0% { transform: translateY(10vh) translateX(0px) scale(0.9); opacity: 0; }
+      0% { transform: translateY(8vh) translateX(0px) scale(0.9); opacity: 0; }
       20% { opacity: 0.9; }
-      50% { transform: translateY(-45vh) translateX(18px) scale(1.05); }
-      100% { transform: translateY(-105vh) translateX(-14px) scale(0.95); opacity: 0; }
+      50% { transform: translateY(-45vh) translateX(16px) scale(1.05); }
+      100% { transform: translateY(-105vh) translateX(-12px) scale(0.95); opacity: 0; }
     }
 
-    .anim-fade-in { animation: fadeIn 0.9s ease-out both; }
-    .anim-fade-up { animation: fadeUp 0.9s ease-out both; }
-    .anim-zoom-in { animation: zoomIn 0.8s ease-out both; }
-    .anim-slide-left { animation: slideLeft 0.8s ease-out both; }
-    .anim-slide-right { animation: slideRight 0.8s ease-out both; }
-    .anim-blur-in { animation: blurIn 1s ease-out both; }
+    .anim-fade-in { animation: fadeIn 0.8s ease-out both; }
+    .anim-fade-up { animation: fadeUp 0.8s ease-out both; }
+    .anim-zoom-in { animation: zoomIn 0.75s ease-out both; }
+    .anim-slide-left { animation: slideLeft 0.75s ease-out both; }
+    .anim-slide-right { animation: slideRight 0.75s ease-out both; }
+    .anim-blur-in { animation: blurIn 0.9s ease-out both; }
     .anim-floating { animation: floating 4s ease-in-out infinite; }
-    .anim-pulse { animation: pulseGlow 2.5s ease-in-out infinite; }
     .anim-sway { animation: sway 3.5s ease-in-out infinite; }
     .animate-fall { animation: fall linear infinite; }
     .animate-float-up { animation: floatUp ease-in-out infinite; }
@@ -63,12 +56,11 @@
 <body class="bg-[#F0F9FF] text-slate-900 antialiased">
   <div id="root"></div>
 
-  <!-- Firebase Modular SDK -->
+  <!-- Firebase Modular SDK (Authentication + Cloud Firestore 100% Gratis Spark Plan) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, signInWithEmailAndPassword, signInAnonymously, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import { getFirestore, collection, doc, setDoc, getDoc, getDocs, updateDoc, deleteDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-    import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyA9gp7H2F_eVykucAwhQ4EI8FxQB4-yujE",
@@ -79,128 +71,29 @@
       appId: "1:889673730611:web:994a37617d4c466ae8f146"
     };
 
-    const app = initializeApp(firebaseConfig);
-    window.__FIREBASE__ = {
-      auth: getAuth(app),
-      db: getFirestore(app),
-      storage: getStorage(app),
-      fns: {
-        signInWithEmailAndPassword, signInAnonymously, onAuthStateChanged, signOut,
-        collection, doc, setDoc, getDoc, getDocs, updateDoc, deleteDoc, onSnapshot, serverTimestamp,
-        ref, uploadBytes, getDownloadURL
-      }
-    };
-    window.dispatchEvent(new Event('firebase-ready'));
+    try {
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      const db = getFirestore(app);
+      window.__FIREBASE__ = {
+        auth, db,
+        fns: { signInWithEmailAndPassword, signInAnonymously, onAuthStateChanged, signOut, collection, doc, setDoc, getDoc, getDocs, updateDoc, deleteDoc, onSnapshot, serverTimestamp }
+      };
+      signInAnonymously(auth).catch(() => {});
+      window.dispatchEvent(new Event('firebase-ready'));
+    } catch (e) {
+      console.warn("Firebase offline fallback:", e);
+    }
   </script>
 
-  <script type="text/babel">
+  <script>
+    const e = React.createElement;
     const { useState, useEffect, useMemo, useRef } = React;
 
-    // Wrapper Ikon Lucide Universal
-    const Icon = ({ name, className = "w-4 h-4", style = {} }) => {
-      const refEl = useRef(null);
-      useEffect(() => {
-        if (refEl.current && window.lucide) {
-          const kebab = name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
-          refEl.current.innerHTML = `<i data-lucide="${kebab}" class="${className}"></i>`;
-          window.lucide.createIcons({ root: refEl.current });
-        }
-      }, [name, className]);
-      return <span ref={refEl} style={style} className="inline-flex items-center justify-center shrink-0" />;
-    };
-
-    const LuxuryOrnament = ({ color = "#B8860B", style = "royal-flourish", className = "w-32 h-8" }) => {
-      if (style === 'floral-vine') {
-        return (
-          <svg viewBox="0 0 200 40" fill="none" className={className} xmlns="http://www.w3.org/2000/svg">
-            <path d="M20 20C55 20 75 8 100 20C125 32 145 20 180 20" stroke={color} strokeWidth="1.5" strokeLinecap="round"/>
-            <path d="M70 14C65 6 55 8 58 15C61 20 68 18 70 14Z" fill={color} fillOpacity="0.6"/>
-            <path d="M130 26C135 34 145 32 142 25C139 20 132 22 130 26Z" fill={color} fillOpacity="0.6"/>
-            <circle cx="100" cy="20" r="4.5" stroke={color} strokeWidth="1.5" fill="#FFFFFF"/>
-            <circle cx="100" cy="20" r="1.8" fill={color}/>
-          </svg>
-        );
-      }
-      if (style === 'islamic-star') {
-        return (
-          <svg viewBox="0 0 200 40" fill="none" className={className} xmlns="http://www.w3.org/2000/svg">
-            <line x1="20" y1="20" x2="78" y2="20" stroke={color} strokeWidth="1.2"/>
-            <line x1="122" y1="20" x2="180" y2="20" stroke={color} strokeWidth="1.2"/>
-            <rect x="91" y="11" width="18" height="18" stroke={color} strokeWidth="1.5" transform="rotate(45 100 20)"/>
-            <rect x="91" y="11" width="18" height="18" stroke={color} strokeWidth="1.2"/>
-            <circle cx="100" cy="20" r="3" fill={color}/>
-          </svg>
-        );
-      }
-      if (style === 'minimal-diamond') {
-        return (
-          <svg viewBox="0 0 200 40" fill="none" className={className} xmlns="http://www.w3.org/2000/svg">
-            <line x1="30" y1="20" x2="88" y2="20" stroke={color} strokeWidth="1"/>
-            <line x1="112" y1="20" x2="170" y2="20" stroke={color} strokeWidth="1"/>
-            <polygon points="100,12 108,20 100,28 92,20" stroke={color} strokeWidth="1.5" fill="none"/>
-            <circle cx="84" cy="20" r="1.5" fill={color}/>
-            <circle cx="116" cy="20" r="1.5" fill={color}/>
-          </svg>
-        );
-      }
-      return (
-        <svg viewBox="0 0 200 40" fill="none" className={className} xmlns="http://www.w3.org/2000/svg">
-          <path d="M100 20C85 20 75 5 60 5C45 5 35 20 10 20" stroke={color} strokeWidth="1.5" strokeLinecap="round"/>
-          <path d="M100 20C115 20 125 5 140 5C155 5 165 20 190 20" stroke={color} strokeWidth="1.5" strokeLinecap="round"/>
-          <path d="M100 20C85 20 75 35 60 35C45 35 35 20 10 20" stroke={color} strokeWidth="1" strokeDasharray="2 3"/>
-          <path d="M100 20C115 20 125 35 140 35C155 35 165 20 190 20" stroke={color} strokeWidth="1" strokeDasharray="2 3"/>
-          <circle cx="100" cy="20" r="4" fill={color}/>
-          <circle cx="60" cy="20" r="2.5" fill={color}/>
-          <circle cx="140" cy="20" r="2.5" fill={color}/>
-        </svg>
-      );
-    };
-
-    const FallingEffectOverlay = ({ type }) => {
-      if (!type || type === 'none') return null;
-      const items = Array.from({ length: 14 });
-      return (
-        <div className="pointer-events-none fixed inset-0 overflow-hidden z-20">
-          {items.map((_, i) => {
-            const left = `${(i * 7.3) % 100}%`;
-            const delay = `${(i * 0.7) % 6}s`;
-            const duration = `${7 + (i % 5)}s`;
-            const isFloatUp = type === 'butterflies' || type === 'fireflies';
-            return (
-              <div
-                key={i}
-                className={`absolute ${isFloatUp ? '-bottom-6 animate-float-up' : '-top-6 animate-fall'} opacity-75`}
-                style={{ left, animationDelay: delay, animationDuration: duration }}
-              >
-                {type === 'petals' && (
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="#E6A4B4">
-                    <path d="M12 2C8 6 4 10 6 16C8 20 12 22 12 22C12 22 16 20 18 16C20 10 16 6 12 2Z" />
-                  </svg>
-                )}
-                {type === 'sparkles' && (
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="#D4AF37">
-                    <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" />
-                  </svg>
-                )}
-                {type === 'butterflies' && (
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="#38BDF8">
-                    <path d="M12 12C9 6 2 4 3 11C3.5 14 8 15 12 13C16 15 20.5 14 21 11C22 4 15 6 12 12ZM12 13C9 14 6 18 8 20C10 21 11.5 18 12 15C12.5 18 14 21 16 20C18 18 15 14 12 13Z" />
-                  </svg>
-                )}
-                {type === 'fireflies' && (
-                  <span className="block w-2.5 h-2.5 rounded-full bg-amber-300 shadow-[0_0_10px_#FCD34D]" />
-                )}
-                {type === 'snow' && (
-                  <span className="block w-2 h-2 rounded-full bg-white/90 shadow-[0_0_6px_#FFFFFF]" />
-                )}
-              </div>
-            );
-          })}
-        </div>
-      );
-    };
-
-    const DEFAULT_WEBSITE_SETTINGS = {
+    // =========================================================================
+    // DATA KONFIGURASI & TEMPLATE KATALOG
+    // =========================================================================
+    const DEFAULT_SETTINGS = {
       brandName: "SS Invitia",
       tagline: "Digital Wedding Invitation",
       adminSlug: "akses-panel-7x9k",
@@ -215,12 +108,12 @@
       footerText: "© 2026 SS Invitia Digital Wedding. Hak Cipta Dilindungi.",
       instagram: "@ssinvitia.id",
       advantages: [
-        { id: 'adv1', title: 'Desain Luxury & Eksklusif', desc: 'Dirancang oleh desainer profesional dengan estetika pernikahan modern & adat.', icon: 'Crown' },
-        { id: 'adv2', title: 'Animasi Interaktif Halus', desc: 'Efek kelopak bunga jatuh, kupu-kupu terbang, dan motion yang memanjakan mata.', icon: 'Wand2' },
-        { id: 'adv3', title: 'Link Tamu Unlimited', desc: 'Kirim undangan personal dengan nama masing-masing tamu secara otomatis.', icon: 'MailOpen' },
-        { id: 'adv4', title: 'RSVP & Buku Tamu Realtime', desc: 'Pantau konfirmasi kehadiran dan doa restu tamu langsung dari dashboard.', icon: 'CheckSquare' },
-        { id: 'adv5', title: 'Amplop Digital & Kado', desc: 'Memudahkan tamu mengirim tanda kasih via transfer bank & e-wallet.', icon: 'Gift' },
-        { id: 'adv6', title: 'Pengerjaan Cepat & Revisi', desc: 'Proses pembuatan kilat dengan dukungan revisi hingga hari bahagia Anda.', icon: 'Zap' }
+        { id: 'adv1', title: 'Desain Luxury & Eksklusif', desc: 'Dirancang oleh desainer profesional dengan estetika pernikahan modern & adat.' },
+        { id: 'adv2', title: 'Animasi Interaktif Halus', desc: 'Efek kelopak bunga jatuh, kupu-kupu terbang, dan motion scroll yang memanjakan mata.' },
+        { id: 'adv3', title: 'Link Tamu Unlimited', desc: 'Kirim undangan personal dengan nama masing-masing tamu secara otomatis.' },
+        { id: 'adv4', title: 'RSVP & Buku Tamu Realtime', desc: 'Pantau konfirmasi kehadiran dan doa restu tamu langsung dari dashboard.' },
+        { id: 'adv5', title: 'Amplop Digital & Kado', desc: 'Memudahkan tamu mengirim tanda kasih via transfer bank & e-wallet.' },
+        { id: 'adv6', title: 'Pengerjaan Cepat & Revisi', desc: 'Proses pembuatan kilat dengan dukungan revisi hingga hari bahagia Anda.' }
       ],
       faqs: [
         { id: 'faq1', q: 'Berapa lama proses pembuatan undangan digital?', a: 'Proses pengerjaan standar memakan waktu 1x24 jam setelah data lengkap kami terima.' },
@@ -230,34 +123,6 @@
       ]
     };
 
-    const ANIMATION_LIBRARY = [
-      { id: 'none', name: 'Tanpa Animasi', category: 'Basic', cssClass: '' },
-      { id: 'fade-in', name: 'Fade In Smooth', category: 'Entrance', cssClass: 'anim-fade-in' },
-      { id: 'fade-up', name: 'Elegant Fade Up', category: 'Entrance', cssClass: 'anim-fade-up' },
-      { id: 'zoom-in', name: 'Royal Zoom In', category: 'Entrance', cssClass: 'anim-zoom-in' },
-      { id: 'slide-left', name: 'Slide From Left', category: 'Entrance', cssClass: 'anim-slide-left' },
-      { id: 'slide-right', name: 'Slide From Right', category: 'Entrance', cssClass: 'anim-slide-right' },
-      { id: 'blur-in', name: 'Cinematic Blur Reveal', category: 'Entrance', cssClass: 'anim-blur-in' },
-      { id: 'floating', name: 'Gentle Floating', category: 'Continuous', cssClass: 'anim-floating' },
-      { id: 'sway', name: 'Floral Breeze Sway', category: 'Continuous', cssClass: 'anim-sway' },
-      { id: 'petals', name: 'Falling Rose Petals', category: 'Wedding Effect', cssClass: 'effect-petals' },
-      { id: 'sparkles', name: 'Golden Sparkles', category: 'Wedding Effect', cssClass: 'effect-sparkles' },
-      { id: 'butterflies', name: 'Romantic Butterflies', category: 'Wedding Effect', cssClass: 'effect-butterflies' },
-      { id: 'fireflies', name: 'Dreamy Fireflies', category: 'Wedding Effect', cssClass: 'effect-fireflies' },
-      { id: 'snow', name: 'Soft Snow & Starlight', category: 'Wedding Effect', cssClass: 'effect-snow' }
-    ];
-
-    const DEFAULT_TEMPLATE_CONFIG = {
-      theme: {
-        bg: '#FDFBF7', surface: '#F7F1E5', text: '#2C241E', accent: '#B8860B', secondary: '#E6D5B8', iconColor: '#B8860B',
-        headingFont: "'Cormorant Garamond', Georgia, serif", scriptFont: "'Great Vibes', cursive", bodyFont: "'Plus Jakarta Sans', sans-serif",
-        specialEffect: 'petals', ornamentStyle: 'royal-flourish', photoFrame: 'arch',
-        photoAnimation: 'zoom-in', textAnimation: 'fade-up', ornamentAnimation: 'sway', motionSpeed: 'normal',
-        bgPattern: 'none', headingSize: 28, bodySize: 14, letterSpacing: 2, hidePhotos: false,
-        darkSectionBg: '#2C241E', darkSectionText: '#FDFBF7'
-      }
-    };
-
     const INITIAL_PRODUCTS = [
       {
         id: 'prod-royal-gold-01', name: 'Royal Gold Arch 01', slug: 'royal-gold-arch-01',
@@ -265,8 +130,14 @@
         description: 'Desain undangan digital mewah bernuansa emas dan ivory dengan bingkai foto kubah klasik (Arch), ornamen royal flourish, dan efek kelopak mawar jatuh.',
         normalPrice: 250000, promoPrice: 149000, hasPhoto: true, isBestSeller: true, status: 'published',
         categories: ['Luxury Gold', 'Adat Jawa', 'Islam', 'Dengan Foto', 'Pernikahan'],
-        coverImage: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80',
-        designConfig: DEFAULT_TEMPLATE_CONFIG
+        coverImage: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=700&q=75',
+        theme: {
+          bg: '#FDFBF7', surface: '#F7F1E5', text: '#2C241E', accent: '#B8860B', secondary: '#E6D5B8',
+          headingFont: "'Cormorant Garamond', Georgia, serif", scriptFont: "'Great Vibes', cursive",
+          specialEffect: 'petals', ornamentStyle: 'royal-flourish', photoFrame: 'arch', bgPattern: 'none',
+          photoAnimation: 'zoom-in', textAnimation: 'fade-up', ornamentAnimation: 'sway', hidePhotos: false,
+          darkSectionBg: '#2C241E', darkSectionText: '#FDFBF7'
+        }
       },
       {
         id: 'prod-sage-botanical-02', name: 'Sage Botanical Oval', slug: 'sage-botanical-oval',
@@ -274,14 +145,13 @@
         description: 'Nuansa hijau sage garden dengan foto berbingkai oval klasik, tekstur polka lembut, ornamen daun botanical, serta animasi kilau emas melayang.',
         normalPrice: 220000, promoPrice: 129000, hasPhoto: true, isBestSeller: true, status: 'published',
         categories: ['Minimalist Luxury', 'Floral Romantic', 'Universal / Netral', 'Dengan Foto', 'Pernikahan'],
-        coverImage: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80',
-        designConfig: {
-          theme: {
-            ...DEFAULT_TEMPLATE_CONFIG.theme,
-            bg: '#F4F7F4', surface: '#EAF0EA', text: '#223325', accent: '#4D7354', iconColor: '#4D7354', secondary: '#D0DFD2',
-            headingFont: "'Playfair Display', Georgia, serif", specialEffect: 'sparkles', ornamentStyle: 'floral-vine', photoFrame: 'oval', bgPattern: 'dots',
-            darkSectionBg: '#1E2E21', darkSectionText: '#F4F7F4'
-          }
+        coverImage: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=700&q=75',
+        theme: {
+          bg: '#F4F7F4', surface: '#EAF0EA', text: '#223325', accent: '#4D7354', secondary: '#D0DFD2',
+          headingFont: "'Playfair Display', Georgia, serif", scriptFont: "'Great Vibes', cursive",
+          specialEffect: 'sparkles', ornamentStyle: 'floral-vine', photoFrame: 'oval', bgPattern: 'dots',
+          photoAnimation: 'zoom-in', textAnimation: 'fade-up', ornamentAnimation: 'sway', hidePhotos: false,
+          darkSectionBg: '#1E2E21', darkSectionText: '#F4F7F4'
         }
       },
       {
@@ -290,14 +160,13 @@
         description: 'Didesain khusus untuk pernikahan islami tanpa menampilkan foto mempelai dengan monogram kaligrafi, ornamen bintang geometris, dan efek kunang-kunang cahaya.',
         normalPrice: 200000, promoPrice: 119000, hasPhoto: false, isBestSeller: false, status: 'published',
         categories: ['Islamic Elegant', 'Islam', 'Tanpa Foto', 'Pernikahan'],
-        coverImage: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80',
-        designConfig: {
-          theme: {
-            ...DEFAULT_TEMPLATE_CONFIG.theme,
-            bg: '#FAF7F0', surface: '#F2ECE0', text: '#2A221A', accent: '#9E7B2F', iconColor: '#9E7B2F', secondary: '#E5D8BE',
-            headingFont: "'Cinzel', serif", specialEffect: 'fireflies', ornamentStyle: 'islamic-star', photoFrame: 'none', hidePhotos: true, bgPattern: 'grid',
-            darkSectionBg: '#241E17', darkSectionText: '#FAF7F0'
-          }
+        coverImage: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=700&q=75',
+        theme: {
+          bg: '#FAF7F0', surface: '#F2ECE0', text: '#2A221A', accent: '#9E7B2F', secondary: '#E5D8BE',
+          headingFont: "'Cinzel', serif", scriptFont: "'Great Vibes', cursive",
+          specialEffect: 'fireflies', ornamentStyle: 'islamic-star', photoFrame: 'none', bgPattern: 'grid',
+          photoAnimation: 'blur-in', textAnimation: 'fade-up', ornamentAnimation: 'sway', hidePhotos: true,
+          darkSectionBg: '#241E17', darkSectionText: '#FAF7F0'
         }
       },
       {
@@ -306,14 +175,13 @@
         description: 'Gaya Korean modern bernuansa biru langit lembut dengan bingkai kotak halus ala editorial dan animasi kupu-kupu terbang romantis.',
         normalPrice: 240000, promoPrice: 139000, hasPhoto: true, isBestSeller: true, status: 'published',
         categories: ['Korean Style', 'Minimalist Luxury', 'Universal / Netral', 'Dengan Foto', 'Pernikahan'],
-        coverImage: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=800&q=80',
-        designConfig: {
-          theme: {
-            ...DEFAULT_TEMPLATE_CONFIG.theme,
-            bg: '#F0F9FF', surface: '#E0F2FE', text: '#0F172A', accent: '#0284C7', iconColor: '#0284C7', secondary: '#BAE6FD',
-            headingFont: "'Montserrat', sans-serif", specialEffect: 'butterflies', ornamentStyle: 'minimal-diamond', photoFrame: 'rounded',
-            darkSectionBg: '#0C4A6E', darkSectionText: '#F0F9FF'
-          }
+        coverImage: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=700&q=75',
+        theme: {
+          bg: '#F0F9FF', surface: '#E0F2FE', text: '#0F172A', accent: '#0284C7', secondary: '#BAE6FD',
+          headingFont: "'Montserrat', sans-serif", scriptFont: "'Great Vibes', cursive",
+          specialEffect: 'butterflies', ornamentStyle: 'minimal-diamond', photoFrame: 'rounded', bgPattern: 'none',
+          photoAnimation: 'slide-left', textAnimation: 'fade-up', ornamentAnimation: 'sway', hidePhotos: false,
+          darkSectionBg: '#0C4A6E', darkSectionText: '#F0F9FF'
         }
       },
       {
@@ -322,14 +190,13 @@
         description: 'Kemewahan warna merah burgundy dipadukan dengan foto berbingkai lingkaran medali klasik dan tipografi kerajaan Eropa yang megah.',
         normalPrice: 280000, promoPrice: 169000, hasPhoto: true, isBestSeller: true, status: 'published',
         categories: ['Royal Classic', 'Adat Batak', 'Kristen', 'Dengan Foto', 'Pernikahan'],
-        coverImage: 'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=800&q=80',
-        designConfig: {
-          theme: {
-            ...DEFAULT_TEMPLATE_CONFIG.theme,
-            bg: '#FAF3F3', surface: '#F3E4E6', text: '#3B181E', accent: '#80182A', iconColor: '#80182A', secondary: '#E8C8CE',
-            headingFont: "'Cinzel', serif", specialEffect: 'petals', ornamentStyle: 'royal-flourish', photoFrame: 'circle', bgPattern: 'dots',
-            darkSectionBg: '#3B1219', darkSectionText: '#FAF3F3'
-          }
+        coverImage: 'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=700&q=75',
+        theme: {
+          bg: '#FAF3F3', surface: '#F3E4E6', text: '#3B181E', accent: '#80182A', secondary: '#E8C8CE',
+          headingFont: "'Cinzel', serif", scriptFont: "'Great Vibes', cursive",
+          specialEffect: 'petals', ornamentStyle: 'royal-flourish', photoFrame: 'circle', bgPattern: 'dots',
+          photoAnimation: 'zoom-in', textAnimation: 'fade-up', ornamentAnimation: 'sway', hidePhotos: false,
+          darkSectionBg: '#3B1219', darkSectionText: '#FAF3F3'
         }
       },
       {
@@ -338,22 +205,21 @@
         description: 'Tema malam elegan berlatar hitam pekat dengan aksen emas berkilau, bingkai lingkaran cahaya, dan efek partikel salju bintang lembut.',
         normalPrice: 290000, promoPrice: 179000, hasPhoto: true, isBestSeller: false, status: 'published',
         categories: ['Dark Elegant', 'Luxury Gold', 'Katolik', 'Dengan Foto', 'Pernikahan'],
-        coverImage: 'https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=800&q=80',
-        designConfig: {
-          theme: {
-            ...DEFAULT_TEMPLATE_CONFIG.theme,
-            bg: '#12141A', surface: '#1B1E26', text: '#F5F0E6', accent: '#D4AF37', iconColor: '#D4AF37', secondary: '#2E3240',
-            headingFont: "'Playfair Display', Georgia, serif", specialEffect: 'snow', ornamentStyle: 'minimal-diamond', photoFrame: 'circle', bgPattern: 'grid',
-            darkSectionBg: '#090A0D', darkSectionText: '#F5F0E6'
-          }
+        coverImage: 'https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=700&q=75',
+        theme: {
+          bg: '#12141A', surface: '#1B1E26', text: '#F5F0E6', accent: '#D4AF37', secondary: '#2E3240',
+          headingFont: "'Playfair Display', Georgia, serif", scriptFont: "'Great Vibes', cursive",
+          specialEffect: 'snow', ornamentStyle: 'minimal-diamond', photoFrame: 'circle', bgPattern: 'grid',
+          photoAnimation: 'blur-in', textAnimation: 'fade-up', ornamentAnimation: 'sway', hidePhotos: false,
+          darkSectionBg: '#090A0D', darkSectionText: '#F5F0E6'
         }
       }
     ];
 
-    const SAMPLE_INVITATION_DATA = {
+    const SAMPLE_INVITATION = {
       id: 'inv-habib-adiba', slug: 'habib-adiba', templateName: 'Royal Gold Arch 01',
-      groom: { fullName: 'Muhammad Habib Al-Fatih, S.T.', nickName: 'Habib', fatherName: 'Bapak H. Ahmad Sulaiman', motherName: 'Ibu Hj. Siti Aminah', childOrder: 'Putra Pertama', instagram: '@habibalfatih', photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80' },
-      bride: { fullName: 'Adiba Khanza Azzahra, S.Ked.', nickName: 'Adiba', fatherName: 'Bapak Drs. H. Hendra Wijaya', motherName: 'Ibu Hj. Ratna Dewi', childOrder: 'Putri Kedua', instagram: '@adibakhanza', photo: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=500&q=80' },
+      groom: { fullName: 'Muhammad Habib Al-Fatih, S.T.', nickName: 'Habib', fatherName: 'Bapak H. Ahmad Sulaiman', motherName: 'Ibu Hj. Siti Aminah', childOrder: 'Putra Pertama', photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=450&q=75' },
+      bride: { fullName: 'Adiba Khanza Azzahra, S.Ked.', nickName: 'Adiba', fatherName: 'Bapak Drs. H. Hendra Wijaya', motherName: 'Ibu Hj. Ratna Dewi', childOrder: 'Putri Kedua', photo: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=450&q=75' },
       events: {
         akadDate: '2026-12-20', akadTime: '08:00 - 10:00 WIB', akadVenue: 'Masjid Agung Al-Azhar, Kebayoran Baru, Jakarta Selatan', akadMapUrl: 'https://maps.google.com',
         resepsiDate: '2026-12-20', resepsiTime: '11:00 - 14:00 WIB', resepsiVenue: 'The Ritz-Carlton Ballroom, Mega Kuningan, Jakarta', resepsiMapUrl: 'https://maps.google.com'
@@ -361,919 +227,779 @@
       content: {
         quote: '“Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.”',
         quoteSource: 'QS. Ar-Rum: 21',
-        coverPhoto: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80',
+        coverPhoto: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=75',
         musicUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
         bankAccounts: [
           { bank: 'Bank BCA', number: '8830918273', holder: 'Muhammad Habib Al-Fatih' },
           { bank: 'Bank Mandiri', number: '1240009812736', holder: 'Adiba Khanza Azzahra' }
         ],
-        giftAddress: 'Jl. Wijaya Kusuma No. 45, Kebayoran Baru, Jakarta Selatan 12160',
         loveStory: [
           { year: '2022', title: 'Pertemuan Pertama', desc: 'Bertemu secara tidak sengaja dalam sebuah seminar kesehatan dan teknologi di Jakarta.' },
           { year: '2024', title: 'Menjalin Komitmen', desc: 'Memutuskan untuk melangkah ke jenjang yang lebih serius dengan restu kedua orang tua.' },
           { year: '2026', title: 'Khittbah & Pernikahan', desc: 'Mengikat janji suci pernikahan untuk membangun keluarga sakinah mawaddah warahmah.' }
         ],
         gallery: [
-          'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80',
-          'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80',
-          'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=600&q=80',
-          'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=600&q=80'
+          'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=500&q=75',
+          'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=500&q=75',
+          'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=500&q=75',
+          'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=500&q=75'
         ]
       },
-      designConfig: DEFAULT_TEMPLATE_CONFIG
+      theme: INITIAL_PRODUCTS[0].theme
     };
 
-    const ScrollAnimate = ({ animation = 'fade-up', delay = 0, speed = 'normal', forceVisible = false, className = '', children }) => {
-      const [inView, setInView] = useState(forceVisible);
-      const ref = useRef(null);
+    // =========================================================================
+    // ORNAMEN & PARTIKEL SVG RINGAN
+    // =========================================================================
+    function LuxuryOrnament({ color = "#B8860B", style = "royal-flourish", className = "w-32 h-8" }) {
+      if (style === 'floral-vine') {
+        return e('svg', { viewBox: '0 0 200 40', fill: 'none', className },
+          e('path', { d: 'M20 20C55 20 75 8 100 20C125 32 145 20 180 20', stroke: color, strokeWidth: '1.5', strokeLinecap: 'round' }),
+          e('path', { d: 'M70 14C65 6 55 8 58 15C61 20 68 18 70 14Z', fill: color, fillOpacity: '0.6' }),
+          e('path', { d: 'M130 26C135 34 145 32 142 25C139 20 132 22 130 26Z', fill: color, fillOpacity: '0.6' }),
+          e('circle', { cx: '100', cy: '20', r: '4.5', stroke: color, strokeWidth: '1.5', fill: '#FFFFFF' })
+        );
+      }
+      if (style === 'islamic-star') {
+        return e('svg', { viewBox: '0 0 200 40', fill: 'none', className },
+          e('line', { x1: '20', y1: '20', x2: '78', y2: '20', stroke: color, strokeWidth: '1.2' }),
+          e('line', { x1: '122', y1: '20', x2: '180', y2: '20', stroke: color, strokeWidth: '1.2' }),
+          e('rect', { x: '91', y: '11', width: '18', height: '18', stroke: color, strokeWidth: '1.5', transform: 'rotate(45 100 20)' }),
+          e('rect', { x: '91', y: '11', width: '18', height: '18', stroke: color, strokeWidth: '1.2' })
+        );
+      }
+      if (style === 'minimal-diamond') {
+        return e('svg', { viewBox: '0 0 200 40', fill: 'none', className },
+          e('line', { x1: '30', y1: '20', x2: '88', y2: '20', stroke: color, strokeWidth: '1' }),
+          e('line', { x1: '112', y1: '20', x2: '170', y2: '20', stroke: color, strokeWidth: '1' }),
+          e('polygon', { points: '100,12 108,20 100,28 92,20', stroke: color, strokeWidth: '1.5', fill: 'none' })
+        );
+      }
+      return e('svg', { viewBox: '0 0 200 40', fill: 'none', className },
+        e('path', { d: 'M100 20C85 20 75 5 60 5C45 5 35 20 10 20', stroke: color, strokeWidth: '1.5', strokeLinecap: 'round' }),
+        e('path', { d: 'M100 20C115 20 125 5 140 5C155 5 165 20 190 20', stroke: color, strokeWidth: '1.5', strokeLinecap: 'round' }),
+        e('circle', { cx: '100', cy: '20', r: '4', fill: color })
+      );
+    }
 
+    function FallingEffectOverlay({ type }) {
+      if (!type || type === 'none') return null;
+      const items = Array.from({ length: 12 });
+      const isFloatUp = type === 'butterflies' || type === 'fireflies';
+      return e('div', { className: 'pointer-events-none fixed inset-0 overflow-hidden z-20' },
+        items.map((_, i) => e('div', {
+          key: i,
+          className: `absolute ${isFloatUp ? '-bottom-6 animate-float-up' : '-top-6 animate-fall'} opacity-75`,
+          style: { left: `${(i * 8.1) % 100}%`, animationDelay: `${(i * 0.7) % 5}s`, animationDuration: `${7 + (i % 4)}s` }
+        },
+          type === 'petals' ? e('svg', { width: 15, height: 15, viewBox: '0 0 24 24', fill: '#E6A4B4' }, e('path', { d: 'M12 2C8 6 4 10 6 16C8 20 12 22 12 22C12 22 16 20 18 16C20 10 16 6 12 2Z' })) :
+          type === 'sparkles' ? e('svg', { width: 13, height: 13, viewBox: '0 0 24 24', fill: '#D4AF37' }, e('path', { d: 'M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z' })) :
+          type === 'butterflies' ? e('svg', { width: 18, height: 18, viewBox: '0 0 24 24', fill: '#38BDF8' }, e('path', { d: 'M12 12C9 6 2 4 3 11C3.5 14 8 15 12 13C16 15 20.5 14 21 11C22 4 15 6 12 12Z' })) :
+          type === 'fireflies' ? e('span', { className: 'block w-2.5 h-2.5 rounded-full bg-amber-300 shadow-[0_0_10px_#FCD34D]' }) :
+          e('span', { className: 'block w-2 h-2 rounded-full bg-white/90 shadow-[0_0_6px_#FFFFFF]' })
+        ))
+      );
+    }
+
+    function ScrollAnimate({ animation = 'fade-up', delay = 0, className = '', children }) {
+      const [inView, setInView] = useState(false);
+      const ref = useRef(null);
       useEffect(() => {
-        if (forceVisible) { setInView(true); return; }
         const el = ref.current;
         if (!el || typeof IntersectionObserver === 'undefined') { setInView(true); return; }
-        const observer = new IntersectionObserver(([entry]) => {
-          if (entry.isIntersecting) { setInView(true); observer.unobserve(el); }
-        }, { threshold: 0.12 });
-        observer.observe(el);
-        return () => observer.disconnect();
-      }, [forceVisible]);
+        const obs = new IntersectionObserver(([entry]) => {
+          if (entry.isIntersecting) { setInView(true); obs.unobserve(el); }
+        }, { threshold: 0.1 });
+        obs.observe(el);
+        return () => obs.disconnect();
+      }, []);
+      const animClass = inView && animation !== 'none' ? `anim-${animation}` : '';
+      return e('div', {
+        ref,
+        className: `${className} ${animation !== 'none' && !inView ? 'opacity-0 translate-y-4' : ''} ${animClass}`,
+        style: { animationDelay: `${delay}ms` }
+      }, children);
+    }
 
-      const animObj = ANIMATION_LIBRARY.find(a => a.id === animation);
-      const animClass = inView && animObj ? animObj.cssClass : '';
-      const durationMap = { slow: '1.25s', normal: '0.85s', fast: '0.5s' };
-
-      return (
-        <div
-          ref={ref}
-          className={`${className} ${animation !== 'none' && !inView ? 'opacity-0 translate-y-4' : ''} ${animClass}`}
-          style={{ animationDelay: `${delay}ms`, animationDuration: durationMap[speed] || '0.85s' }}
-        >
-          {children}
-        </div>
-      );
-    };
-
-    // ============================================================================
-    // TAMPILAN UNDANGAN DIGITAL LENGKAP
-    // ============================================================================
-    const InvitationView = ({ data, config, guestName = "Tamu Spesial", onBack }) => {
+    // =========================================================================
+    // KOMPONEN HALAMAN UNDANGAN DIGITAL LENGKAP
+    // =========================================================================
+    function InvitationView({ data, themeConfig, guestName = "Tamu Undangan", onBack }) {
       const [opened, setOpened] = useState(false);
       const [playing, setPlaying] = useState(false);
-      const [copiedBank, setCopiedBank] = useState(null);
+      const [copiedIdx, setCopiedIdx] = useState(null);
       const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
       const [rsvpList, setRsvpList] = useState([
         { id: 1, name: 'Bapak Dr. Hendra & Keluarga', attendance: 'Hadir', guests: 2, message: 'Selamat menempuh hidup baru Habib & Adiba! Semoga menjadi keluarga sakinah mawaddah warahmah.' },
         { id: 2, name: 'dr. Nabila Putri', attendance: 'Hadir', guests: 1, message: 'MasyaAllah tabarakallah, lancar sampai hari H ya Adiba sayang!' }
       ]);
-      const [rsvpForm, setRsvpForm] = useState({
-        name: guestName !== "Tamu Spesial" && guestName !== "Tamu Demo" && guestName !== "Tamu Undangan Demo" ? guestName : "",
-        attendance: "Hadir",
-        guests: 2,
-        message: ""
-      });
+      const [rsvpForm, setRsvpForm] = useState({ name: guestName !== 'Tamu Undangan' && guestName !== 'Tamu Undangan Demo' ? guestName : '', attendance: 'Hadir', guests: 2, message: '' });
       const [rsvpSent, setRsvpSent] = useState(false);
       const audioRef = useRef(null);
-      const topRef = useRef(null);
 
-      const theme = { ...DEFAULT_TEMPLATE_CONFIG.theme, ...(config?.theme || {}) };
-      const isNoPhotoMode = theme.hidePhotos || theme.photoFrame === 'none';
+      const theme = { ...INITIAL_PRODUCTS[0].theme, ...(themeConfig || data.theme || {}) };
+      const isNoPhoto = theme.hidePhotos || theme.photoFrame === 'none';
 
-      useEffect(() => {
-        window.scrollTo({ top: 0, behavior: 'instant' });
-      }, []);
+      useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' }); }, []);
 
       useEffect(() => {
-        const targetDate = new Date(`${data.events?.akadDate || '2026-12-20'}T08:00:00`).getTime();
-        const updateTimer = () => {
-          const now = new Date().getTime();
-          const dist = targetDate - now;
+        const target = new Date(`${data.events?.akadDate || '2026-12-20'}T08:00:00`).getTime();
+        const tick = () => {
+          const dist = target - Date.now();
           if (dist > 0) {
             setTimeLeft({
-              days: Math.floor(dist / (1000 * 60 * 60 * 24)),
-              hours: Math.floor((dist % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
-              minutes: Math.floor((dist % (1000 * 60 * 60)) / (1000 * 60)),
-              seconds: Math.floor((dist % (1000 * 60)) / 1000)
+              days: Math.floor(dist / 86400000),
+              hours: Math.floor((dist % 86400000) / 3600000),
+              minutes: Math.floor((dist % 3600000) / 60000),
+              seconds: Math.floor((dist % 60000) / 1000)
             });
           }
         };
-        updateTimer();
-        const interval = setInterval(updateTimer, 1000);
-        return () => clearInterval(interval);
+        tick();
+        const t = setInterval(tick, 1000);
+        return () => clearInterval(t);
       }, [data.events?.akadDate]);
 
       const handleOpen = () => {
         setOpened(true);
         window.scrollTo({ top: 0, behavior: 'instant' });
-        topRef.current?.scrollIntoView({ behavior: 'instant', block: 'start' });
         if (audioRef.current) {
           audioRef.current.play().then(() => setPlaying(true)).catch(() => {});
         }
       };
 
-      const toggleMusic = () => {
+      const toggleAudio = () => {
         if (!audioRef.current) return;
-        if (playing) {
-          audioRef.current.pause();
-          setPlaying(false);
-        } else {
-          audioRef.current.play().then(() => setPlaying(true)).catch(() => {});
-        }
+        if (playing) { audioRef.current.pause(); setPlaying(false); }
+        else { audioRef.current.play().then(() => setPlaying(true)).catch(() => {}); }
       };
 
-      const handleCopyBank = (num, idx) => {
+      const copyText = (txt, idx) => {
         try {
           const el = document.createElement('textarea');
-          el.value = num;
-          document.body.appendChild(el);
-          el.select();
-          document.execCommand('copy');
-          document.body.removeChild(el);
-        } catch (e) {
-          navigator.clipboard?.writeText(num);
-        }
-        setCopiedBank(idx);
-        setTimeout(() => setCopiedBank(null), 2500);
+          el.value = txt; document.body.appendChild(el); el.select(); document.execCommand('copy'); document.body.removeChild(el);
+        } catch (err) { navigator.clipboard?.writeText(txt); }
+        setCopiedIdx(idx);
+        setTimeout(() => setCopiedIdx(null), 2500);
       };
 
-      const handleRsvpSubmit = async (e) => {
-        e.preventDefault();
+      const submitRsvp = async (ev) => {
+        ev.preventDefault();
         if (!rsvpForm.name.trim() || !rsvpForm.message.trim()) return;
-        const newEntry = { id: Date.now(), ...rsvpForm };
-        setRsvpList([newEntry, ...rsvpList]);
-        setRsvpForm({ ...rsvpForm, message: "" });
+        const entry = { id: Date.now(), ...rsvpForm, invitationId: data.slug, createdAt: new Date().toISOString() };
+        setRsvpList([entry, ...rsvpList]);
+        setRsvpForm({ ...rsvpForm, message: '' });
         setRsvpSent(true);
         setTimeout(() => setRsvpSent(false), 3500);
-
         try {
           const fb = window.__FIREBASE__;
-          if (fb) {
-            await fb.fns.setDoc(
-              fb.fns.doc(fb.db, 'artifacts', 'ssinvitia-prod', 'public', 'data', 'rsvp_responses', `rsvp-${newEntry.id}`),
-              { ...newEntry, invitationId: data.slug, createdAt: new Date().toISOString() }
-            );
-          }
+          if (fb) await fb.fns.setDoc(fb.fns.doc(fb.db, 'artifacts', 'ssinvitia-prod', 'public', 'data', 'rsvp_responses', `rsvp-${entry.id}`), entry);
         } catch (err) {}
       };
 
-      const patternBg = theme.bgPattern === 'dots'
-        ? { backgroundImage: `radial-gradient(${theme.accent}22 1px, transparent 1px)`, backgroundSize: '18px 18px' }
-        : theme.bgPattern === 'grid'
-        ? { backgroundImage: `linear-gradient(to right, ${theme.accent}14 1px, transparent 1px), linear-gradient(to bottom, ${theme.accent}14 1px, transparent 1px)`, backgroundSize: '24px 24px' }
-        : {};
+      const heroFrame = theme.photoFrame === 'circle' ? 'w-52 h-52 rounded-full' : theme.photoFrame === 'oval' ? 'w-48 h-64 rounded-[50%]' : theme.photoFrame === 'rounded' ? 'w-52 h-60 rounded-3xl' : 'w-48 h-60 rounded-t-full';
+      const coupleFrame = theme.photoFrame === 'circle' ? 'w-36 h-36 rounded-full' : theme.photoFrame === 'oval' ? 'w-32 h-44 rounded-[50%]' : theme.photoFrame === 'rounded' ? 'w-36 h-40 rounded-3xl' : 'w-32 h-44 rounded-t-full';
+      const patternBg = theme.bgPattern === 'dots' ? { backgroundImage: `radial-gradient(${theme.accent}22 1px, transparent 1px)`, backgroundSize: '18px 18px' } : theme.bgPattern === 'grid' ? { backgroundImage: `linear-gradient(to right, ${theme.accent}14 1px, transparent 1px), linear-gradient(to bottom, ${theme.accent}14 1px, transparent 1px)`, backgroundSize: '24px 24px' } : {};
 
-      const heroFrameClass = theme.photoFrame === 'circle'
-        ? 'w-52 h-52 rounded-full'
-        : theme.photoFrame === 'oval'
-        ? 'w-48 h-64 rounded-[50%]'
-        : theme.photoFrame === 'rounded'
-        ? 'w-52 h-60 rounded-3xl'
-        : 'w-48 h-60 rounded-t-full';
+      return e('div', { className: 'min-h-screen relative overflow-x-hidden', style: { backgroundColor: theme.bg, color: theme.text, ...patternBg } },
+        e('audio', { ref: audioRef, src: data.content?.musicUrl, loop: true }),
+        opened && e(FallingEffectOverlay, { type: theme.specialEffect }),
+        onBack && e('button', { onClick: onBack, className: 'fixed top-4 left-4 z-50 px-4 py-2 rounded-full bg-slate-900/90 text-white text-xs font-semibold shadow-lg backdrop-blur-md border border-white/15' }, '← Kembali ke Katalog'),
+        opened && e('button', { onClick: toggleAudio, className: 'fixed bottom-5 right-5 z-40 w-11 h-11 rounded-full shadow-xl flex items-center justify-center text-white text-sm font-bold', style: { backgroundColor: theme.accent } }, playing ? '🔊' : '🔇'),
 
-      const coupleFrameClass = theme.photoFrame === 'circle'
-        ? 'w-36 h-36 rounded-full'
-        : theme.photoFrame === 'oval'
-        ? 'w-32 h-44 rounded-[50%]'
-        : theme.photoFrame === 'rounded'
-        ? 'w-36 h-40 rounded-3xl'
-        : 'w-32 h-44 rounded-t-full';
+        // COVER PEMBUKA
+        !opened && e('div', {
+          className: 'fixed inset-0 z-40 flex items-center justify-center p-6 text-center text-white',
+          style: {
+            backgroundColor: '#161310',
+            backgroundImage: isNoPhoto ? `radial-gradient(circle at center, ${theme.accent}33 0%, #161310 85%)` : `linear-gradient(rgba(15,15,20,0.72), rgba(15,15,20,0.88)), url(${data.content?.coverPhoto})`,
+            backgroundSize: 'cover', backgroundPosition: 'center'
+          }
+        },
+          e('div', { className: 'max-w-md w-full border rounded-3xl p-8 backdrop-blur-md bg-black/35 shadow-2xl anim-fade-up', style: { borderColor: `${theme.accent}66` } },
+            e('p', { className: 'text-xs uppercase tracking-[0.3em] text-white/80 mb-2' }, 'The Wedding Of'),
+            e('h1', { className: 'text-5xl md:text-6xl mb-3 text-white', style: { fontFamily: theme.scriptFont } }, `${data.groom?.nickName} & ${data.bride?.nickName}`),
+            e(LuxuryOrnament, { color: theme.accent, style: theme.ornamentStyle, className: 'w-40 h-8 mx-auto mb-6' }),
+            e('div', { className: 'bg-white/10 border border-white/15 rounded-2xl p-4 mb-6' },
+              e('p', { className: 'text-xs text-white/75' }, 'Kepada Yth. Bapak/Ibu/Saudara/i:'),
+              e('p', { className: 'text-lg font-bold mt-1 text-white' }, guestName)
+            ),
+            e('button', { onClick: handleOpen, className: 'w-full py-3.5 rounded-full font-semibold text-sm text-white shadow-lg transition hover:scale-105', style: { backgroundColor: theme.accent } }, '✨ Buka Undangan')
+          )
+        ),
 
-      return (
-        <div ref={topRef} className="min-h-screen relative overflow-x-hidden" style={{ backgroundColor: theme.bg, color: theme.text, ...patternBg }}>
-          <audio ref={audioRef} src={data.content?.musicUrl} loop />
+        // KONTEN LENGKAP UNDANGAN
+        e('div', { className: 'max-w-xl mx-auto shadow-2xl min-h-screen relative' },
+          // HERO
+          e('section', { className: 'px-6 py-16 text-center' },
+            e('div', { className: 'p-6 pt-10 pb-8 border rounded-t-full relative', style: { borderColor: `${theme.accent}55` } },
+              e(ScrollAnimate, { animation: theme.textAnimation }, e('p', { className: 'text-xs uppercase tracking-[0.25em] opacity-75 mb-4' }, 'We Are Getting Married')),
+              isNoPhoto
+                ? e(ScrollAnimate, { animation: theme.photoAnimation, delay: 120 },
+                    e('div', { className: 'w-36 h-36 mx-auto rounded-full border-2 flex items-center justify-center mb-6', style: { borderColor: theme.accent, backgroundColor: `${theme.accent}14` } },
+                      e('span', { className: 'text-4xl', style: { fontFamily: theme.scriptFont, color: theme.accent } }, `${data.groom?.nickName?.[0]} & ${data.bride?.nickName?.[0]}`)
+                    )
+                  )
+                : e(ScrollAnimate, { animation: theme.photoAnimation, delay: 120 },
+                    e('div', { className: `${heroFrame} mx-auto overflow-hidden border-4 shadow-xl mb-6`, style: { borderColor: theme.accent } },
+                      e('img', { src: data.content?.coverPhoto, alt: 'Couple', className: 'w-full h-full object-cover' })
+                    )
+                  ),
+              e(ScrollAnimate, { animation: theme.textAnimation, delay: 220 },
+                e('h2', { className: 'text-5xl mb-2', style: { fontFamily: theme.scriptFont, color: theme.accent } }, `${data.groom?.nickName} & ${data.bride?.nickName}`),
+                e('p', { className: 'text-xs uppercase tracking-widest opacity-80 mt-2' }, new Date(data.events?.akadDate || '2026-12-20').toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }))
+              ),
+              e(ScrollAnimate, { animation: theme.ornamentAnimation, delay: 300 }, e(LuxuryOrnament, { color: theme.accent, style: theme.ornamentStyle, className: 'w-36 h-8 mx-auto mt-5' }))
+            )
+          ),
 
-          {opened && <FallingEffectOverlay type={theme.specialEffect} />}
+          // KUTIPAN
+          e('section', { className: 'px-8 py-12 text-center', style: { backgroundColor: theme.surface } },
+            e(ScrollAnimate, { animation: theme.ornamentAnimation }, e(LuxuryOrnament, { color: theme.accent, style: theme.ornamentStyle, className: 'w-28 h-6 mx-auto mb-4' })),
+            e(ScrollAnimate, { animation: theme.textAnimation, delay: 150 },
+              e('p', { className: 'italic text-sm leading-relaxed mb-3 opacity-90', style: { fontFamily: theme.headingFont } }, data.content?.quote),
+              e('p', { className: 'text-xs font-bold uppercase tracking-widest', style: { color: theme.accent } }, `— ${data.content?.quoteSource} —`)
+            )
+          ),
 
-          {onBack && (
-            <button onClick={onBack} className="fixed top-4 left-4 z-50 px-4 py-2 rounded-full bg-slate-900/90 text-white text-xs font-semibold shadow-lg backdrop-blur-md border border-white/15">
-              ← Kembali ke Katalog
-            </button>
-          )}
+          // PROFIL MEMPELAI
+          e('section', { className: 'px-6 py-16 text-center space-y-8' },
+            e(ScrollAnimate, { animation: theme.textAnimation },
+              e('p', { className: 'text-xs uppercase tracking-[0.25em] mb-1', style: { color: theme.accent } }, 'Assalamu’alaikum Wr. Wb.'),
+              e('h3', { className: 'font-serif text-3xl font-bold' }, 'Mempelai Berbahagia')
+            ),
+            e('div', null,
+              !isNoPhoto && e(ScrollAnimate, { animation: theme.photoAnimation },
+                e('div', { className: `${coupleFrame} mx-auto overflow-hidden border-2 p-1 mb-4 shadow-md`, style: { borderColor: theme.accent } },
+                  e('img', { src: data.groom?.photo, alt: data.groom?.nickName, className: `w-full h-full object-cover ${theme.photoFrame === 'arch' ? 'rounded-t-full' : theme.photoFrame === 'rounded' ? 'rounded-2xl' : 'rounded-full'}` })
+                )
+              ),
+              e(ScrollAnimate, { animation: theme.textAnimation, delay: 150 },
+                e('h4', { className: 'text-3xl', style: { fontFamily: theme.scriptFont, color: theme.accent } }, data.groom?.fullName),
+                e('p', { className: 'text-xs opacity-80 mt-1' }, `${data.groom?.childOrder} dari pasangan`),
+                e('p', { className: 'text-sm font-medium mt-0.5' }, `${data.groom?.fatherName} & ${data.groom?.motherName}`)
+              )
+            ),
+            e('div', { className: 'text-3xl font-serif', style: { color: theme.accent } }, '&'),
+            e('div', null,
+              !isNoPhoto && e(ScrollAnimate, { animation: theme.photoAnimation },
+                e('div', { className: `${coupleFrame} mx-auto overflow-hidden border-2 p-1 mb-4 shadow-md`, style: { borderColor: theme.accent } },
+                  e('img', { src: data.bride?.photo, alt: data.bride?.nickName, className: `w-full h-full object-cover ${theme.photoFrame === 'arch' ? 'rounded-t-full' : theme.photoFrame === 'rounded' ? 'rounded-2xl' : 'rounded-full'}` })
+                )
+              ),
+              e(ScrollAnimate, { animation: theme.textAnimation, delay: 150 },
+                e('h4', { className: 'text-3xl', style: { fontFamily: theme.scriptFont, color: theme.accent } }, data.bride?.fullName),
+                e('p', { className: 'text-xs opacity-80 mt-1' }, `${data.bride?.childOrder} dari pasangan`),
+                e('p', { className: 'text-sm font-medium mt-0.5' }, `${data.bride?.fatherName} & ${data.bride?.motherName}`)
+              )
+            )
+          ),
 
-          {opened && (
-            <button
-              onClick={toggleMusic}
-              title={playing ? "Matikan Musik" : "Putar Musik"}
-              className="fixed bottom-5 right-5 z-40 w-11 h-11 rounded-full shadow-xl flex items-center justify-center text-white transition-transform hover:scale-110"
-              style={{ backgroundColor: theme.accent }}
-            >
-              <Icon name={playing ? "Volume2" : "VolumeX"} className="w-5 h-5" />
-            </button>
-          )}
+          // COUNTDOWN
+          e('section', { className: 'px-6 py-12 text-center', style: { backgroundColor: theme.darkSectionBg, color: theme.darkSectionText } },
+            e('p', { className: 'text-xs uppercase tracking-[0.25em] mb-1 opacity-80' }, 'Menuju Hari Bahagia'),
+            e('h3', { className: 'font-serif text-3xl font-bold mb-6' }, 'Save The Date'),
+            e('div', { className: 'grid grid-cols-4 gap-3 max-w-sm mx-auto' },
+              [{ label: 'Hari', val: timeLeft.days }, { label: 'Jam', val: timeLeft.hours }, { label: 'Menit', val: timeLeft.minutes }, { label: 'Detik', val: timeLeft.seconds }].map((it, i) =>
+                e('div', { key: i, className: 'rounded-2xl p-3 border border-white/15 bg-white/5' },
+                  e('div', { className: 'text-2xl font-bold', style: { color: theme.accent } }, String(it.val).padStart(2, '0')),
+                  e('div', { className: 'text-[11px] uppercase tracking-wider opacity-75 mt-1' }, it.label)
+                )
+              )
+            )
+          ),
 
-          {/* 1. COVER PEMBUKA */}
-          {!opened && (
-            <div
-              className="fixed inset-0 z-40 flex items-center justify-center p-6 text-center text-white"
-              style={{
-                backgroundColor: '#161310',
-                backgroundImage: isNoPhotoMode
-                  ? `radial-gradient(circle at center, ${theme.accent}33 0%, #161310 85%)`
-                  : `linear-gradient(rgba(15, 15, 20, 0.72), rgba(15, 15, 20, 0.88)), url(${data.content?.coverPhoto})`,
-                backgroundSize: 'cover',
-                backgroundPosition: 'center'
-              }}
-            >
-              <div className="max-w-md w-full border rounded-3xl p-8 backdrop-blur-md bg-black/30 shadow-2xl anim-fade-up" style={{ borderColor: `${theme.accent}66` }}>
-                <p className="text-xs uppercase tracking-[0.3em] text-white/80 mb-2">The Wedding Of</p>
-                <h1 className="text-5xl md:text-6xl mb-3 text-white" style={{ fontFamily: theme.scriptFont }}>
-                  {data.groom?.nickName} & {data.bride?.nickName}
-                </h1>
-                <LuxuryOrnament color={theme.accent} style={theme.ornamentStyle} className="w-40 h-8 mx-auto mb-6" />
-                <div className="bg-white/10 border border-white/15 rounded-2xl p-4 mb-6">
-                  <p className="text-xs text-white/75">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
-                  <p className="text-lg font-bold mt-1 text-white">{guestName}</p>
-                </div>
-                <button
-                  onClick={handleOpen}
-                  className="w-full py-3.5 rounded-full font-semibold text-sm text-white shadow-lg flex items-center justify-center gap-2 transition hover:scale-105"
-                  style={{ backgroundColor: theme.accent }}
-                >
-                  <Icon name="Sparkles" className="w-4 h-4" /> Buka Undangan
-                </button>
-              </div>
-            </div>
-          )}
+          // DETAIL ACARA
+          e('section', { className: 'px-6 py-16 text-center space-y-5' },
+            e('h3', { className: 'font-serif text-3xl font-bold mb-4' }, 'Rangkaian Acara'),
+            [
+              { title: 'Akad Nikah', date: data.events?.akadDate, time: data.events?.akadTime, venue: data.events?.akadVenue, map: data.events?.akadMapUrl },
+              { title: 'Resepsi Pernikahan', date: data.events?.resepsiDate, time: data.events?.resepsiTime, venue: data.events?.resepsiVenue, map: data.events?.resepsiMapUrl }
+            ].map((evItem, idx) =>
+              e(ScrollAnimate, { key: idx, animation: idx === 0 ? 'slide-left' : 'slide-right' },
+                e('div', { className: 'p-6 rounded-3xl bg-white/95 text-slate-800 border shadow-sm', style: { borderColor: `${theme.accent}44` } },
+                  e('h4', { className: 'font-serif text-2xl font-bold mb-3', style: { color: theme.accent } }, evItem.title),
+                  e('p', { className: 'text-sm font-medium' }, new Date(evItem.date || '2026-12-20').toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })),
+                  e('p', { className: 'text-sm mt-1' }, evItem.time),
+                  e('p', { className: 'text-xs opacity-80 mt-2' }, evItem.venue),
+                  e('a', { href: evItem.map, target: '_blank', className: 'inline-block mt-4 px-5 py-2.5 rounded-full text-xs font-semibold text-white shadow', style: { backgroundColor: theme.accent } }, '📍 Buka Google Maps')
+                )
+              )
+            )
+          ),
 
-          {/* KONTEN UNDANGAN LENGKAP */}
-          <div className="max-w-xl mx-auto shadow-2xl min-h-screen relative">
-            {/* 2. HERO SECTION */}
-            <section className="px-6 py-16 text-center">
-              <div className="p-6 pt-10 pb-8 border rounded-t-full relative" style={{ borderColor: `${theme.accent}55` }}>
-                <ScrollAnimate animation={theme.textAnimation}>
-                  <p className="text-xs uppercase tracking-[0.25em] opacity-75 mb-4">We Are Getting Married</p>
-                </ScrollAnimate>
-                {isNoPhotoMode ? (
-                  <ScrollAnimate animation={theme.photoAnimation} delay={150}>
-                    <div className="w-36 h-36 mx-auto rounded-full border-2 flex items-center justify-center mb-6" style={{ borderColor: theme.accent, backgroundColor: `${theme.accent}14` }}>
-                      <span className="text-4xl" style={{ fontFamily: theme.scriptFont, color: theme.accent }}>
-                        {data.groom?.nickName?.[0]} & {data.bride?.nickName?.[0]}
-                      </span>
-                    </div>
-                  </ScrollAnimate>
-                ) : (
-                  <ScrollAnimate animation={theme.photoAnimation} delay={150}>
-                    <div className={`${heroFrameClass} mx-auto overflow-hidden border-4 shadow-xl mb-6`} style={{ borderColor: theme.accent }}>
-                      <img src={data.content?.coverPhoto} alt="Couple" className="w-full h-full object-cover" />
-                    </div>
-                  </ScrollAnimate>
-                )}
-                <ScrollAnimate animation={theme.textAnimation} delay={250}>
-                  <h2 className="text-5xl mb-2" style={{ fontFamily: theme.scriptFont, color: theme.accent }}>
-                    {data.groom?.nickName} & {data.bride?.nickName}
-                  </h2>
-                  <p className="text-xs uppercase tracking-widest opacity-80 mt-2">
-                    {new Date(data.events?.akadDate || '2026-12-20').toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
-                  </p>
-                </ScrollAnimate>
-                <ScrollAnimate animation={theme.ornamentAnimation} delay={320}>
-                  <LuxuryOrnament color={theme.accent} style={theme.ornamentStyle} className="w-36 h-8 mx-auto mt-5" />
-                </ScrollAnimate>
-              </div>
-            </section>
+          // LOVE STORY
+          e('section', { className: 'px-6 py-14', style: { backgroundColor: theme.surface } },
+            e('h3', { className: 'font-serif text-3xl font-bold text-center mb-8' }, 'Kisah Cinta Kami'),
+            e('div', { className: 'space-y-5 border-l-2 pl-5 ml-3 text-left', style: { borderColor: theme.accent } },
+              (data.content?.loveStory || []).map((st, idx) =>
+                e(ScrollAnimate, { key: idx, animation: theme.textAnimation, delay: idx * 100 },
+                  e('div', { className: 'relative' },
+                    e('span', { className: 'w-3 h-3 rounded-full absolute -left-[27px] top-1.5', style: { backgroundColor: theme.accent } }),
+                    e('span', { className: 'text-xs font-bold px-2.5 py-0.5 rounded-full text-white', style: { backgroundColor: theme.accent } }, st.year),
+                    e('h4', { className: 'font-bold text-base mt-1.5' }, st.title),
+                    e('p', { className: 'text-xs opacity-80 leading-relaxed mt-1' }, st.desc)
+                  )
+                )
+              )
+            )
+          ),
 
-            {/* 3. KUTIPAN & DOA */}
-            <section className="px-8 py-12 text-center" style={{ backgroundColor: theme.surface }}>
-              <ScrollAnimate animation={theme.ornamentAnimation}>
-                <LuxuryOrnament color={theme.accent} style={theme.ornamentStyle} className="w-28 h-6 mx-auto mb-4" />
-              </ScrollAnimate>
-              <ScrollAnimate animation={theme.textAnimation} delay={150}>
-                <p className="italic text-sm leading-relaxed mb-3 opacity-90" style={{ fontFamily: theme.headingFont }}>
-                  {data.content?.quote}
-                </p>
-                <p className="text-xs font-bold uppercase tracking-widest" style={{ color: theme.accent }}>
-                  — {data.content?.quoteSource} —
-                </p>
-              </ScrollAnimate>
-            </section>
+          // GALERI FOTO
+          !isNoPhoto && e('section', { className: 'px-6 py-16 text-center' },
+            e('h3', { className: 'font-serif text-3xl font-bold mb-6' }, 'Galeri Bahagia'),
+            e('div', { className: 'grid grid-cols-2 gap-3' },
+              (data.content?.gallery || []).map((imgUrl, idx) =>
+                e(ScrollAnimate, { key: idx, animation: theme.photoAnimation, delay: idx * 100 },
+                  e('div', { className: `aspect-[3/4] overflow-hidden shadow-md border-2 ${theme.photoFrame === 'arch' ? 'rounded-t-full' : theme.photoFrame === 'oval' ? 'rounded-[45%]' : 'rounded-2xl'}`, style: { borderColor: `${theme.accent}55` } },
+                    e('img', { src: imgUrl, alt: 'Gallery', loading: 'lazy', className: 'w-full h-full object-cover' })
+                  )
+                )
+              )
+            )
+          ),
 
-            {/* 4. PROFIL MEMPELAI */}
-            <section className="px-6 py-16 text-center space-y-8">
-              <ScrollAnimate animation={theme.textAnimation}>
-                <p className="text-xs uppercase tracking-[0.25em] mb-1" style={{ color: theme.accent }}>Assalamu’alaikum Wr. Wb.</p>
-                <h3 className="font-serif text-3xl font-bold">Mempelai Berbahagia</h3>
-                <p className="text-xs opacity-75 mt-2 max-w-sm mx-auto">
-                  Dengan memohon rahmat dan ridho Tuhan Yang Maha Esa, kami bermaksud menyelenggarakan pernikahan putra-putri kami:
-                </p>
-              </ScrollAnimate>
+          // AMPLOP DIGITAL
+          e('section', { className: 'px-6 py-14 text-center', style: { backgroundColor: theme.surface } },
+            e('h3', { className: 'font-serif text-3xl font-bold mb-2' }, 'Amplop Digital'),
+            e('p', { className: 'text-xs opacity-75 mb-6 max-w-sm mx-auto' }, 'Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Namun jika memberi adalah ungkapan tanda kasih, Anda dapat memberi kado secara cashless.'),
+            e('div', { className: 'space-y-3' },
+              (data.content?.bankAccounts || []).map((acc, idx) =>
+                e('div', { key: idx, className: 'p-4 rounded-2xl bg-white text-slate-800 border flex items-center justify-between text-left shadow-sm', style: { borderColor: `${theme.accent}44` } },
+                  e('div', null,
+                    e('p', { className: 'text-xs font-bold uppercase', style: { color: theme.accent } }, acc.bank),
+                    e('p', { className: 'text-base font-mono font-bold mt-0.5' }, acc.number),
+                    e('p', { className: 'text-xs opacity-75' }, `a.n. ${acc.holder}`)
+                  ),
+                  e('button', { onClick: () => copyText(acc.number, idx), className: 'px-3.5 py-2 rounded-xl text-xs font-semibold text-white', style: { backgroundColor: copiedIdx === idx ? '#16a34a' : theme.accent } }, copiedIdx === idx ? '✓ Tersalin' : 'Salin')
+                )
+              )
+            )
+          ),
 
-              <div>
-                {!isNoPhotoMode && (
-                  <ScrollAnimate animation={theme.photoAnimation} delay={100}>
-                    <div className={`${coupleFrameClass} mx-auto overflow-hidden border-2 p-1 mb-4 shadow-md`} style={{ borderColor: theme.accent }}>
-                      <img src={data.groom?.photo} alt={data.groom?.nickName} className={`w-full h-full object-cover ${theme.photoFrame === 'arch' ? 'rounded-t-full' : theme.photoFrame === 'rounded' ? 'rounded-2xl' : 'rounded-full'}`} />
-                    </div>
-                  </ScrollAnimate>
-                )}
-                <ScrollAnimate animation={theme.textAnimation} delay={200}>
-                  <h4 className="text-3xl" style={{ fontFamily: theme.scriptFont, color: theme.accent }}>{data.groom?.fullName}</h4>
-                  <p className="text-xs opacity-80 mt-1">{data.groom?.childOrder} dari pasangan</p>
-                  <p className="text-sm font-medium mt-0.5">{data.groom?.fatherName} & {data.groom?.motherName}</p>
-                </ScrollAnimate>
-              </div>
+          // RSVP & BUKU TAMU
+          e('section', { className: 'px-6 py-16' },
+            e('h3', { className: 'font-serif text-3xl font-bold text-center mb-6' }, 'RSVP & Ucapan Doa'),
+            e('form', { onSubmit: submitRsvp, className: 'p-5 rounded-3xl bg-white text-slate-800 border shadow-sm space-y-3 mb-6', style: { borderColor: `${theme.accent}44` } },
+              e('input', { type: 'text', required: true, placeholder: 'Nama Lengkap Anda', value: rsvpForm.name, onChange: ev => setRsvpForm({ ...rsvpForm, name: ev.target.value }), className: 'w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm' }),
+              e('div', { className: 'grid grid-cols-2 gap-3' },
+                e('select', { value: rsvpForm.attendance, onChange: ev => setRsvpForm({ ...rsvpForm, attendance: ev.target.value }), className: 'w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white' },
+                  e('option', { value: 'Hadir' }, 'Akan Hadir'),
+                  e('option', { value: 'Tidak Hadir' }, 'Berhalangan Hadir')
+                ),
+                e('select', { value: rsvpForm.guests, onChange: ev => setRsvpForm({ ...rsvpForm, guests: Number(ev.target.value) }), className: 'w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white' },
+                  e('option', { value: 1 }, '1 Orang'),
+                  e('option', { value: 2 }, '2 Orang'),
+                  e('option', { value: 3 }, '3 Orang')
+                )
+              ),
+              e('textarea', { rows: 3, required: true, placeholder: 'Tuliskan ucapan & doa restu...', value: rsvpForm.message, onChange: ev => setRsvpForm({ ...rsvpForm, message: ev.target.value }), className: 'w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm' }),
+              e('button', { type: 'submit', className: 'w-full py-3 rounded-xl text-sm font-semibold text-white shadow', style: { backgroundColor: theme.accent } }, 'Kirim Konfirmasi & Ucapan'),
+              rsvpSent && e('p', { className: 'text-xs text-emerald-700 bg-emerald-50 p-2.5 rounded-lg text-center font-medium' }, 'Terima kasih! Konfirmasi dan ucapan Anda telah tersimpan.')
+            ),
+            e('div', { className: 'space-y-3 max-h-72 overflow-y-auto' },
+              rsvpList.map(item =>
+                e('div', { key: item.id, className: 'p-3.5 rounded-2xl bg-white/95 text-slate-800 border border-slate-200/80 shadow-sm' },
+                  e('div', { className: 'flex items-center justify-between mb-1' },
+                    e('span', { className: 'font-bold text-xs' }, item.name),
+                    e('span', { className: `text-[10px] px-2 py-0.5 rounded-full font-semibold ${item.attendance === 'Hadir' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}` }, item.attendance)
+                  ),
+                  e('p', { className: 'text-xs text-slate-600 leading-relaxed' }, item.message)
+                )
+              )
+            )
+          ),
 
-              <ScrollAnimate animation={theme.ornamentAnimation}>
-                <div className="text-3xl font-serif" style={{ color: theme.accent }}>&</div>
-              </ScrollAnimate>
-
-              <div>
-                {!isNoPhotoMode && (
-                  <ScrollAnimate animation={theme.photoAnimation} delay={100}>
-                    <div className={`${coupleFrameClass} mx-auto overflow-hidden border-2 p-1 mb-4 shadow-md`} style={{ borderColor: theme.accent }}>
-                      <img src={data.bride?.photo} alt={data.bride?.nickName} className={`w-full h-full object-cover ${theme.photoFrame === 'arch' ? 'rounded-t-full' : theme.photoFrame === 'rounded' ? 'rounded-2xl' : 'rounded-full'}`} />
-                    </div>
-                  </ScrollAnimate>
-                )}
-                <ScrollAnimate animation={theme.textAnimation} delay={200}>
-                  <h4 className="text-3xl" style={{ fontFamily: theme.scriptFont, color: theme.accent }}>{data.bride?.fullName}</h4>
-                  <p className="text-xs opacity-80 mt-1">{data.bride?.childOrder} dari pasangan</p>
-                  <p className="text-sm font-medium mt-0.5">{data.bride?.fatherName} & {data.bride?.motherName}</p>
-                </ScrollAnimate>
-              </div>
-            </section>
-
-            {/* 5. COUNTDOWN TIMER */}
-            <section className="px-6 py-12 text-center" style={{ backgroundColor: theme.darkSectionBg, color: theme.darkSectionText }}>
-              <ScrollAnimate animation={theme.textAnimation}>
-                <p className="text-xs uppercase tracking-[0.25em] mb-1 opacity-80">Menuju Hari Bahagia</p>
-                <h3 className="font-serif text-3xl font-bold mb-6">Save The Date</h3>
-              </ScrollAnimate>
-              <div className="grid grid-cols-4 gap-3 max-w-sm mx-auto">
-                {[
-                  { label: 'Hari', val: timeLeft.days },
-                  { label: 'Jam', val: timeLeft.hours },
-                  { label: 'Menit', val: timeLeft.minutes },
-                  { label: 'Detik', val: timeLeft.seconds }
-                ].map((item, i) => (
-                  <ScrollAnimate key={i} animation="zoom-in" delay={i * 100}>
-                    <div className="rounded-2xl p-3 border border-white/15 bg-white/5 backdrop-blur-sm">
-                      <div className="text-2xl font-bold" style={{ color: theme.accent }}>{String(item.val).padStart(2, '0')}</div>
-                      <div className="text-[11px] uppercase tracking-wider opacity-75 mt-1">{item.label}</div>
-                    </div>
-                  </ScrollAnimate>
-                ))}
-              </div>
-            </section>
-
-            {/* 6. DETAIL ACARA & GOOGLE MAPS */}
-            <section className="px-6 py-16 text-center space-y-5">
-              <ScrollAnimate animation={theme.ornamentAnimation}>
-                <LuxuryOrnament color={theme.accent} style={theme.ornamentStyle} className="w-32 h-7 mx-auto mb-1" />
-              </ScrollAnimate>
-              <ScrollAnimate animation={theme.textAnimation}>
-                <h3 className="font-serif text-3xl font-bold mb-4">Rangkaian Acara</h3>
-              </ScrollAnimate>
-
-              <ScrollAnimate animation="slide-left">
-                <div className="p-6 rounded-3xl bg-white/95 text-slate-800 border shadow-sm" style={{ borderColor: `${theme.accent}44` }}>
-                  <h4 className="font-serif text-2xl font-bold mb-3" style={{ color: theme.accent }}>Akad Nikah</h4>
-                  <div className="space-y-2 text-sm">
-                    <p className="flex items-center justify-center gap-2 font-medium">
-                      <Icon name="Calendar" className="w-4 h-4" style={{ color: theme.accent }} />
-                      {new Date(data.events?.akadDate || '2026-12-20').toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
-                    </p>
-                    <p className="flex items-center justify-center gap-2">
-                      <Icon name="Clock" className="w-4 h-4" style={{ color: theme.accent }} />
-                      {data.events?.akadTime}
-                    </p>
-                    <p className="flex items-start justify-center gap-2 text-xs opacity-80 pt-1">
-                      <Icon name="MapPin" className="w-4 h-4 mt-0.5" style={{ color: theme.accent }} />
-                      <span>{data.events?.akadVenue}</span>
-                    </p>
-                  </div>
-                  <a href={data.events?.akadMapUrl} target="_blank" className="inline-flex items-center gap-1.5 mt-4 px-5 py-2.5 rounded-full text-xs font-semibold text-white shadow" style={{ backgroundColor: theme.accent }}>
-                    <Icon name="MapPin" className="w-3.5 h-3.5" /> Buka Google Maps
-                  </a>
-                </div>
-              </ScrollAnimate>
-
-              <ScrollAnimate animation="slide-right" delay={150}>
-                <div className="p-6 rounded-3xl bg-white/95 text-slate-800 border shadow-sm" style={{ borderColor: `${theme.accent}44` }}>
-                  <h4 className="font-serif text-2xl font-bold mb-3" style={{ color: theme.accent }}>Resepsi Pernikahan</h4>
-                  <div className="space-y-2 text-sm">
-                    <p className="flex items-center justify-center gap-2 font-medium">
-                      <Icon name="Calendar" className="w-4 h-4" style={{ color: theme.accent }} />
-                      {new Date(data.events?.resepsiDate || '2026-12-20').toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
-                    </p>
-                    <p className="flex items-center justify-center gap-2">
-                      <Icon name="Clock" className="w-4 h-4" style={{ color: theme.accent }} />
-                      {data.events?.resepsiTime}
-                    </p>
-                    <p className="flex items-start justify-center gap-2 text-xs opacity-80 pt-1">
-                      <Icon name="MapPin" className="w-4 h-4 mt-0.5" style={{ color: theme.accent }} />
-                      <span>{data.events?.resepsiVenue}</span>
-                    </p>
-                  </div>
-                  <a href={data.events?.resepsiMapUrl} target="_blank" className="inline-flex items-center gap-1.5 mt-4 px-5 py-2.5 rounded-full text-xs font-semibold text-white shadow" style={{ backgroundColor: theme.accent }}>
-                    <Icon name="MapPin" className="w-3.5 h-3.5" /> Buka Google Maps
-                  </a>
-                </div>
-              </ScrollAnimate>
-            </section>
-
-            {/* 7. LOVE STORY TIMELINE */}
-            <section className="px-6 py-14" style={{ backgroundColor: theme.surface }}>
-              <div className="text-center mb-8">
-                <h3 className="font-serif text-3xl font-bold">Kisah Cinta Kami</h3>
-                <LuxuryOrnament color={theme.accent} style={theme.ornamentStyle} className="w-28 h-6 mx-auto mt-2" />
-              </div>
-              <div className="space-y-5 border-l-2 pl-5 ml-3 text-left" style={{ borderColor: theme.accent }}>
-                {(data.content?.loveStory || []).map((st, idx) => (
-                  <ScrollAnimate key={idx} animation={theme.textAnimation} delay={idx * 120}>
-                    <div className="relative">
-                      <span className="w-3 h-3 rounded-full absolute -left-[27px] top-1.5" style={{ backgroundColor: theme.accent }} />
-                      <span className="text-xs font-bold px-2.5 py-0.5 rounded-full text-white" style={{ backgroundColor: theme.accent }}>{st.year}</span>
-                      <h4 className="font-bold text-base mt-1.5">{st.title}</h4>
-                      <p className="text-xs opacity-80 leading-relaxed mt-1">{st.desc}</p>
-                    </div>
-                  </ScrollAnimate>
-                ))}
-              </div>
-            </section>
-
-            {/* 8. GALERI FOTO */}
-            {!isNoPhotoMode && (
-              <section className="px-6 py-16 text-center">
-                <ScrollAnimate animation={theme.textAnimation}>
-                  <h3 className="font-serif text-3xl font-bold mb-2">Galeri Bahagia</h3>
-                  <p className="text-xs opacity-75 mb-6">Momen indah yang terukir menuju hari pernikahan</p>
-                </ScrollAnimate>
-                <div className="grid grid-cols-2 gap-3">
-                  {(data.content?.gallery || []).map((imgUrl, idx) => (
-                    <ScrollAnimate key={idx} animation={theme.photoAnimation} delay={idx * 100}>
-                      <div className={`aspect-[3/4] overflow-hidden shadow-md border-2 ${theme.photoFrame === 'arch' ? 'rounded-t-full' : theme.photoFrame === 'oval' ? 'rounded-[45%]' : 'rounded-2xl'}`} style={{ borderColor: `${theme.accent}55` }}>
-                        <img src={imgUrl} alt={`Gallery ${idx + 1}`} className="w-full h-full object-cover hover:scale-105 transition duration-500" />
-                      </div>
-                    </ScrollAnimate>
-                  ))}
-                </div>
-              </section>
-            )}
-
-            {/* 9. AMPLOP DIGITAL */}
-            <section className="px-6 py-14 text-center" style={{ backgroundColor: theme.surface }}>
-              <ScrollAnimate animation={theme.ornamentAnimation}>
-                <Icon name="Gift" className="w-8 h-8 mx-auto mb-2" style={{ color: theme.accent }} />
-              </ScrollAnimate>
-              <ScrollAnimate animation={theme.textAnimation}>
-                <h3 className="font-serif text-3xl font-bold mb-2">Amplop Digital</h3>
-                <p className="text-xs opacity-75 mb-6 max-w-sm mx-auto">
-                  Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Namun jika memberi adalah ungkapan tanda kasih, Anda dapat memberi kado secara cashless.
-                </p>
-              </ScrollAnimate>
-              <div className="space-y-3">
-                {(data.content?.bankAccounts || []).map((acc, idx) => (
-                  <ScrollAnimate key={idx} animation={theme.textAnimation} delay={idx * 120}>
-                    <div className="p-4 rounded-2xl bg-white text-slate-800 border flex items-center justify-between text-left shadow-sm" style={{ borderColor: `${theme.accent}44` }}>
-                      <div>
-                        <p className="text-xs font-bold uppercase tracking-wider" style={{ color: theme.accent }}>{acc.bank}</p>
-                        <p className="text-base font-mono font-bold mt-0.5">{acc.number}</p>
-                        <p className="text-xs opacity-75">a.n. {acc.holder}</p>
-                      </div>
-                      <button
-                        onClick={() => handleCopyBank(acc.number, idx)}
-                        className="px-3.5 py-2 rounded-xl text-xs font-semibold text-white flex items-center gap-1.5 shadow-sm"
-                        style={{ backgroundColor: copiedBank === idx ? '#16a34a' : theme.accent }}
-                      >
-                        <Icon name={copiedBank === idx ? "Check" : "Copy"} className="w-3.5 h-3.5" />
-                        {copiedBank === idx ? 'Tersalin' : 'Salin'}
-                      </button>
-                    </div>
-                  </ScrollAnimate>
-                ))}
-              </div>
-            </section>
-
-            {/* 10. RSVP & BUKU TAMU */}
-            <section className="px-6 py-16">
-              <div className="text-center mb-6">
-                <h3 className="font-serif text-3xl font-bold">RSVP & Ucapan Doa</h3>
-                <p className="text-xs opacity-75 mt-1">Konfirmasi kehadiran & kirimkan doa restu untuk kedua mempelai</p>
-              </div>
-
-              <form onSubmit={handleRsvpSubmit} className="p-5 rounded-3xl bg-white text-slate-800 border shadow-sm space-y-3 mb-6" style={{ borderColor: `${theme.accent}44` }}>
-                <div>
-                  <label className="block text-xs font-semibold mb-1">Nama Lengkap</label>
-                  <input
-                    type="text"
-                    required
-                    value={rsvpForm.name}
-                    onChange={(e) => setRsvpForm({ ...rsvpForm, name: e.target.value })}
-                    placeholder="Masukkan nama Anda"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none"
-                  />
-                </div>
-                <div className="grid grid-cols-2 gap-3">
-                  <div>
-                    <label className="block text-xs font-semibold mb-1">Kehadiran</label>
-                    <select
-                      value={rsvpForm.attendance}
-                      onChange={(e) => setRsvpForm({ ...rsvpForm, attendance: e.target.value })}
-                      className="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white"
-                    >
-                      <option value="Hadir">Akan Hadir</option>
-                      <option value="Tidak Hadir">Berhalangan Hadir</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label className="block text-xs font-semibold mb-1">Jumlah Tamu</label>
-                    <select
-                      value={rsvpForm.guests}
-                      onChange={(e) => setRsvpForm({ ...rsvpForm, guests: Number(e.target.value) })}
-                      className="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white"
-                    >
-                      <option value={1}>1 Orang</option>
-                      <option value={2}>2 Orang</option>
-                      <option value={3}>3 Orang</option>
-                      <option value={4}>4 Orang</option>
-                    </select>
-                  </div>
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold mb-1">Ucapan & Doa Restu</label>
-                  <textarea
-                    rows={3}
-                    required
-                    value={rsvpForm.message}
-                    onChange={(e) => setRsvpForm({ ...rsvpForm, message: e.target.value })}
-                    placeholder="Tuliskan ucapan selamat & doa terbaik..."
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none"
-                  />
-                </div>
-                <button type="submit" className="w-full py-3 rounded-xl text-sm font-semibold text-white shadow flex items-center justify-center gap-2" style={{ backgroundColor: theme.accent }}>
-                  <Icon name="Send" className="w-4 h-4" /> Kirim Konfirmasi & Ucapan
-                </button>
-                {rsvpSent && (
-                  <p className="text-xs text-emerald-700 bg-emerald-50 p-2.5 rounded-lg text-center font-medium">
-                    Terima kasih! Konfirmasi dan ucapan Anda telah tersimpan.
-                  </p>
-                )}
-              </form>
-
-              <div className="space-y-3 max-h-72 overflow-y-auto">
-                {rsvpList.map((item) => (
-                  <div key={item.id} className="p-3.5 rounded-2xl bg-white/95 text-slate-800 border border-slate-200/80 shadow-sm">
-                    <div className="flex items-center justify-between mb-1">
-                      <span className="font-bold text-xs">{item.name}</span>
-                      <span className={`text-[10px] px-2 py-0.5 rounded-full font-semibold ${item.attendance === 'Hadir' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}`}>
-                        {item.attendance}
-                      </span>
-                    </div>
-                    <p className="text-xs text-slate-600 leading-relaxed">{item.message}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            {/* 11. PENUTUP */}
-            <section className="px-6 py-14 text-center" style={{ backgroundColor: theme.darkSectionBg, color: theme.darkSectionText }}>
-              <p className="text-xs leading-relaxed opacity-85 max-w-sm mx-auto mb-4">
-                Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.
-              </p>
-              <h4 className="text-4xl mb-2" style={{ fontFamily: theme.scriptFont, color: theme.accent }}>
-                {data.groom?.nickName} & {data.bride?.nickName}
-              </h4>
-              <LuxuryOrnament color={theme.accent} style={theme.ornamentStyle} className="w-32 h-7 mx-auto mt-3" />
-              <p className="text-[10px] opacity-50 mt-6 tracking-widest uppercase">Powered by SS Invitia</p>
-            </section>
-          </div>
-        </div>
+          // PENUTUP
+          e('section', { className: 'px-6 py-14 text-center', style: { backgroundColor: theme.darkSectionBg, color: theme.darkSectionText } },
+            e('p', { className: 'text-xs leading-relaxed opacity-85 max-w-sm mx-auto mb-4' }, 'Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.'),
+            e('h4', { className: 'text-4xl mb-2', style: { fontFamily: theme.scriptFont, color: theme.accent } }, `${data.groom?.nickName} & ${data.bride?.nickName}`),
+            e(LuxuryOrnament, { color: theme.accent, style: theme.ornamentStyle, className: 'w-32 h-7 mx-auto mt-3' }),
+            e('p', { className: 'text-[10px] opacity-50 mt-6 tracking-widest uppercase' }, 'Powered by SS Invitia')
+          )
+        )
       );
-    };
+    }
 
+    // =========================================================================
+    // APLIKASI UTAMA (PUBLIC + ADMIN DASHBOARD + INVITATION VIEW)
+    // =========================================================================
     function App() {
-      const [settings, setSettings] = useState(DEFAULT_WEBSITE_SETTINGS);
+      const [settings, setSettings] = useState(DEFAULT_SETTINGS);
       const [products, setProducts] = useState(INITIAL_PRODUCTS);
+      const [orders, setOrders] = useState([]);
+      const [invitations, setInvitations] = useState([SAMPLE_INVITATION]);
       const [view, setView] = useState('home');
       const [activeDemo, setActiveDemo] = useState(null);
-      const [orderModalProd, setOrderModalProd] = useState(null);
+      const [orderModal, setOrderModal] = useState(null);
       const [orderSuccess, setOrderSuccess] = useState(false);
       const [orderForm, setOrderForm] = useState({ customerName: '', customerPhone: '', groomNick: '', brideNick: '', akadDate: '2026-12-20', akadVenue: '' });
+
+      // Admin States
       const [adminUser, setAdminUser] = useState(null);
+      const [adminTab, setAdminTab] = useState('overview');
       const [loginEmail, setLoginEmail] = useState('');
       const [loginPass, setLoginPass] = useState('');
       const [loginErr, setLoginErr] = useState('');
+      const [guestSlug, setGuestSlug] = useState('habib-adiba');
+      const [guestTo, setGuestTo] = useState('Bapak Andi Wijaya');
 
       useEffect(() => {
-        const checkRoute = () => {
-          const hash = window.location.hash.replace(/^#\/?/, '');
+        const handleRoute = () => {
+          const hash = (window.location.hash || '').replace(/^#\/?/, '');
           if (hash === settings.adminSlug || hash.startsWith('akses-panel')) setView('admin');
           else if (hash.startsWith('undangan/')) setView('invitation');
           else setView('home');
           window.scrollTo({ top: 0, behavior: 'instant' });
         };
-        checkRoute();
-        window.addEventListener('hashchange', checkRoute);
-        return () => window.removeEventListener('hashchange', checkRoute);
+        handleRoute();
+        window.addEventListener('hashchange', handleRoute);
+        return () => window.removeEventListener('hashchange', handleRoute);
       }, [settings.adminSlug]);
 
       useEffect(() => {
-        const connectFirebase = () => {
+        const initFb = () => {
           const fb = window.__FIREBASE__;
           if (!fb) return;
-          fb.fns.onAuthStateChanged(fb.auth, (u) => {
-            if (u && !u.isAnonymous) setAdminUser(u);
+          fb.fns.onAuthStateChanged(fb.auth, (user) => {
+            if (user && !user.isAnonymous) setAdminUser(user);
             else setAdminUser(null);
           });
+          const colRef = (name) => fb.fns.collection(fb.db, 'artifacts', 'ssinvitia-prod', 'public', 'data', name);
+          fb.fns.onSnapshot(fb.fns.doc(fb.db, 'artifacts', 'ssinvitia-prod', 'public', 'data', 'website_settings', 'main'), (snap) => {
+            if (snap.exists()) setSettings(prev => ({ ...prev, ...snap.data() }));
+          }, () => {});
+          fb.fns.onSnapshot(colRef('products'), (snap) => {
+            if (!snap.empty) setProducts(snap.docs.map(d => ({ id: d.id, ...d.data() })));
+          }, () => {});
+          fb.fns.onSnapshot(colRef('orders'), (snap) => {
+            setOrders(snap.docs.map(d => ({ id: d.id, ...d.data() })));
+          }, () => {});
+          fb.fns.onSnapshot(colRef('invitations'), (snap) => {
+            if (!snap.empty) setInvitations(snap.docs.map(d => ({ id: d.id, ...d.data() })));
+          }, () => {});
         };
-        if (window.__FIREBASE__) connectFirebase();
-        else window.addEventListener('firebase-ready', connectFirebase);
+        if (window.__FIREBASE__) initFb();
+        else window.addEventListener('firebase-ready', initFb);
       }, []);
 
-      const handleAdminLogin = async (e) => {
-        e.preventDefault();
+      const handleAdminLogin = async (ev) => {
+        ev.preventDefault();
         setLoginErr('');
         try {
           const fb = window.__FIREBASE__;
           await fb.fns.signInWithEmailAndPassword(fb.auth, loginEmail, loginPass);
         } catch (err) {
-          setLoginErr('Email atau password admin tidak valid di Firebase Authentication.');
+          setLoginErr('Akses ditolak. Pastikan email & password sudah ditambahkan di Firebase Console → Authentication.');
         }
       };
 
-      const handleOrderSubmit = async (e) => {
-        e.preventDefault();
+      const handleCreateOrder = async (ev) => {
+        ev.preventDefault();
+        const ordId = `ORD-${Date.now().toString().slice(-6)}`;
+        const payload = { ...orderForm, id: ordId, productId: orderModal.id, productName: orderModal.name, totalPrice: orderModal.promoPrice, status: 'Menunggu Pembayaran', createdAt: new Date().toISOString() };
         try {
           const fb = window.__FIREBASE__;
-          if (fb) {
-            const ordId = `ORD-${Date.now().toString().slice(-6)}`;
-            await fb.fns.setDoc(
-              fb.fns.doc(fb.db, 'artifacts', 'ssinvitia-prod', 'public', 'data', 'orders', ordId),
-              { ...orderForm, id: ordId, productId: orderModalProd.id, productName: orderModalProd.name, status: 'Menunggu Pembayaran', createdAt: new Date().toISOString() }
-            );
-          }
+          if (fb) await fb.fns.setDoc(fb.fns.doc(fb.db, 'artifacts', 'ssinvitia-prod', 'public', 'data', 'orders', ordId), payload);
         } catch (err) {}
-        setOrderModalProd(null);
+        setOrderModal(null);
         setOrderSuccess(true);
         setTimeout(() => setOrderSuccess(false), 5000);
       };
 
+      const handlePublishInvitation = async (ord) => {
+        const tpl = products.find(p => p.id === ord.productId) || products[0];
+        const slug = `${ord.groomNick}-${ord.brideNick}`.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        const invData = {
+          ...SAMPLE_INVITATION,
+          id: `inv-${slug}`,
+          slug,
+          templateName: tpl.name,
+          groom: { ...SAMPLE_INVITATION.groom, nickName: ord.groomNick, fullName: ord.groomNick },
+          bride: { ...SAMPLE_INVITATION.bride, nickName: ord.brideNick, fullName: ord.brideNick },
+          events: { ...SAMPLE_INVITATION.events, akadDate: ord.akadDate, akadVenue: ord.akadVenue, resepsiVenue: ord.akadVenue },
+          theme: tpl.theme
+        };
+        try {
+          const fb = window.__FIREBASE__;
+          if (fb) {
+            await fb.fns.setDoc(fb.fns.doc(fb.db, 'artifacts', 'ssinvitia-prod', 'public', 'data', 'invitations', invData.id), invData);
+            await fb.fns.updateDoc(fb.fns.doc(fb.db, 'artifacts', 'ssinvitia-prod', 'public', 'data', 'orders', ord.id), { status: 'Selesai' });
+          }
+        } catch (err) {}
+        alert(`Undangan berhasil diterbitkan di: #/undangan/${slug}`);
+      };
+
       if (view === 'demo' && activeDemo) {
-        return <InvitationView key={`demo-${activeDemo.id}`} data={SAMPLE_INVITATION_DATA} config={activeDemo.designConfig} guestName="Tamu Undangan Demo" onBack={() => { setActiveDemo(null); setView('home'); window.scrollTo({ top: 0, behavior: 'instant' }); }} />;
+        return e(InvitationView, { key: `demo-${activeDemo.id}`, data: SAMPLE_INVITATION, themeConfig: activeDemo.theme, guestName: 'Tamu Undangan Demo', onBack: () => { setActiveDemo(null); setView('home'); window.scrollTo({ top: 0, behavior: 'instant' }); } });
       }
 
       if (view === 'invitation') {
-        const params = new URLSearchParams(window.location.hash.split('?')[1] || '');
-        const guest = params.get('to') || 'Bapak/Ibu Tamu Undangan';
-        return <InvitationView key={`inv-${guest}`} data={SAMPLE_INVITATION_DATA} config={SAMPLE_INVITATION_DATA.designConfig} guestName={guest} onBack={() => { window.location.hash = ''; setView('home'); window.scrollTo({ top: 0, behavior: 'instant' }); }} />;
+        const hashPart = (window.location.hash || '').replace(/^#\/?undangan\//, '');
+        const [slugPart, queryPart] = hashPart.split('?');
+        const guest = new URLSearchParams(queryPart || '').get('to') || 'Bapak/Ibu Tamu Undangan';
+        const inv = invitations.find(i => i.slug === slugPart) || SAMPLE_INVITATION;
+        return e(InvitationView, { key: `inv-${slugPart}-${guest}`, data: inv, themeConfig: inv.theme, guestName: guest, onBack: () => { window.location.hash = ''; setView('home'); window.scrollTo({ top: 0, behavior: 'instant' }); } });
       }
 
       if (view === 'admin') {
         if (!adminUser) {
-          return (
-            <div className="min-h-screen bg-slate-950 text-white flex items-center justify-center p-4">
-              <div className="max-w-md w-full bg-slate-900 border border-slate-800 rounded-3xl p-8">
-                <h1 className="font-serif text-2xl font-bold mb-1">{settings.brandName} Admin</h1>
-                <p className="text-xs text-slate-400 mb-6">Masuk menggunakan akun administrator Firebase.</p>
-                {loginErr && <p className="text-xs text-rose-400 bg-rose-950/50 p-3 rounded-xl mb-4">{loginErr}</p>}
-                <form onSubmit={handleAdminLogin} className="space-y-4">
-                  <input type="email" required placeholder="Email Admin" value={loginEmail} onChange={e => setLoginEmail(e.target.value)} className="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-sm" />
-                  <input type="password" required placeholder="Password" value={loginPass} onChange={e => setLoginPass(e.target.value)} className="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-sm" />
-                  <button type="submit" className="w-full py-3 rounded-xl bg-sky-600 hover:bg-sky-500 font-semibold text-sm">Masuk Dashboard</button>
-                </form>
-                <button onClick={() => { window.location.hash = ''; setView('home'); }} className="mt-4 w-full text-xs text-slate-500">← Kembali ke Website</button>
-              </div>
-            </div>
+          return e('div', { className: 'min-h-screen bg-slate-950 text-white flex items-center justify-center p-4' },
+            e('div', { className: 'max-w-md w-full bg-slate-900 border border-slate-800 rounded-3xl p-8 shadow-2xl' },
+              e('h1', { className: 'font-serif text-2xl font-bold mb-1' }, `${settings.brandName} Control Panel`),
+              e('p', { className: 'text-xs text-slate-400 mb-6' }, 'Login Administrator (100% Gratis Firebase Spark Plan).'),
+              loginErr && e('p', { className: 'text-xs text-rose-300 bg-rose-950/60 border border-rose-500/40 p-3 rounded-xl mb-4' }, loginErr),
+              e('form', { onSubmit: handleAdminLogin, className: 'space-y-4' },
+                e('input', { type: 'email', required: true, placeholder: 'Email Admin', value: loginEmail, onChange: ev => setLoginEmail(ev.target.value), className: 'w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-sm' }),
+                e('input', { type: 'password', required: true, placeholder: 'Password Admin', value: loginPass, onChange: ev => setLoginPass(ev.target.value), className: 'w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-sm' }),
+                e('button', { type: 'submit', className: 'w-full py-3 rounded-xl bg-sky-600 hover:bg-sky-500 font-semibold text-sm' }, 'Masuk Dashboard')
+              ),
+              e('button', { onClick: () => { window.location.hash = ''; setView('home'); }, className: 'mt-5 w-full text-xs text-slate-500 hover:text-slate-300' }, '← Kembali ke Halaman Utama')
+            )
           );
         }
 
-        return (
-          <div className="min-h-screen bg-slate-950 text-white p-8">
-            <div className="max-w-5xl mx-auto space-y-6">
-              <div className="flex items-center justify-between border-b border-slate-800 pb-4">
-                <div>
-                  <h1 className="text-2xl font-bold">{settings.brandName} — Dashboard Admin</h1>
-                  <p className="text-xs text-emerald-400">Terhubung ke Firebase Project: ssinvitia ({adminUser.email})</p>
-                </div>
-                <button onClick={() => { window.location.hash = ''; setView('home'); }} className="px-4 py-2 rounded-xl bg-slate-800 text-xs">Lihat Website Publik</button>
-              </div>
-              <div className="grid md:grid-cols-3 gap-4">
-                <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800">
-                  <p className="text-xs text-slate-400">Total Template Aktif</p>
-                  <p className="text-2xl font-bold mt-1">{products.length}</p>
-                </div>
-                <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800">
-                  <p className="text-xs text-slate-400">URL Akses Rahasia</p>
-                  <p className="text-sm font-mono text-sky-400 mt-1">/#/{settings.adminSlug}</p>
-                </div>
-                <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800">
-                  <p className="text-xs text-slate-400">Contoh Undangan Live</p>
-                  <button onClick={() => { window.location.hash = '#/undangan/habib-adiba?to=Tamu%20VIP'; }} className="mt-1 text-xs text-amber-400 underline">Buka /undangan/habib-adiba</button>
-                </div>
-              </div>
-            </div>
-          </div>
+        return e('div', { className: 'min-h-screen bg-slate-950 text-white p-6 lg:p-10' },
+          e('div', { className: 'max-w-6xl mx-auto space-y-6' },
+            e('div', { className: 'flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4' },
+              e('div', null,
+                e('h1', { className: 'text-2xl font-bold' }, `${settings.brandName} — Dashboard Admin`),
+                e('p', { className: 'text-xs text-emerald-400' }, `● Terhubung Firebase Gratis (${adminUser.email})`)
+              ),
+              e('div', { className: 'flex gap-2' },
+                e('button', { onClick: () => { window.location.hash = ''; setView('home'); }, className: 'px-4 py-2 rounded-xl bg-slate-800 text-xs' }, 'Lihat Website'),
+                e('button', { onClick: async () => { await window.__FIREBASE__?.fns.signOut(window.__FIREBASE__.auth); window.location.hash = ''; setView('home'); }, className: 'px-4 py-2 rounded-xl bg-rose-950 text-rose-300 text-xs' }, 'Logout')
+              )
+            ),
+
+            e('div', { className: 'flex gap-2 border-b border-slate-800 pb-3' },
+              [{ id: 'overview', label: 'Overview & Link Tamu' }, { id: 'orders', label: `Pesanan (${orders.length})` }, { id: 'settings', label: 'Pengaturan Website' }].map(t =>
+                e('button', { key: t.id, onClick: () => setAdminTab(t.id), className: `px-4 py-2 rounded-xl text-xs font-semibold ${adminTab === t.id ? 'bg-sky-600 text-white' : 'bg-slate-900 text-slate-400'}` }, t.label)
+              )
+            ),
+
+            adminTab === 'overview' && e('div', { className: 'space-y-6' },
+              e('div', { className: 'grid sm:grid-cols-3 gap-4' },
+                e('div', { className: 'p-5 rounded-2xl bg-slate-900 border border-slate-800' }, e('p', { className: 'text-xs text-slate-400' }, 'Template Katalog'), e('p', { className: 'text-2xl font-bold mt-1' }, products.length)),
+                e('div', { className: 'p-5 rounded-2xl bg-slate-900 border border-slate-800' }, e('p', { className: 'text-xs text-slate-400' }, 'Total Pesanan'), e('p', { className: 'text-2xl font-bold mt-1' }, orders.length)),
+                e('div', { className: 'p-5 rounded-2xl bg-slate-900 border border-slate-800' }, e('p', { className: 'text-xs text-slate-400' }, 'Undangan Aktif'), e('p', { className: 'text-2xl font-bold mt-1' }, invitations.length))
+              ),
+              e('div', { className: 'p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-4' },
+                e('h3', { className: 'font-bold text-sm' }, 'Generator Link Undangan Personal Tamu'),
+                e('div', { className: 'grid md:grid-cols-3 gap-3' },
+                  e('select', { value: guestSlug, onChange: ev => setGuestSlug(ev.target.value), className: 'bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-xs' },
+                    invitations.map(iv => e('option', { key: iv.id, value: iv.slug }, `${iv.groom?.nickName} & ${iv.bride?.nickName} (${iv.slug})`))
+                  ),
+                  e('input', { type: 'text', value: guestTo, onChange: ev => setGuestTo(ev.target.value), placeholder: 'Nama Tamu...', className: 'bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-xs' }),
+                  e('button', { onClick: () => { window.location.hash = `#/undangan/${guestSlug}?to=${encodeURIComponent(guestTo)}`; }, className: 'px-4 py-2.5 rounded-xl bg-sky-600 text-xs font-semibold' }, 'Buka Link Undangan →')
+                )
+              )
+            ),
+
+            adminTab === 'orders' && e('div', { className: 'space-y-3' },
+              orders.length === 0
+                ? e('p', { className: 'text-xs text-slate-400 p-8 bg-slate-900 rounded-2xl text-center' }, 'Belum ada pesanan masuk.')
+                : orders.map(ord =>
+                    e('div', { key: ord.id, className: 'p-5 rounded-2xl bg-slate-900 border border-slate-800 flex flex-wrap items-center justify-between gap-4' },
+                      e('div', null,
+                        e('span', { className: 'text-xs font-mono text-sky-400 font-bold' }, `${ord.id} • ${ord.productName}`),
+                        e('h4', { className: 'font-bold text-base' }, `${ord.groomNick} & ${ord.brideNick}`),
+                        e('p', { className: 'text-xs text-slate-400' }, `Pemesan: ${ord.customerName} (${ord.customerPhone}) • Status: ${ord.status}`)
+                      ),
+                      e('button', { onClick: () => handlePublishInvitation(ord), className: 'px-4 py-2 rounded-xl bg-emerald-600 text-xs font-semibold' }, '✨ Terbitkan Link Undangan')
+                    )
+                  )
+            ),
+
+            adminTab === 'settings' && e('div', { className: 'max-w-xl p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-4' },
+              e('div', null,
+                e('label', { className: 'block text-xs text-slate-400 mb-1' }, 'Nama Brand'),
+                e('input', { type: 'text', value: settings.brandName, onChange: ev => setSettings({ ...settings, brandName: ev.target.value }), className: 'w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs' })
+              ),
+              e('div', null,
+                e('label', { className: 'block text-xs text-slate-400 mb-1' }, 'WhatsApp Admin (628xxx)'),
+                e('input', { type: 'text', value: settings.whatsappNumber, onChange: ev => setSettings({ ...settings, whatsappNumber: ev.target.value }), className: 'w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs' })
+              ),
+              e('button', { onClick: async () => {
+                const fb = window.__FIREBASE__;
+                if (fb) await fb.fns.setDoc(fb.fns.doc(fb.db, 'artifacts', 'ssinvitia-prod', 'public', 'data', 'website_settings', 'main'), settings);
+                alert('Pengaturan berhasil disimpan ke Firestore!');
+              }, className: 'px-5 py-2.5 rounded-xl bg-sky-600 text-xs font-semibold' }, 'Simpan Pengaturan')
+            )
+          )
         );
       }
 
-      const formatRupiah = (num) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(num);
+      const formatRupiah = (n) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(n);
 
-      return (
-        <div className="min-h-screen flex flex-col">
-          {orderSuccess && (
-            <div className="fixed bottom-5 left-5 z-50 px-5 py-3.5 rounded-2xl bg-slate-900 text-sky-100 border border-sky-500/40 text-xs font-semibold shadow-2xl">
-              ✓ Pesanan berhasil dikirim! Tim kami akan segera menghubungi Anda via WhatsApp.
-            </div>
-          )}
+      return e('div', { className: 'min-h-screen flex flex-col' },
+        orderSuccess && e('div', { className: 'fixed bottom-5 left-5 z-50 px-5 py-3.5 rounded-2xl bg-slate-900 text-sky-100 border border-sky-500/40 text-xs font-semibold shadow-2xl' }, '✓ Pesanan berhasil dikirim! Tim kami akan segera menghubungi Anda via WhatsApp.'),
 
-          {/* NAVBAR */}
-          <header className="sticky top-0 z-30 backdrop-blur-md bg-[#F0F9FF]/90 border-b border-sky-900/10">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-sky-600 flex items-center justify-center text-white shadow">
-                  <Icon name="Gem" className="w-5 h-5" />
-                </div>
-                <div>
-                  <span className="font-serif text-xl font-bold block leading-none">{settings.brandName}</span>
-                  <span className="text-[10px] uppercase tracking-[0.2em] text-sky-800/70">Digital Wedding</span>
-                </div>
-              </div>
-              <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-700">
-                <a href="#beranda" className="hover:text-sky-600">Beranda</a>
-                <a href="#katalog" className="hover:text-sky-600">Katalog Undangan</a>
-                <a href="#keunggulan" className="hover:text-sky-600">Keunggulan</a>
-                <a href="#faq" className="hover:text-sky-600">FAQ</a>
-              </nav>
-              <div className="flex items-center gap-2">
-                <button onClick={() => { window.location.hash = '#/undangan/habib-adiba?to=Bapak%20Andi'; }} className="px-4 py-2 rounded-full border border-sky-300 text-xs font-semibold text-sky-900 hover:bg-sky-100">
-                  Contoh Live
-                </button>
-                <a href={`https://wa.me/${settings.whatsappNumber}`} target="_blank" className="px-4 py-2 rounded-full bg-sky-600 text-white text-xs font-semibold shadow">
-                  Konsultasi WA
-                </a>
-              </div>
-            </div>
-          </header>
+        // NAVBAR
+        e('header', { className: 'sticky top-0 z-30 backdrop-blur-md bg-[#F0F9FF]/90 border-b border-sky-900/10' },
+          e('div', { className: 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between' },
+            e('div', { className: 'flex items-center gap-3' },
+              e('div', { className: 'w-10 h-10 rounded-full bg-sky-600 flex items-center justify-center text-white font-bold shadow' }, '💎'),
+              e('div', null,
+                e('span', { className: 'font-serif text-xl font-bold block leading-none' }, settings.brandName),
+                e('span', { className: 'text-[10px] uppercase tracking-[0.2em] text-sky-800/70' }, 'Digital Wedding')
+              )
+            ),
+            e('nav', { className: 'hidden md:flex items-center gap-7 text-sm font-medium text-slate-700' },
+              e('a', { href: '#beranda', className: 'hover:text-sky-600' }, 'Beranda'),
+              e('a', { href: '#katalog', className: 'hover:text-sky-600' }, 'Katalog Undangan'),
+              e('a', { href: '#keunggulan', className: 'hover:text-sky-600' }, 'Keunggulan'),
+              e('a', { href: '#faq', className: 'hover:text-sky-600' }, 'FAQ')
+            ),
+            e('div', { className: 'flex items-center gap-2' },
+              e('button', { onClick: () => { window.location.hash = '#/undangan/habib-adiba?to=Bapak%20Andi'; }, className: 'px-4 py-2 rounded-full border border-sky-300 text-xs font-semibold text-sky-900 hover:bg-sky-100' }, 'Contoh Live'),
+              e('a', { href: `https://wa.me/${settings.whatsappNumber}`, target: '_blank', className: 'px-4 py-2 rounded-full bg-sky-600 text-white text-xs font-semibold shadow' }, 'Konsultasi WA')
+            )
+          )
+        ),
 
-          {/* HERO */}
-          <section id="beranda" className="py-16 lg:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto grid lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-7 space-y-6 text-center lg:text-left anim-fade-up">
-              <span className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold bg-sky-100 text-sky-900 border border-sky-300/60">
-                {settings.heroBadge}
-              </span>
-              <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight text-slate-950">
-                {settings.heroHeadline}
-              </h1>
-              <p className="text-base text-slate-600 max-w-2xl leading-relaxed">{settings.heroSubheadline}</p>
-              <div className="flex flex-wrap justify-center lg:justify-start gap-4 pt-2">
-                <a href="#katalog" className="px-8 py-4 rounded-full bg-sky-600 text-white text-sm font-semibold shadow-lg hover:bg-sky-700 transition">
-                  Lihat Katalog Desain
-                </a>
-                <a href={`https://wa.me/${settings.whatsappNumber}`} target="_blank" className="px-8 py-4 rounded-full bg-white border border-sky-200 text-slate-800 text-sm font-semibold hover:bg-sky-50 transition">
-                  Konsultasi Gratis
-                </a>
-              </div>
-            </div>
-            <div className="lg:col-span-5 flex justify-center">
-              <div className="w-[300px] rounded-[2.8rem] border-[10px] border-slate-900 bg-slate-900 shadow-2xl overflow-hidden anim-floating">
-                <div className="aspect-[9/17] relative flex flex-col justify-between p-6 text-center text-white">
-                  <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80" className="absolute inset-0 w-full h-full object-cover opacity-55" />
-                  <div className="relative z-10 pt-6">
-                    <span className="text-[10px] uppercase tracking-[0.3em] text-sky-200">The Wedding Of</span>
-                    <h3 className="text-4xl text-sky-100 mt-2" style={{ fontFamily: "'Great Vibes', cursive" }}>Habib & Adiba</h3>
-                  </div>
-                  <div className="relative z-10 bg-slate-950/65 backdrop-blur-md border border-sky-300/30 rounded-2xl p-4">
-                    <p className="text-[10px] text-sky-200">Kepada Yth.</p>
-                    <p className="text-sm font-semibold mt-0.5">Bapak/Ibu Tamu Spesial</p>
-                    <button onClick={() => { window.location.hash = '#/undangan/habib-adiba'; }} className="mt-3 w-full py-2.5 rounded-full bg-sky-600 text-xs font-semibold">
-                      Buka Undangan
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
+        // HERO
+        e('section', { id: 'beranda', className: 'py-16 lg:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto grid lg:grid-cols-12 gap-12 items-center' },
+          e('div', { className: 'lg:col-span-7 space-y-6 text-center lg:text-left anim-fade-up' },
+            e('span', { className: 'inline-block px-4 py-1.5 rounded-full text-xs font-semibold bg-sky-100 text-sky-900 border border-sky-300/60' }, settings.heroBadge),
+            e('h1', { className: 'font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight text-slate-950' }, settings.heroHeadline),
+            e('p', { className: 'text-base text-slate-600 max-w-2xl leading-relaxed' }, settings.heroSubheadline),
+            e('div', { className: 'flex flex-wrap justify-center lg:justify-start gap-4 pt-2' },
+              e('a', { href: '#katalog', className: 'px-8 py-4 rounded-full bg-sky-600 text-white text-sm font-semibold shadow-lg hover:bg-sky-700 transition' }, 'Lihat Katalog Desain'),
+              e('a', { href: `https://wa.me/${settings.whatsappNumber}`, target: '_blank', className: 'px-8 py-4 rounded-full bg-white border border-sky-200 text-slate-800 text-sm font-semibold hover:bg-sky-50 transition' }, 'Konsultasi Gratis')
+            )
+          ),
+          e('div', { className: 'lg:col-span-5 flex justify-center' },
+            e('div', { className: 'w-[300px] rounded-[2.8rem] border-[10px] border-slate-900 bg-slate-900 shadow-2xl overflow-hidden anim-floating' },
+              e('div', { className: 'aspect-[9/17] relative flex flex-col justify-between p-6 text-center text-white' },
+                e('img', { src: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=500&q=75', alt: 'Preview', className: 'absolute inset-0 w-full h-full object-cover opacity-55' }),
+                e('div', { className: 'relative z-10 pt-6' },
+                  e('span', { className: 'text-[10px] uppercase tracking-[0.3em] text-sky-200' }, 'The Wedding Of'),
+                  e('h3', { className: 'text-4xl text-sky-100 mt-2', style: { fontFamily: "'Great Vibes', cursive" } }, 'Habib & Adiba')
+                ),
+                e('div', { className: 'relative z-10 bg-slate-950/65 backdrop-blur-md border border-sky-300/30 rounded-2xl p-4' },
+                  e('p', { className: 'text-[10px] text-sky-200' }, 'Kepada Yth.'),
+                  e('p', { className: 'text-sm font-semibold mt-0.5' }, 'Bapak/Ibu Tamu Spesial'),
+                  e('button', { onClick: () => { window.location.hash = '#/undangan/habib-adiba'; }, className: 'mt-3 w-full py-2.5 rounded-full bg-sky-600 text-xs font-semibold' }, '✨ Buka Undangan')
+                )
+              )
+            )
+          )
+        ),
 
-          {/* KEUNGGULAN */}
-          <section id="keunggulan" className="py-20 px-4 sm:px-6 lg:px-8 bg-white border-y border-sky-900/10">
-            <div className="max-w-7xl mx-auto">
-              <div className="text-center max-w-2xl mx-auto mb-14">
-                <span className="text-xs font-bold uppercase tracking-[0.25em] text-sky-600">Mengapa Memilih Kami</span>
-                <h2 className="font-serif text-3xl sm:text-4xl font-bold mt-2">Fitur Lengkap & Berkelas</h2>
-              </div>
-              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                {settings.advantages.map(adv => (
-                  <div key={adv.id} className="p-7 rounded-3xl bg-[#F0F9FF]/70 border border-sky-900/10">
-                    <div className="w-12 h-12 rounded-2xl bg-sky-600 text-white flex items-center justify-center mb-4">
-                      <Icon name={adv.icon} className="w-5 h-5" />
-                    </div>
-                    <h3 className="font-serif text-xl font-bold mb-2">{adv.title}</h3>
-                    <p className="text-sm text-slate-600">{adv.desc}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </section>
+        // KEUNGGULAN
+        e('section', { id: 'keunggulan', className: 'py-20 px-4 sm:px-6 lg:px-8 bg-white border-y border-sky-900/10' },
+          e('div', { className: 'max-w-7xl mx-auto' },
+            e('div', { className: 'text-center max-w-2xl mx-auto mb-14' },
+              e('span', { className: 'text-xs font-bold uppercase tracking-[0.25em] text-sky-600' }, 'Mengapa Memilih Kami'),
+              e('h2', { className: 'font-serif text-3xl sm:text-4xl font-bold mt-2' }, 'Fitur Lengkap & Berkelas')
+            ),
+            e('div', { className: 'grid sm:grid-cols-2 lg:grid-cols-3 gap-6' },
+              settings.advantages.map((adv, i) =>
+                e('div', { key: adv.id, className: 'p-7 rounded-3xl bg-[#F0F9FF]/70 border border-sky-900/10' },
+                  e('div', { className: 'w-11 h-11 rounded-2xl bg-sky-600 text-white flex items-center justify-center font-bold mb-4' }, `0${i + 1}`),
+                  e('h3', { className: 'font-serif text-xl font-bold mb-2' }, adv.title),
+                  e('p', { className: 'text-sm text-slate-600' }, adv.desc)
+                )
+              )
+            )
+          )
+        ),
 
-          {/* KATALOG */}
-          <section id="katalog" className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
-            <div className="text-center max-w-2xl mx-auto mb-12">
-              <span className="text-xs font-bold uppercase tracking-[0.25em] text-sky-600">Koleksi Eksklusif</span>
-              <h2 className="font-serif text-3xl sm:text-4xl font-bold mt-2">Katalog Undangan Digital</h2>
-              <p className="text-sm text-slate-600 mt-2">Klik Preview untuk mencoba tampilan undangan lengkap dengan animasi, musik, galeri, amplop digital, dan RSVP.</p>
-            </div>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
-              {products.map(prod => {
-                const th = prod.designConfig?.theme || DEFAULT_TEMPLATE_CONFIG.theme;
-                const frameCls = th.photoFrame === 'circle' ? 'rounded-full aspect-square w-44' : th.photoFrame === 'oval' ? 'rounded-[50%] aspect-[3/4] w-40' : th.photoFrame === 'rounded' ? 'rounded-3xl aspect-[4/5] w-44' : 'rounded-t-full aspect-[4/5] w-44';
-                return (
-                  <div key={prod.id} className="bg-white rounded-3xl border border-sky-900/10 overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col">
-                    <div className="py-6 px-4 relative overflow-hidden flex flex-col items-center justify-center" style={{ backgroundColor: th.bg }}>
-                      {th.hidePhotos ? (
-                        <div className="w-44 aspect-[4/5] rounded-2xl border-2 flex flex-col items-center justify-center p-4 text-center" style={{ borderColor: th.accent, backgroundColor: th.surface }}>
-                          <LuxuryOrnament color={th.accent} style={th.ornamentStyle} className="w-24 h-5 mb-2" />
-                          <span className="text-3xl" style={{ fontFamily: th.scriptFont, color: th.accent }}>H & A</span>
-                          <span className="text-[9px] uppercase tracking-widest mt-1 opacity-70" style={{ color: th.text }}>Syar'i Edition</span>
-                        </div>
-                      ) : (
-                        <div className={`${frameCls} overflow-hidden border-[3px] shadow-lg`} style={{ borderColor: th.accent }}>
-                          <img src={prod.coverImage} alt={prod.name} className="w-full h-full object-cover" />
-                        </div>
-                      )}
-                      <span className="mt-4 px-3 py-1 rounded-full text-[10px] font-semibold border shadow-sm" style={{ backgroundColor: th.surface, color: th.text, borderColor: `${th.accent}55` }}>
-                        ✨ {prod.styleBadge}
-                      </span>
-                    </div>
-                    <div className="p-5 flex-1 flex flex-col justify-between">
-                      <div>
-                        <h3 className="font-serif text-xl font-bold text-slate-900">{prod.name}</h3>
-                        <p className="text-xs text-slate-500 mt-1">{prod.description}</p>
-                        <div className="mt-3 flex items-baseline gap-2">
-                          <span className="text-lg font-bold text-sky-600">{formatRupiah(prod.promoPrice)}</span>
-                          <span className="text-xs text-slate-400 line-through">{formatRupiah(prod.normalPrice)}</span>
-                        </div>
-                      </div>
-                      <div className="grid grid-cols-2 gap-2 mt-5 pt-4 border-t border-sky-50">
-                        <button onClick={() => { setActiveDemo(prod); setView('demo'); window.scrollTo({ top: 0, behavior: 'instant' }); }} className="py-2.5 rounded-xl border border-sky-200 hover:bg-sky-50 text-xs font-semibold text-slate-700">
-                          Preview
-                        </button>
-                        <button onClick={() => setOrderModalProd(prod)} className="py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold">
-                          Pesan
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </section>
+        // KATALOG
+        e('section', { id: 'katalog', className: 'py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full' },
+          e('div', { className: 'text-center max-w-2xl mx-auto mb-12' },
+            e('span', { className: 'text-xs font-bold uppercase tracking-[0.25em] text-sky-600' }, 'Koleksi Eksklusif'),
+            e('h2', { className: 'font-serif text-3xl sm:text-4xl font-bold mt-2' }, 'Katalog Undangan Digital'),
+            e('p', { className: 'text-sm text-slate-600 mt-2' }, 'Klik Preview untuk mencoba tampilan undangan lengkap dengan animasi, musik, galeri, amplop digital, dan RSVP.')
+          ),
+          e('div', { className: 'grid sm:grid-cols-2 lg:grid-cols-3 gap-7' },
+            products.map(prod => {
+              const th = prod.theme || INITIAL_PRODUCTS[0].theme;
+              const frameCls = th.photoFrame === 'circle' ? 'rounded-full aspect-square w-44' : th.photoFrame === 'oval' ? 'rounded-[50%] aspect-[3/4] w-40' : th.photoFrame === 'rounded' ? 'rounded-3xl aspect-[4/5] w-44' : 'rounded-t-full aspect-[4/5] w-44';
+              return e('div', { key: prod.id, className: 'bg-white rounded-3xl border border-sky-900/10 overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col' },
+                e('div', { className: 'py-6 px-4 relative overflow-hidden flex flex-col items-center justify-center', style: { backgroundColor: th.bg } },
+                  th.hidePhotos
+                    ? e('div', { className: 'w-44 aspect-[4/5] rounded-2xl border-2 flex flex-col items-center justify-center p-4 text-center', style: { borderColor: th.accent, backgroundColor: th.surface } },
+                        e(LuxuryOrnament, { color: th.accent, style: th.ornamentStyle, className: 'w-24 h-5 mb-2' }),
+                        e('span', { className: 'text-3xl', style: { fontFamily: th.scriptFont, color: th.accent } }, 'H & A'),
+                        e('span', { className: 'text-[9px] uppercase tracking-widest mt-1 opacity-70', style: { color: th.text } }, "Syar'i Edition")
+                      )
+                    : e('div', { className: `${frameCls} overflow-hidden border-[3px] shadow-lg`, style: { borderColor: th.accent } },
+                        e('img', { src: prod.coverImage, alt: prod.name, loading: 'lazy', className: 'w-full h-full object-cover' })
+                      ),
+                  e('span', { className: 'mt-4 px-3 py-1 rounded-full text-[10px] font-semibold border shadow-sm', style: { backgroundColor: th.surface, color: th.text, borderColor: `${th.accent}55` } }, `✨ ${prod.styleBadge}`)
+                ),
+                e('div', { className: 'p-5 flex-1 flex flex-col justify-between' },
+                  e('div', null,
+                    e('h3', { className: 'font-serif text-xl font-bold text-slate-900' }, prod.name),
+                    e('p', { className: 'text-xs text-slate-500 mt-1' }, prod.description),
+                    e('div', { className: 'mt-3 flex items-baseline gap-2' },
+                      e('span', { className: 'text-lg font-bold text-sky-600' }, formatRupiah(prod.promoPrice)),
+                      e('span', { className: 'text-xs text-slate-400 line-through' }, formatRupiah(prod.normalPrice))
+                    )
+                  ),
+                  e('div', { className: 'grid grid-cols-2 gap-2 mt-5 pt-4 border-t border-sky-50' },
+                    e('button', { onClick: () => { setActiveDemo(prod); setView('demo'); window.scrollTo({ top: 0, behavior: 'instant' }); }, className: 'py-2.5 rounded-xl border border-sky-200 hover:bg-sky-50 text-xs font-semibold text-slate-700' }, 'Preview'),
+                    e('button', { onClick: () => setOrderModal(prod), className: 'py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold' }, 'Pesan')
+                  )
+                )
+              );
+            })
+          )
+        ),
 
-          {/* FAQ */}
-          <section id="faq" className="py-16 px-4 sm:px-6 lg:px-8 max-w-3xl mx-auto w-full">
-            <h2 className="font-serif text-3xl font-bold text-center mb-10">Pertanyaan yang Sering Diajukan</h2>
-            <div className="space-y-4">
-              {settings.faqs.map(f => (
-                <div key={f.id} className="p-6 rounded-2xl bg-white border border-sky-900/10 shadow-sm">
-                  <h3 className="font-semibold text-base text-slate-900 mb-1.5">{f.q}</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">{f.a}</p>
-                </div>
-              ))}
-            </div>
-          </section>
+        // FAQ
+        e('section', { id: 'faq', className: 'py-16 px-4 sm:px-6 lg:px-8 max-w-3xl mx-auto w-full' },
+          e('h2', { className: 'font-serif text-3xl font-bold text-center mb-10' }, 'Pertanyaan yang Sering Diajukan'),
+          e('div', { className: 'space-y-4' },
+            settings.faqs.map(f =>
+              e('div', { key: f.id, className: 'p-6 rounded-2xl bg-white border border-sky-900/10 shadow-sm' },
+                e('h3', { className: 'font-semibold text-base text-slate-900 mb-1.5' }, f.q),
+                e('p', { className: 'text-sm text-slate-600 leading-relaxed' }, f.a)
+              )
+            )
+          )
+        ),
 
-          {/* MODAL PEMESANAN */}
-          {orderModalProd && (
-            <div className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-              <div className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl space-y-4">
-                <div className="flex items-center justify-between border-b pb-3">
-                  <div>
-                    <span className="text-[11px] font-bold uppercase text-sky-600">Form Pemesanan</span>
-                    <h3 className="font-serif text-xl font-bold">{orderModalProd.name}</h3>
-                  </div>
-                  <button onClick={() => setOrderModalProd(null)} className="p-2 rounded-full hover:bg-slate-100">✕</button>
-                </div>
-                <form onSubmit={handleOrderSubmit} className="space-y-3 text-sm">
-                  <input required type="text" placeholder="Nama Pemesan *" value={orderForm.customerName} onChange={e => setOrderForm({ ...orderForm, customerName: e.target.value })} className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200" />
-                  <input required type="tel" placeholder="No. WhatsApp Aktif (08xxx) *" value={orderForm.customerPhone} onChange={e => setOrderForm({ ...orderForm, customerPhone: e.target.value })} className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200" />
-                  <div className="grid grid-cols-2 gap-3">
-                    <input required type="text" placeholder="Panggilan Pria *" value={orderForm.groomNick} onChange={e => setOrderForm({ ...orderForm, groomNick: e.target.value })} className="px-3.5 py-2.5 rounded-xl border border-slate-200" />
-                    <input required type="text" placeholder="Panggilan Wanita *" value={orderForm.brideNick} onChange={e => setOrderForm({ ...orderForm, brideNick: e.target.value })} className="px-3.5 py-2.5 rounded-xl border border-slate-200" />
-                  </div>
-                  <input required type="date" value={orderForm.akadDate} onChange={e => setOrderForm({ ...orderForm, akadDate: e.target.value })} className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200" />
-                  <input required type="text" placeholder="Lokasi Acara *" value={orderForm.akadVenue} onChange={e => setOrderForm({ ...orderForm, akadVenue: e.target.value })} className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200" />
-                  <button type="submit" className="w-full py-3.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold shadow-lg">
-                    Kirim Pesanan Sekarang
-                  </button>
-                </form>
-              </div>
-            </div>
-          )}
+        // MODAL PEMESANAN
+        orderModal && e('div', { className: 'fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4' },
+          e('div', { className: 'bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl space-y-4' },
+            e('div', { className: 'flex items-center justify-between border-b pb-3' },
+              e('div', null,
+                e('span', { className: 'text-[11px] font-bold uppercase text-sky-600' }, 'Form Pemesanan'),
+                e('h3', { className: 'font-serif text-xl font-bold' }, orderModal.name)
+              ),
+              e('button', { onClick: () => setOrderModal(null), className: 'p-2 rounded-full hover:bg-slate-100' }, '✕')
+            ),
+            e('form', { onSubmit: handleCreateOrder, className: 'space-y-3 text-sm' },
+              e('input', { required: true, type: 'text', placeholder: 'Nama Pemesan *', value: orderForm.customerName, onChange: ev => setOrderForm({ ...orderForm, customerName: ev.target.value }), className: 'w-full px-3.5 py-2.5 rounded-xl border border-slate-200' }),
+              e('input', { required: true, type: 'tel', placeholder: 'No. WhatsApp Aktif (08xxx) *', value: orderForm.customerPhone, onChange: ev => setOrderForm({ ...orderForm, customerPhone: ev.target.value }), className: 'w-full px-3.5 py-2.5 rounded-xl border border-slate-200' }),
+              e('div', { className: 'grid grid-cols-2 gap-3' },
+                e('input', { required: true, type: 'text', placeholder: 'Panggilan Pria *', value: orderForm.groomNick, onChange: ev => setOrderForm({ ...orderForm, groomNick: ev.target.value }), className: 'px-3.5 py-2.5 rounded-xl border border-slate-200' }),
+                e('input', { required: true, type: 'text', placeholder: 'Panggilan Wanita *', value: orderForm.brideNick, onChange: ev => setOrderForm({ ...orderForm, brideNick: ev.target.value }), className: 'px-3.5 py-2.5 rounded-xl border border-slate-200' })
+              ),
+              e('input', { required: true, type: 'date', value: orderForm.akadDate, onChange: ev => setOrderForm({ ...orderForm, akadDate: ev.target.value }), className: 'w-full px-3.5 py-2.5 rounded-xl border border-slate-200' }),
+              e('input', { required: true, type: 'text', placeholder: 'Lokasi Acara *', value: orderForm.akadVenue, onChange: ev => setOrderForm({ ...orderForm, akadVenue: ev.target.value }), className: 'w-full px-3.5 py-2.5 rounded-xl border border-slate-200' }),
+              e('button', { type: 'submit', className: 'w-full py-3.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold shadow-lg' }, 'Kirim Pesanan Sekarang')
+            )
+          )
+        ),
 
-          {/* FOOTER */}
-          <footer className="bg-slate-950 text-sky-100/80 py-12 px-4 mt-auto">
-            <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-              <div>
-                <span className="font-serif text-xl font-bold text-white block">{settings.brandName}</span>
-                <span>{settings.tagline}</span>
-              </div>
-              <p>{settings.footerText}</p>
-            </div>
-          </footer>
-        </div>
+        // FOOTER
+        e('footer', { className: 'bg-slate-950 text-sky-100/80 py-12 px-4 mt-auto' },
+          e('div', { className: 'max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs' },
+            e('div', null,
+              e('span', { className: 'font-serif text-xl font-bold text-white block' }, settings.brandName),
+              e('span', null, settings.tagline)
+            ),
+            e('p', null, settings.footerText)
+          )
+        )
       );
     }
 
-    const root = ReactDOM.createRoot(document.getElementById('root'));
-    root.render(<App />);
+    ReactDOM.createRoot(document.getElementById('root')).render(e(App));
   </script>
 </body>
 </html>
