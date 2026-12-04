@@ -3,7 +3,70 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>The Wedding of Raditya &amp; Sekar — Chandelier Bloom Botanical</title>
+  <title>The Wedding Invitation</title>
+
+  <!-- Early Anti-FOUC Hydration for Couple Names -->
+  <script>
+    (function() {
+      try {
+        var hash = window.location.hash || '';
+        var slug = '';
+        if (hash.startsWith('#/')) {
+          var parts = hash.slice(2).split(/[?#]/)[0].split('/').filter(Boolean);
+          if (parts[0] && parts[0].toLowerCase() !== 'edit-isi' && parts[0].toLowerCase() !== 'dashboard') {
+            slug = parts[0].toLowerCase();
+          }
+        }
+        var activeSlug = slug || localStorage.getItem('ssinvitia_default_couple_slug_v1') || 'raditya-sekar';
+        window.__ACTIVE_COUPLE_SLUG__ = activeSlug;
+
+        var first = '';
+        var second = '';
+        var raw = localStorage.getItem('chandelier_bloom_couple_' + activeSlug) || (activeSlug === 'raditya-sekar' ? localStorage.getItem('chandelier_bloom_white_green_v1') : null);
+        if (raw) {
+          var cfg = JSON.parse(raw);
+          first = cfg.coupleOrder === 'bride-first' ? (cfg.brideShort || '') : (cfg.groomShort || '');
+          second = cfg.coupleOrder === 'bride-first' ? (cfg.groomShort || '') : (cfg.brideShort || '');
+        }
+
+        if (!first || !second) {
+          var regRaw = localStorage.getItem('ssinvitia_couples_registry_v1');
+          if (regRaw) {
+            var reg = JSON.parse(regRaw);
+            if (reg && reg[activeSlug] && reg[activeSlug].coupleName) {
+              var pairParts = String(reg[activeSlug].coupleName).split('&');
+              if (pairParts.length >= 2) {
+                first = pairParts[0].trim();
+                second = pairParts[1].trim();
+              }
+            }
+          }
+        }
+
+        if ((!first || !second) && activeSlug) {
+          var slugWords = activeSlug
+            .replace(/[-_]+/g, ' ')
+            .trim()
+            .split(/\s+/)
+            .map(function(w) { return w ? w.charAt(0).toUpperCase() + w.slice(1) : ''; })
+            .filter(Boolean);
+          if (slugWords.length >= 2) {
+            first = slugWords[0];
+            second = slugWords.slice(1).join(' ');
+          } else if (slugWords.length === 1) {
+            first = slugWords[0];
+            second = '';
+          }
+        }
+
+        if (first) {
+          var pairDisplay = second ? (first + ' & ' + second) : first;
+          window.__EARLY_COUPLE_NAMES__ = { first: first, second: second, pair: pairDisplay };
+          document.title = 'The Wedding of ' + pairDisplay;
+        }
+      } catch (e) {}
+    })();
+  </script>
 
   <!-- Google Fonts: 24 Curated Wedding Typography Pairings -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -12,6 +75,8 @@
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- SheetJS (XLSX) for Excel Export & Import -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -183,6 +248,29 @@
     .text-loop-glow { animation: objPulse 3.4s ease-in-out infinite; }
     .text-loop-shimmer { animation: floralBreathe 4.2s ease-in-out infinite; }
 
+    /* Section Container Entrance & Loop Animations */
+    section[id^="section-"] {
+      transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), filter 0.85s ease;
+    }
+    section[id^="section-"]:not(.is-sec-visible).sec-in-fade-up { opacity: 0; transform: translateY(28px); }
+    section[id^="section-"]:not(.is-sec-visible).sec-in-fade-down { opacity: 0; transform: translateY(-28px); }
+    section[id^="section-"]:not(.is-sec-visible).sec-in-fade-left { opacity: 0; transform: translateX(-28px); }
+    section[id^="section-"]:not(.is-sec-visible).sec-in-fade-right { opacity: 0; transform: translateX(28px); }
+    section[id^="section-"]:not(.is-sec-visible).sec-in-zoom-in { opacity: 0; transform: scale(0.93); }
+    section[id^="section-"]:not(.is-sec-visible).sec-in-blur-in { opacity: 0; filter: blur(8px); transform: scale(0.98); }
+    section[id^="section-"]:not(.is-sec-visible).sec-in-flip-in { opacity: 0; transform: perspective(700px) rotateX(12deg) translateY(18px); }
+    section[id^="section-"]:not(.is-sec-visible).sec-in-bounce-in { opacity: 0; transform: scale(0.88) translateY(20px); }
+
+    @keyframes secLoopFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    @keyframes secLoopBreathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.015); } }
+    @keyframes secLoopSway { 0%, 100% { transform: rotate(-0.6deg); } 50% { transform: rotate(0.6deg); } }
+    @keyframes secLoopPulse { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.04); } }
+
+    .sec-loop-float > div { animation: secLoopFloat 4.8s ease-in-out infinite; }
+    .sec-loop-breathe > div { animation: secLoopBreathe 5.2s ease-in-out infinite; }
+    .sec-loop-sway > div { animation: secLoopSway 5.8s ease-in-out infinite; }
+    .sec-loop-glow > div { animation: secLoopPulse 4.0s ease-in-out infinite; }
+
     /* Bottom Navigation Air-Bubble Frame Effect */
     @keyframes bubbleMorph {
       0%, 100% { border-radius: 52% 48% 50% 50% / 48% 52% 48% 52%; }
@@ -283,15 +371,15 @@
   <!-- Global Falling Blossoms & Particles Canvas -->
   <canvas id="falling-petals-canvas" class="fixed inset-0 z-[55] pointer-events-none w-full h-full"></canvas>
 
-  <!-- Floating Controls (Auto Scroll, Music Toggle & Editor Button) -->
+  <!-- Floating Controls (Auto Scroll & Music Toggle) -->
   <div id="floating-controls" class="fixed top-4 right-4 z-[60] flex flex-col sm:flex-row items-end sm:items-center gap-2 opacity-0 pointer-events-none transition-all duration-500">
-    <!-- Edit Isi Button (Hidden by default; accessible via #/edit-isi) -->
-    <button type="button" id="btn-open-editor-floating" aria-label="Edit Undangan"
+    <!-- Hidden Admin Trigger (Accessible via #/edit-isi) -->
+    <button type="button" id="btn-open-editor-floating" aria-label="Dashboard Admin"
       class="hidden order-1 sm:order-3 px-3.5 py-2 rounded-full bg-botanical-900/90 backdrop-blur-md border border-sage-300/50 text-pearl-50 text-xs font-semibold shadow-lg items-center gap-1.5 hover:bg-botanical-800 transition-all cursor-pointer">
       <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
-      <span>Edit Isi</span>
+      <span>Admin</span>
     </button>
 
     <!-- Auto Scroll Toggle (Right above Music button on mobile) -->
@@ -329,13 +417,14 @@
       <div class="absolute inset-0 bg-gradient-to-b from-botanical-950/75 via-botanical-900/65 to-botanical-950/90"></div>
     </div>
 
-    <div class="absolute top-4 right-4 z-30">
+    <!-- Hidden Admin Trigger on Cover (Accessible via #/edit-isi) -->
+    <div class="hidden absolute top-4 right-4 z-30">
       <button type="button" id="btn-open-editor-cover"
-        class="hidden px-3.5 py-2 rounded-full bg-pearl-50/15 hover:bg-pearl-50/25 backdrop-blur-md border border-pearl-50/35 text-pearl-50 text-xs font-semibold items-center gap-1.5 shadow-lg transition-all cursor-pointer">
+        class="px-3.5 py-2 rounded-full bg-pearl-50/15 hover:bg-pearl-50/25 backdrop-blur-md border border-pearl-50/35 text-pearl-50 text-xs font-semibold flex items-center gap-1.5 shadow-lg transition-all cursor-pointer">
         <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-        <span>Edit Isi</span>
+        <span>Admin</span>
       </button>
     </div>
 
@@ -386,13 +475,11 @@
         </div>
       </div>
 
-      <p id="cover-subtitle" class="typo-body text-xs uppercase tracking-[0.34em] text-sage-200 font-medium mb-2">
+      <p id="cover-subtitle" class="typo-body is-text-visible text-xs uppercase tracking-[0.34em] text-sage-200 font-medium mb-2">
         The Wedding Of
       </p>
 
-      <h1 id="cover-couple-names" class="typo-heading font-serif text-4xl sm:text-5xl font-semibold tracking-wide text-pearl-50 drop-shadow-sm">
-        Raditya &amp; Sekar
-      </h1>
+      <h1 id="cover-couple-names" class="typo-heading is-text-visible font-serif text-4xl sm:text-5xl font-semibold tracking-wide text-pearl-50 drop-shadow-sm min-h-[1.2em] transition-opacity duration-300"></h1>
 
       <div class="flex items-center justify-center gap-3 my-4 w-48">
         <span class="h-px flex-1 bg-pearl-50/40"></span>
@@ -400,7 +487,7 @@
         <span class="h-px flex-1 bg-pearl-50/40"></span>
       </div>
 
-      <p id="cover-date-text" class="typo-body text-xs sm:text-sm tracking-[0.22em] uppercase text-pearl-50/90 font-medium">
+      <p id="cover-date-text" class="typo-body is-text-visible text-xs sm:text-sm tracking-[0.22em] uppercase text-pearl-50/90 font-medium">
         Kamis, 21 Januari 2027
       </p>
 
@@ -442,10 +529,10 @@
           </div>
         </div>
 
-        <h2 class="hero-stagger typo-heading font-serif text-5xl sm:text-6xl font-semibold text-pearl-50 leading-tight">
-          <span id="hero-groom-short">Raditya</span>
+        <h2 class="hero-stagger typo-heading font-serif text-5xl sm:text-6xl font-semibold text-pearl-50 leading-tight min-h-[1.2em]">
+          <span id="hero-first-short"></span>
           <span class="font-normal italic text-sage-300 mx-1">&amp;</span>
-          <span id="hero-bride-short">Sekar</span>
+          <span id="hero-second-short"></span>
         </h2>
 
         <div class="hero-stagger flex items-center justify-center gap-3 my-4 w-44">
@@ -996,9 +1083,7 @@
         </div>
 
         <p class="text-xs uppercase tracking-[0.22em] text-sage-200 mb-1">Kami yang berbahagia,</p>
-        <h2 id="closing-couple-text" class="typo-heading font-serif text-4xl sm:text-5xl font-semibold text-pearl-50">
-          Raditya &amp; Sekar
-        </h2>
+        <h2 id="closing-couple-text" class="typo-heading font-serif text-4xl sm:text-5xl font-semibold text-pearl-50 min-h-[1.2em]"></h2>
 
         <div id="turut-mengundang-box" class="w-full mt-8 pt-6 border-t border-pearl-50/20">
           <p class="text-[11px] uppercase tracking-[0.26em] text-sage-200 font-semibold mb-4">Turut Mengundang</p>
@@ -1023,6 +1108,23 @@
     </section>
 
   </main>
+
+  <!-- Immediate Anti-Flicker Couple Name Hydration Before Full JS -->
+  <script>
+    (function() {
+      var early = window.__EARLY_COUPLE_NAMES__;
+      if (early) {
+        var cEl = document.getElementById('cover-couple-names');
+        var fEl = document.getElementById('hero-first-short');
+        var sEl = document.getElementById('hero-second-short');
+        var clEl = document.getElementById('closing-couple-text');
+        if (cEl) cEl.textContent = early.pair;
+        if (fEl) fEl.textContent = early.first;
+        if (sEl) sEl.textContent = early.second;
+        if (clEl) clEl.textContent = early.pair;
+      }
+    })();
+  </script>
 
   <!-- BOTTOM FLOATING ICON NAVIGATION BAR -->
   <nav id="quick-nav-bar" aria-label="Navigasi Cepat Undangan"
@@ -1096,7 +1198,7 @@
 
       <form id="admin-login-form" class="p-6 space-y-4">
         <p class="text-xs text-ink-700 leading-relaxed">
-          Masuk menggunakan akun admin Firebase untuk membuka studio edit isi undangan dan menyinkronkan data ke cloud.
+          Masuk menggunakan akun admin Firebase untuk membuka dashboard pasangan dan studio edit isi undangan.
         </p>
 
         <div>
@@ -1115,7 +1217,7 @@
 
         <button type="submit" id="btn-submit-admin-login"
           class="w-full py-3 rounded-full bg-sage-600 hover:bg-sage-700 text-pearl-50 text-xs font-semibold uppercase tracking-[0.2em] shadow transition-colors cursor-pointer">
-          Masuk &amp; Buka Editor
+          Masuk &amp; Buka Dashboard
         </button>
 
         <div class="pt-2 border-t border-sage-500/20 text-center">
@@ -1127,22 +1229,26 @@
     </div>
   </div>
 
-  <!-- EDITOR DRAWER -->
+  <!-- EDITOR & MULTI-COUPLE DASHBOARD DRAWER -->
   <div id="editor-backdrop" class="fixed inset-0 z-[70] bg-botanical-950/60 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300"></div>
 
-  <aside id="editor-drawer" aria-label="Panel Editor Undangan" class="fixed top-0 right-0 z-[80] w-full max-w-[490px] h-[100dvh] bg-pearl-100 text-ink-900 shadow-2xl border-l border-sage-500/35 flex flex-col translate-x-full transition-transform duration-300 ease-out">
+  <aside id="editor-drawer" aria-label="Dashboard & Panel Editor Undangan" class="fixed top-0 right-0 z-[80] w-full max-w-[490px] h-[100dvh] bg-pearl-100 text-ink-900 shadow-2xl border-l border-sage-500/35 flex flex-col translate-x-full transition-transform duration-300 ease-out">
     <div class="px-5 py-4 bg-botanical-900 text-pearl-50 flex items-center justify-between border-b border-sage-500/30 shrink-0">
       <div class="min-w-0 pr-2">
-        <span class="text-[10px] uppercase tracking-[0.26em] text-sage-300 font-semibold block">Custom Invitation Studio</span>
-        <h2 class="font-serif text-xl font-semibold">Edit Undangan Digital</h2>
+        <span id="editor-header-subtitle" class="text-[10px] uppercase tracking-[0.26em] text-sage-300 font-semibold block">SaaS Invitation Dashboard</span>
+        <h2 id="editor-header-title" class="font-serif text-xl font-semibold truncate">Dashboard Pasangan</h2>
         <p id="editor-admin-email-badge" class="text-[11px] text-sage-200 truncate mt-0.5">Firebase Cloud Sync</p>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" id="btn-back-to-dashboard" onclick="switchToDashboardView()" title="Kembali ke Daftar Pasangan"
+          class="hidden px-3 py-1.5 rounded-full bg-pearl-50/15 hover:bg-pearl-50/25 border border-pearl-50/35 text-pearl-50 text-[11px] font-semibold transition-colors cursor-pointer">
+          &larr; Dashboard
+        </button>
         <button type="button" id="btn-admin-logout" title="Keluar dari Akun Admin"
           class="px-3 py-1.5 rounded-full bg-rose-500/20 hover:bg-rose-500/35 border border-rose-300/40 text-pearl-50 text-[11px] font-semibold transition-colors cursor-pointer">
           Logout
         </button>
-        <button type="button" id="btn-close-editor" aria-label="Tutup Panel Edit" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors cursor-pointer">
+        <button type="button" id="btn-close-editor" aria-label="Tutup Panel" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors cursor-pointer">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round"/>
           </svg>
@@ -1150,7 +1256,7 @@
       </div>
     </div>
 
-    <div class="px-3.5 py-2.5 bg-pearl-200 border-b border-sage-500/20 flex items-center gap-1.5 overflow-x-auto shrink-0">
+    <div id="editor-tabs-bar" class="hidden px-3.5 py-2.5 bg-pearl-200 border-b border-sage-500/20 flex items-center gap-1.5 overflow-x-auto shrink-0">
       <button type="button" data-editor-tab="themes" onclick="renderEditorTabContent('themes')" class="editor-tab-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-sage-600 text-pearl-50 whitespace-nowrap cursor-pointer">Galeri Tema</button>
       <button type="button" data-editor-tab="sections" onclick="renderEditorTabContent('sections')" class="editor-tab-btn px-3 py-1.5 rounded-full text-xs font-medium text-ink-700 hover:bg-pearl-50 whitespace-nowrap cursor-pointer">Tampilan Section</button>
       <button type="button" data-editor-tab="objects" onclick="renderEditorTabContent('objects')" class="editor-tab-btn px-3 py-1.5 rounded-full text-xs font-medium text-ink-700 hover:bg-pearl-50 whitespace-nowrap cursor-pointer">Ornamen &amp; Object</button>
@@ -1164,20 +1270,22 @@
       <button type="button" data-editor-tab="gift" onclick="renderEditorTabContent('gift')" class="editor-tab-btn px-3 py-1.5 rounded-full text-xs font-medium text-ink-700 hover:bg-pearl-50 whitespace-nowrap cursor-pointer">Tanda Kasih &amp; Penutup</button>
       <button type="button" data-editor-tab="wishes" onclick="renderEditorTabContent('wishes')" class="editor-tab-btn px-3 py-1.5 rounded-full text-xs font-medium text-ink-700 hover:bg-pearl-50 whitespace-nowrap cursor-pointer">Ucapan &amp; Doa</button>
       <button type="button" data-editor-tab="share" onclick="renderEditorTabContent('share')" class="editor-tab-btn px-3 py-1.5 rounded-full text-xs font-medium text-ink-700 hover:bg-pearl-50 whitespace-nowrap cursor-pointer">Link Tamu</button>
-      <button type="button" data-editor-tab="account" onclick="renderEditorTabContent('account')" class="editor-tab-btn px-3 py-1.5 rounded-full text-xs font-medium text-ink-700 hover:bg-pearl-50 whitespace-nowrap cursor-pointer">Akun Admin</button>
     </div>
 
     <div id="editor-body" class="flex-1 overflow-y-auto p-5 space-y-5"></div>
 
-    <div class="px-4 py-3.5 bg-pearl-50 border-t border-sage-500/25 flex flex-wrap items-center justify-between gap-2 shrink-0">
-      <button type="button" id="btn-reset-config" class="px-3.5 py-2 rounded-full border border-rose-300 text-rose-700 hover:bg-rose-50 text-xs font-semibold transition-colors cursor-pointer">
+    <div id="editor-footer-bar" class="hidden px-4 py-3.5 bg-pearl-50 border-t border-sage-500/25 flex flex-wrap items-center justify-between gap-2 shrink-0">
+      <button type="button" id="btn-reset-config" class="px-3 py-2 rounded-full border border-rose-300 text-rose-700 hover:bg-rose-50 text-xs font-semibold transition-colors cursor-pointer">
         Reset Default
       </button>
-      <div class="flex items-center gap-2">
-        <button type="button" id="btn-export-html" class="px-4 py-2 rounded-full border border-sage-600/40 text-botanical-900 hover:bg-sage-200/40 text-xs font-semibold transition-colors cursor-pointer">
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <button type="button" id="btn-export-excel" onclick="exportInvitationToExcel()" class="px-3.5 py-2 rounded-full border border-emerald-600/45 bg-emerald-50/70 text-emerald-900 hover:bg-emerald-100 text-xs font-semibold transition-colors cursor-pointer">
+          Ekspor Excel
+        </button>
+        <button type="button" id="btn-export-html" class="px-3.5 py-2 rounded-full border border-sage-600/40 text-botanical-900 hover:bg-sage-200/40 text-xs font-semibold transition-colors cursor-pointer">
           Unduh HTML
         </button>
-        <button type="button" id="btn-save-close-editor" class="px-5 py-2 rounded-full bg-sage-600 hover:bg-sage-700 text-pearl-50 text-xs font-semibold shadow transition-colors cursor-pointer">
+        <button type="button" id="btn-save-close-editor" class="px-4 py-2 rounded-full bg-sage-600 hover:bg-sage-700 text-pearl-50 text-xs font-semibold shadow transition-colors cursor-pointer">
           Selesai
         </button>
       </div>
@@ -1357,24 +1465,58 @@
         } catch (e) {}
       },
 
-      async saveConfigToCloud(configObj) {
+      async saveCouplesRegistryToCloud(registryObj) {
         if (!firebaseAuth.currentUser) await this.ensureInitialAuth();
         if (!firebaseAuth.currentUser) return;
-        const cfgRef = doc(firebaseDb, 'artifacts', appId, 'public', 'data', 'invitation_settings', 'main');
+        const regRef = doc(firebaseDb, 'artifacts', appId, 'public', 'data', 'couples_registry', 'index');
+        await setDoc(regRef, {
+          payload: JSON.stringify(registryObj),
+          updatedAt: Date.now()
+        }, { merge: true });
+      },
+
+      async loadCouplesRegistryFromCloud() {
+        if (!firebaseAuth.currentUser) await this.ensureInitialAuth();
+        if (!firebaseAuth.currentUser) return null;
+        try {
+          const regRef = doc(firebaseDb, 'artifacts', appId, 'public', 'data', 'couples_registry', 'index');
+          const snap = await getDoc(regRef);
+          if (snap.exists() && snap.data().payload) {
+            return JSON.parse(snap.data().payload);
+          }
+        } catch (err) {
+          console.warn('Firestore registry read fallback:', err.message);
+        }
+        return null;
+      },
+
+      async saveConfigToCloud(configObj, coupleSlug) {
+        if (!firebaseAuth.currentUser) await this.ensureInitialAuth();
+        if (!firebaseAuth.currentUser) return;
+        const slug = coupleSlug || window.ACTIVE_COUPLE_SLUG || 'raditya-sekar';
+        const cfgRef = doc(firebaseDb, 'artifacts', appId, 'public', 'data', 'invitation_settings', slug);
         await setDoc(cfgRef, {
           payload: JSON.stringify(configObj),
           updatedAt: Date.now()
         }, { merge: true });
       },
 
-      async loadConfigFromCloud() {
+      async loadConfigFromCloud(coupleSlug) {
         if (!firebaseAuth.currentUser) await this.ensureInitialAuth();
         if (!firebaseAuth.currentUser) return null;
+        const slug = coupleSlug || window.ACTIVE_COUPLE_SLUG || 'raditya-sekar';
         try {
-          const cfgRef = doc(firebaseDb, 'artifacts', appId, 'public', 'data', 'invitation_settings', 'main');
+          const cfgRef = doc(firebaseDb, 'artifacts', appId, 'public', 'data', 'invitation_settings', slug);
           const snap = await getDoc(cfgRef);
           if (snap.exists() && snap.data().payload) {
             return JSON.parse(snap.data().payload);
+          }
+          if (slug === 'raditya-sekar') {
+            const legacyRef = doc(firebaseDb, 'artifacts', appId, 'public', 'data', 'invitation_settings', 'main');
+            const legacySnap = await getDoc(legacyRef);
+            if (legacySnap.exists() && legacySnap.data().payload) {
+              return JSON.parse(legacySnap.data().payload);
+            }
           }
         } catch (err) {
           console.warn('Firestore config read fallback:', err.message);
@@ -1382,10 +1524,17 @@
         return null;
       },
 
-      async addWishToCloud(wishItem) {
+      async deleteCoupleFromCloud(coupleSlug) {
+        if (!firebaseAuth.currentUser || !coupleSlug) return;
+        const cfgRef = doc(firebaseDb, 'artifacts', appId, 'public', 'data', 'invitation_settings', coupleSlug);
+        await deleteDoc(cfgRef);
+      },
+
+      async addWishToCloud(wishItem, coupleSlug) {
         if (!firebaseAuth.currentUser) await this.ensureInitialAuth();
         if (!firebaseAuth.currentUser) return null;
-        const wishesCol = collection(firebaseDb, 'artifacts', appId, 'public', 'data', 'wishes');
+        const slug = coupleSlug || window.ACTIVE_COUPLE_SLUG || 'raditya-sekar';
+        const wishesCol = collection(firebaseDb, 'artifacts', appId, 'public', 'data', 'wishes_' + slug);
         return await addDoc(wishesCol, {
           name: wishItem.name,
           message: wishItem.message,
@@ -1394,25 +1543,28 @@
         });
       },
 
-      async deleteWishFromCloud(docId) {
+      async deleteWishFromCloud(docId, coupleSlug) {
         if (!firebaseAuth.currentUser || !docId) return;
-        const wishDoc = doc(firebaseDb, 'artifacts', appId, 'public', 'data', 'wishes', docId);
+        const slug = coupleSlug || window.ACTIVE_COUPLE_SLUG || 'raditya-sekar';
+        const wishDoc = doc(firebaseDb, 'artifacts', appId, 'public', 'data', 'wishes_' + slug, docId);
         await deleteDoc(wishDoc);
       },
 
-      async addRsvpToCloud(rsvpItem) {
+      async addRsvpToCloud(rsvpItem, coupleSlug) {
         if (!firebaseAuth.currentUser) await this.ensureInitialAuth();
         if (!firebaseAuth.currentUser) return null;
-        const rsvpCol = collection(firebaseDb, 'artifacts', appId, 'public', 'data', 'rsvps');
+        const slug = coupleSlug || window.ACTIVE_COUPLE_SLUG || 'raditya-sekar';
+        const rsvpCol = collection(firebaseDb, 'artifacts', appId, 'public', 'data', 'rsvps_' + slug);
         return await addDoc(rsvpCol, {
           ...rsvpItem,
           createdAt: Date.now()
         });
       },
 
-      subscribeCloudWishes(onUpdate) {
+      subscribeCloudWishes(onUpdate, coupleSlug) {
         if (this.unsubscribeWishes) this.unsubscribeWishes();
-        const wishesCol = collection(firebaseDb, 'artifacts', appId, 'public', 'data', 'wishes');
+        const slug = coupleSlug || window.ACTIVE_COUPLE_SLUG || 'raditya-sekar';
+        const wishesCol = collection(firebaseDb, 'artifacts', appId, 'public', 'data', 'wishes_' + slug);
         this.unsubscribeWishes = onSnapshot(wishesCol, (snapshot) => {
           const items = [];
           snapshot.forEach((d) => {
@@ -1446,9 +1598,16 @@
 
     (async () => {
       await window.FIREBASE_BRIDGE.ensureInitialAuth();
-      const cloudCfg = await window.FIREBASE_BRIDGE.loadConfigFromCloud();
+      const cloudReg = await window.FIREBASE_BRIDGE.loadCouplesRegistryFromCloud();
+      if (cloudReg && typeof window.mergeCloudCouplesRegistry === 'function') {
+        window.mergeCloudCouplesRegistry(cloudReg);
+      }
+      const cloudCfg = await window.FIREBASE_BRIDGE.loadConfigFromCloud(window.ACTIVE_COUPLE_SLUG);
       if (cloudCfg && typeof window.applyCloudConfig === 'function') {
         window.applyCloudConfig(cloudCfg);
+      }
+      if (typeof window.renderAllInvitationContent === 'function') {
+        window.renderAllInvitationContent();
       }
       if (typeof window.startCloudWishesSync === 'function') {
         window.startCloudWishesSync();
@@ -1842,13 +2001,6 @@
       { id: 'botanical-950', name: 'Gelap Pekat (Botanical 950)' }
     ];
 
-    const SECTION_ANIMATIONS = [
-      { id: 'reveal-up', name: 'Muncul dari Bawah' },
-      { id: 'reveal-scale', name: 'Zoom Halus' },
-      { id: 'reveal-left', name: 'Geser dari Kiri' },
-      { id: 'reveal-right', name: 'Geser dari Kanan' }
-    ];
-
     const TEXT_IN_ANIMATIONS = [
       { id: 'fade-up', name: 'Fade Up (Naik Halus)' },
       { id: 'fade-down', name: 'Fade Down (Turun Halus)' },
@@ -1894,11 +2046,24 @@
       { id: 'piano-botanical', title: 'Romantic Garden Piano (Default)', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3' },
       { id: 'acoustic-serenade', title: 'Acoustic Sunset Serenade', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3' },
       { id: 'classical-strings', title: 'Classical Strings Waltz', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3' },
+      { id: 'uploaded-mp3', title: 'File MP3 Upload Sendiri', url: '' },
       { id: 'custom-url', title: 'URL MP3 Kustom Sendiri', url: '' }
     ];
 
-    const STORAGE_CONFIG_KEY = 'chandelier_bloom_white_green_v1';
-    const STORAGE_WISHES_KEY = 'chandelier_bloom_wishes_v1';
+    const STORAGE_CONFIG_PREFIX = 'chandelier_bloom_couple_';
+    const STORAGE_WISHES_PREFIX = 'chandelier_bloom_wishes_';
+    const STORAGE_REGISTRY_KEY = 'ssinvitia_couples_registry_v1';
+    const STORAGE_DEFAULT_SLUG_KEY = 'ssinvitia_default_couple_slug_v1';
+    const LEGACY_CONFIG_KEY = 'chandelier_bloom_white_green_v1';
+    const LEGACY_WISHES_KEY = 'chandelier_bloom_wishes_v1';
+
+    function sanitizeSlug(raw) {
+      return String(raw || '')
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9-_]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+    }
 
     function generateDefaultQrisSvg() {
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none">
@@ -1938,9 +2103,11 @@
 
       musicPresetId: 'piano-botanical',
       musicUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
+      musicFileName: '',
       musicAutoplay: true,
       autoScrollSpeed: 100,
 
+      coupleOrder: 'groom-first',
       coverSubtitle: 'The Wedding Of',
       displayDateText: 'Kamis, 21 Januari 2027',
       coverPhoto: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=85',
@@ -2063,9 +2230,69 @@
       { name: 'Rina Kusumawardani', message: 'MasyaAllah cantik dan serasi sekali. Bahagia selalu untuk Sekar dan Mas Radit!', date: '18 Jan 2027' }
     ];
 
-    function loadConfig() {
+    function loadCouplesRegistry() {
       try {
-        const raw = localStorage.getItem(STORAGE_CONFIG_KEY);
+        const raw = localStorage.getItem(STORAGE_REGISTRY_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object' && Object.keys(parsed).length > 0) {
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      return {
+        'raditya-sekar': {
+          slug: 'raditya-sekar',
+          coupleName: 'Raditya & Sekar',
+          eventDate: 'Kamis, 21 Januari 2027',
+          themeId: 'chandelier-botanical',
+          updatedAt: Date.now()
+        }
+      };
+    }
+
+    let COUPLES_REGISTRY = loadCouplesRegistry();
+
+    function saveCouplesRegistry() {
+      try {
+        localStorage.setItem(STORAGE_REGISTRY_KEY, JSON.stringify(COUPLES_REGISTRY));
+      } catch (e) {}
+      if (window.FIREBASE_BRIDGE && typeof window.FIREBASE_BRIDGE.saveCouplesRegistryToCloud === 'function') {
+        window.FIREBASE_BRIDGE.saveCouplesRegistryToCloud(COUPLES_REGISTRY).catch(() => {});
+      }
+    }
+
+    function getDefaultCoupleSlug() {
+      const saved = sanitizeSlug(localStorage.getItem(STORAGE_DEFAULT_SLUG_KEY));
+      if (saved && COUPLES_REGISTRY[saved]) return saved;
+      const firstKey = Object.keys(COUPLES_REGISTRY)[0];
+      return firstKey || 'raditya-sekar';
+    }
+
+    function parseHashRoute() {
+      const hash = window.location.hash || '';
+      if (!hash.startsWith('#/')) {
+        return { mode: 'invitation', coupleSlug: getDefaultCoupleSlug(), guestSlug: '' };
+      }
+      const segments = hash.slice(2).split(/[?#]/)[0].split('/').filter(Boolean);
+      const first = sanitizeSlug(segments[0] || '');
+      if (first === 'edit-isi' || first === 'dashboard') {
+        return { mode: 'dashboard', coupleSlug: window.ACTIVE_COUPLE_SLUG || getDefaultCoupleSlug(), guestSlug: '' };
+      }
+      if (!first) {
+        return { mode: 'invitation', coupleSlug: getDefaultCoupleSlug(), guestSlug: '' };
+      }
+      const second = sanitizeSlug(segments[1] || '');
+      return { mode: 'invitation', coupleSlug: first, guestSlug: second };
+    }
+
+    let ACTIVE_COUPLE_SLUG = parseHashRoute().coupleSlug;
+    window.ACTIVE_COUPLE_SLUG = ACTIVE_COUPLE_SLUG;
+
+    function loadConfigForCouple(slug) {
+      const cleanSlug = sanitizeSlug(slug) || 'raditya-sekar';
+      try {
+        const raw = localStorage.getItem(STORAGE_CONFIG_PREFIX + cleanSlug) || (cleanSlug === 'raditya-sekar' ? localStorage.getItem(LEGACY_CONFIG_KEY) : null);
         if (raw) {
           const parsed = JSON.parse(raw);
           return {
@@ -2080,27 +2307,59 @@
           };
         }
       } catch (e) {}
-      return JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+
+      const fallbackCfg = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+      const regEntry = COUPLES_REGISTRY && COUPLES_REGISTRY[cleanSlug];
+      if (regEntry && regEntry.coupleName) {
+        const parts = String(regEntry.coupleName).split('&').map(s => s.trim()).filter(Boolean);
+        if (parts.length >= 2) {
+          fallbackCfg.groomShort = parts[0];
+          fallbackCfg.groomFull = parts[0];
+          fallbackCfg.brideShort = parts[1];
+          fallbackCfg.brideFull = parts[1];
+        }
+        if (regEntry.eventDate) {
+          fallbackCfg.displayDateText = regEntry.eventDate;
+          fallbackCfg.akadDateText = regEntry.eventDate;
+          fallbackCfg.resepsiDateText = regEntry.eventDate;
+        }
+      } else if (cleanSlug && cleanSlug !== 'raditya-sekar') {
+        const slugWords = cleanSlug
+          .replace(/[-_]+/g, ' ')
+          .trim()
+          .split(/\s+/)
+          .map(w => w ? w.charAt(0).toUpperCase() + w.slice(1) : '')
+          .filter(Boolean);
+        if (slugWords.length >= 2) {
+          fallbackCfg.groomShort = slugWords[0];
+          fallbackCfg.groomFull = slugWords[0];
+          fallbackCfg.brideShort = slugWords.slice(1).join(' ');
+          fallbackCfg.brideFull = slugWords.slice(1).join(' ');
+        }
+      }
+      return fallbackCfg;
     }
 
-    let WEDDING_CONFIG = loadConfig();
+    let WEDDING_CONFIG = loadConfigForCouple(ACTIVE_COUPLE_SLUG);
     window.WEDDING_CONFIG = WEDDING_CONFIG;
 
-    function loadWishes() {
+    function loadWishesForCouple(slug) {
+      const cleanSlug = sanitizeSlug(slug) || 'raditya-sekar';
       try {
-        const raw = localStorage.getItem(STORAGE_WISHES_KEY);
+        const raw = localStorage.getItem(STORAGE_WISHES_PREFIX + cleanSlug) || (cleanSlug === 'raditya-sekar' ? localStorage.getItem(LEGACY_WISHES_KEY) : null);
         if (raw) {
           const parsed = JSON.parse(raw);
           if (Array.isArray(parsed)) return parsed;
         }
       } catch (e) {}
-      return [...DEFAULT_WISHES];
+      return cleanSlug === 'raditya-sekar' ? [...DEFAULT_WISHES] : [];
     }
 
-    let WISHES_LIST = loadWishes();
+    let WISHES_LIST = loadWishesForCouple(ACTIVE_COUPLE_SLUG);
     let currentStoryIndex = 0;
     let currentGalleryIndex = 0;
     let lockedGuestName = '';
+    let activeEditorView = 'dashboard';
     let activeEditorTab = 'themes';
     let bgAudio = null;
     let isMusicPlaying = false;
@@ -2108,20 +2367,47 @@
     let autoScrollRaf = null;
     let autoScrollLastTs = 0;
 
+    function syncActiveCoupleMetadata() {
+      const c = WEDDING_CONFIG;
+      const isBrideFirst = c.coupleOrder === 'bride-first';
+      const pair = isBrideFirst ? `${c.brideShort} & ${c.groomShort}` : `${c.groomShort} & ${c.brideShort}`;
+      COUPLES_REGISTRY[ACTIVE_COUPLE_SLUG] = {
+        slug: ACTIVE_COUPLE_SLUG,
+        coupleName: pair,
+        eventDate: c.displayDateText || '',
+        themeId: c.designThemeId || 'chandelier-botanical',
+        updatedAt: Date.now()
+      };
+      saveCouplesRegistry();
+    }
+
     function persistConfig() {
       try {
-        localStorage.setItem(STORAGE_CONFIG_KEY, JSON.stringify(WEDDING_CONFIG));
+        localStorage.setItem(STORAGE_CONFIG_PREFIX + ACTIVE_COUPLE_SLUG, JSON.stringify(WEDDING_CONFIG));
+        if (ACTIVE_COUPLE_SLUG === 'raditya-sekar') {
+          localStorage.setItem(LEGACY_CONFIG_KEY, JSON.stringify(WEDDING_CONFIG));
+        }
       } catch (e) {}
+      syncActiveCoupleMetadata();
       if (window.FIREBASE_BRIDGE && typeof window.FIREBASE_BRIDGE.saveConfigToCloud === 'function') {
-        window.FIREBASE_BRIDGE.saveConfigToCloud(WEDDING_CONFIG).catch(() => {});
+        window.FIREBASE_BRIDGE.saveConfigToCloud(WEDDING_CONFIG, ACTIVE_COUPLE_SLUG).catch(() => {});
       }
     }
 
     function persistWishes() {
       try {
-        localStorage.setItem(STORAGE_WISHES_KEY, JSON.stringify(WISHES_LIST));
+        localStorage.setItem(STORAGE_WISHES_PREFIX + ACTIVE_COUPLE_SLUG, JSON.stringify(WISHES_LIST));
       } catch (e) {}
     }
+
+    window.mergeCloudCouplesRegistry = function(cloudReg) {
+      if (!cloudReg || typeof cloudReg !== 'object') return;
+      COUPLES_REGISTRY = { ...COUPLES_REGISTRY, ...cloudReg };
+      localStorage.setItem(STORAGE_REGISTRY_KEY, JSON.stringify(COUPLES_REGISTRY));
+      if (activeEditorView === 'dashboard') {
+        renderDashboardView();
+      }
+    };
 
     function escapeHtml(str) {
       return String(str ?? '')
@@ -2175,59 +2461,53 @@
     }
 
     // =========================================================================
-    // 3. APPLY THEME, DESIGN ARCHITECTURE, TYPOGRAPHY & SECTION OBJECTS
+    // 2. THEME, PALETTE, TYPOGRAPHY, SECTION ORDER & DECORATIVE RENDERING
     // =========================================================================
     function hexToRgbTriplet(hex) {
-      const clean = (hex || '').replace('#', '').trim();
-      if (clean.length !== 6) return [255, 255, 255];
-      const num = parseInt(clean, 16);
-      return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
+      const clean = String(hex || '#5BA379').replace('#', '');
+      const full = clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean.padEnd(6, '0');
+      const num = parseInt(full, 16);
+      return `${(num >> 16) & 255} ${(num >> 8) & 255} ${num & 255}`;
     }
 
-    function mixRgb(rgb1, rgb2, weight) {
-      return rgb1.map((c, i) => Math.round(c * (1 - weight) + rgb2[i] * weight));
-    }
-
-    function buildCustomPaletteVars(colors) {
-      const light = hexToRgbTriplet(colors.light || '#FFFFFF');
-      const accent = hexToRgbTriplet(colors.accent || '#5BA379');
-      const dark = hexToRgbTriplet(colors.dark || '#2D5640');
-      const white = [255, 255, 255];
-      const black = [18, 28, 22];
-
-      const toStr = (arr) => arr.join(' ');
-      return {
-        '--rgb-pearl-50': toStr(light),
-        '--rgb-pearl-100': toStr(mixRgb(light, accent, 0.06)),
-        '--rgb-pearl-200': toStr(mixRgb(light, accent, 0.14)),
-        '--rgb-pearl-300': toStr(mixRgb(light, accent, 0.24)),
-        '--rgb-botanical-950': toStr(dark),
-        '--rgb-botanical-900': toStr(mixRgb(dark, white, 0.08)),
-        '--rgb-botanical-800': toStr(mixRgb(dark, white, 0.18)),
-        '--rgb-botanical-700': toStr(mixRgb(dark, accent, 0.35)),
-        '--rgb-sage-200': toStr(mixRgb(accent, white, 0.72)),
-        '--rgb-sage-300': toStr(mixRgb(accent, white, 0.52)),
-        '--rgb-sage-400': toStr(mixRgb(accent, white, 0.3)),
-        '--rgb-sage-500': toStr(mixRgb(accent, white, 0.12)),
-        '--rgb-sage-600': toStr(accent),
-        '--rgb-sage-700': toStr(mixRgb(accent, dark, 0.35)),
-        '--rgb-ink-900': toStr(mixRgb(dark, black, 0.25)),
-        '--rgb-ink-700': toStr(mixRgb(dark, white, 0.22)),
-        '--rgb-ink-500': toStr(mixRgb(dark, white, 0.42))
+    function mixHexColors(hex1, hex2, weight = 0.5) {
+      const parse = (h) => {
+        const clean = String(h || '#FFFFFF').replace('#', '');
+        const full = clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean.padEnd(6, '0');
+        const n = parseInt(full, 16);
+        return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
       };
+      const [r1, g1, b1] = parse(hex1);
+      const [r2, g2, b2] = parse(hex2);
+      const r = Math.round(r1 * (1 - weight) + r2 * weight);
+      const g = Math.round(g1 * (1 - weight) + g2 * weight);
+      const b = Math.round(b1 * (1 - weight) + b2 * weight);
+      return `${r} ${g} ${b}`;
     }
 
-    function updateCustomThemeColor(slot, hexVal) {
-      if (!WEDDING_CONFIG.customThemeColors) {
-        WEDDING_CONFIG.customThemeColors = { light: '#FFFFFF', accent: '#5BA379', dark: '#2D5640' };
-      }
-      WEDDING_CONFIG.customThemeColors[slot] = hexVal;
-      WEDDING_CONFIG.designThemeId = 'custom-theme';
-      WEDDING_CONFIG.paletteId = 'custom-palette';
-      WEDDING_CONFIG.navBgColor = WEDDING_CONFIG.customThemeColors.accent;
-      WEDDING_CONFIG.navBorderColor = WEDDING_CONFIG.customThemeColors.light;
-      persistConfig();
-      applyThemeAndTypography();
+    function buildCustomPaletteVars(customCols) {
+      const light = customCols.light || '#FFFFFF';
+      const accent = customCols.accent || '#5BA379';
+      const dark = customCols.dark || '#2D5640';
+      return {
+        '--rgb-pearl-50': hexToRgbTriplet(light),
+        '--rgb-pearl-100': mixHexColors(light, accent, 0.06),
+        '--rgb-pearl-200': mixHexColors(light, accent, 0.14),
+        '--rgb-pearl-300': mixHexColors(light, accent, 0.24),
+        '--rgb-botanical-950': hexToRgbTriplet(dark),
+        '--rgb-botanical-900': mixHexColors(dark, accent, 0.16),
+        '--rgb-botanical-800': mixHexColors(dark, accent, 0.30),
+        '--rgb-botanical-700': mixHexColors(dark, accent, 0.45),
+        '--rgb-sage-200': mixHexColors(light, accent, 0.24),
+        '--rgb-sage-300': mixHexColors(light, accent, 0.45),
+        '--rgb-sage-400': mixHexColors(light, accent, 0.72),
+        '--rgb-sage-500': hexToRgbTriplet(accent),
+        '--rgb-sage-600': mixHexColors(accent, dark, 0.15),
+        '--rgb-sage-700': mixHexColors(accent, dark, 0.35),
+        '--rgb-ink-900': mixHexColors(dark, '#0F172A', 0.2),
+        '--rgb-ink-700': mixHexColors(dark, light, 0.25),
+        '--rgb-ink-500': mixHexColors(dark, light, 0.45)
+      };
     }
 
     function applyDesignTheme(themeId) {
@@ -2235,244 +2515,440 @@
       if (!theme) return;
       WEDDING_CONFIG.designThemeId = theme.id;
       WEDDING_CONFIG.paletteId = theme.palette;
-
-      if (theme.id === 'custom-theme') {
-        const customCols = WEDDING_CONFIG.customThemeColors || { light: '#FFFFFF', accent: '#5BA379', dark: '#2D5640' };
-        WEDDING_CONFIG.navBgColor = customCols.accent;
-        WEDDING_CONFIG.navIconColor = '#FFFFFF';
-        WEDDING_CONFIG.navBorderColor = customCols.light;
-        persistConfig();
-        applyThemeAndTypography();
-        return;
-      }
-
       WEDDING_CONFIG.cardStyle = theme.cardStyle;
       WEDDING_CONFIG.photoFrame = theme.photoFrame;
       WEDDING_CONFIG.fontPairingId = theme.font;
       WEDDING_CONFIG.ornamentStyle = theme.ornament;
       WEDDING_CONFIG.petalPreset = theme.petal;
-
-      const pal = THEME_PALETTES.find(p => p.id === theme.palette);
-      if (pal && pal.swatches) {
-        WEDDING_CONFIG.navBgColor = pal.swatches[1];
-        WEDDING_CONFIG.navIconColor = '#FFFFFF';
-        WEDDING_CONFIG.navBorderColor = pal.swatches[0];
-      }
-
       persistConfig();
       applyThemeAndTypography();
-      if (typeof initFallingPetals === 'function') initFallingPetals();
+      initFallingPetals();
     }
 
-    function renderObjectSvg(type) {
-      if (type === 'butterfly') {
-        return `<svg viewBox="0 0 64 64" fill="currentColor" class="w-full h-full"><path d="M32 32C24 14 6 12 8 28c1 9 12 10 24 4zm0 0c8-18 26-20 24-4-1 9-12 10-24 4zm0 0c-10 4-18 18-10 24 6 4 10-8 10-24zm0 0c10 4 18 18 10 24-6 4-10-8-10-24z"/></svg>`;
+    function updateCustomThemeColor(slot, hex) {
+      if (!WEDDING_CONFIG.customThemeColors) {
+        WEDDING_CONFIG.customThemeColors = { light: '#FFFFFF', accent: '#5BA379', dark: '#2D5640' };
       }
+      WEDDING_CONFIG.customThemeColors[slot] = hex;
+      WEDDING_CONFIG.designThemeId = 'custom-theme';
+      WEDDING_CONFIG.paletteId = 'custom-palette';
+      persistConfig();
+      applyThemeAndTypography();
+    }
+
+    function applySectionDomOrder() {
+      const mainEl = document.querySelector('main');
+      if (!mainEl) return;
+      const order = Array.isArray(WEDDING_CONFIG.sectionOrder) ? WEDDING_CONFIG.sectionOrder : DEFAULT_CONFIG.sectionOrder;
+      order.forEach(secId => {
+        const meta = SECTIONS_META.find(m => m.id === secId);
+        if (!meta || meta.id === 'cover') return;
+        const el = document.getElementById(meta.domId);
+        if (el) mainEl.appendChild(el);
+      });
+    }
+
+    function moveSectionOrder(secId, delta) {
+      const allMovable = SECTIONS_META.filter(m => m.id !== 'cover').map(m => m.id);
+      let list = Array.isArray(WEDDING_CONFIG.sectionOrder) ? [...WEDDING_CONFIG.sectionOrder] : [...allMovable];
+      allMovable.forEach(id => { if (!list.includes(id)) list.push(id); });
+      const idx = list.indexOf(secId);
+      const targetIdx = idx + delta;
+      if (idx === -1 || targetIdx < 0 || targetIdx >= list.length) return;
+      const [item] = list.splice(idx, 1);
+      list.splice(targetIdx, 0, item);
+      WEDDING_CONFIG.sectionOrder = list;
+      persistConfig();
+      applySectionDomOrder();
+      if (activeEditorView === 'couple-editor' && activeEditorTab === 'sections') {
+        renderEditorTabContent('sections');
+      }
+    }
+
+    function updateSectionCustomText(secId, idx, val) {
+      if (!WEDDING_CONFIG.sectionCustomTexts) WEDDING_CONFIG.sectionCustomTexts = {};
+      if (!WEDDING_CONFIG.sectionCustomTexts[secId]) WEDDING_CONFIG.sectionCustomTexts[secId] = {};
+      WEDDING_CONFIG.sectionCustomTexts[secId][idx] = val;
+      persistConfig();
+      applySectionCustomTexts();
+    }
+
+    function resetSectionCustomTexts(secId) {
+      if (WEDDING_CONFIG.sectionCustomTexts && WEDDING_CONFIG.sectionCustomTexts[secId]) {
+        delete WEDDING_CONFIG.sectionCustomTexts[secId];
+        persistConfig();
+        renderAllInvitationContent();
+        renderEditorTabContent('sections');
+        showToast('Teks section dikembalikan ke default');
+      }
+    }
+
+    function applySectionCustomTexts() {
+      const map = WEDDING_CONFIG.sectionCustomTexts || {};
+      Object.entries(map).forEach(([secId, overrides]) => {
+        const meta = SECTIONS_META.find(m => m.id === secId);
+        const secEl = meta ? document.getElementById(meta.domId) : null;
+        if (!secEl || !overrides) return;
+        const textNodes = Array.from(secEl.querySelectorAll('.typo-heading, .typo-body')).filter(
+          node => !node.querySelector('#hero-first-short, #hero-second-short, br')
+        );
+        Object.entries(overrides).forEach(([idxStr, textVal]) => {
+          const node = textNodes[Number(idxStr)];
+          if (node && typeof textVal === 'string') {
+            node.textContent = textVal;
+          }
+        });
+      });
+    }
+
+    function buildObjectSvgMarkup(type) {
       if (type === 'eucalyptus-leaf') {
-        return `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" class="w-full h-full"><path d="M12 52C26 38 40 24 52 12"/><ellipse cx="26" cy="30" rx="8" ry="4" transform="rotate(-45 26 30)" fill="currentColor" fill-opacity="0.45"/><ellipse cx="38" cy="40" rx="8" ry="4" transform="rotate(-45 38 40)" fill="currentColor" fill-opacity="0.45"/><ellipse cx="42" cy="20" rx="7" ry="3.5" transform="rotate(-45 42 20)" fill="currentColor" fill-opacity="0.45"/></svg>`;
+        return `<svg viewBox="0 0 64 64" fill="none" class="w-full h-full text-sage-500">
+          <path d="M12 52C24 36 38 24 52 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <ellipse cx="26" cy="36" rx="8" ry="4" transform="rotate(-35 26 36)" fill="currentColor" fill-opacity="0.5"/>
+          <ellipse cx="38" cy="24" rx="8" ry="4" transform="rotate(-35 38 24)" fill="currentColor" fill-opacity="0.65"/>
+        </svg>`;
+      }
+      if (type === 'butterfly') {
+        return `<svg viewBox="0 0 64 64" fill="none" class="w-full h-full text-sage-400">
+          <path d="M32 32C20 14 8 20 12 34C15 44 26 42 32 32Z" fill="currentColor" fill-opacity="0.7"/>
+          <path d="M32 32C44 14 56 20 52 34C49 44 38 42 32 32Z" fill="currentColor" fill-opacity="0.7"/>
+        </svg>`;
       }
       if (type === 'sparkle-star') {
-        return `<svg viewBox="0 0 64 64" fill="currentColor" class="w-full h-full"><path d="M32 4l6 22 22 6-22 6-6 22-6-22-22-6 22-6z"/></svg>`;
+        return `<svg viewBox="0 0 64 64" fill="none" class="w-full h-full text-sage-300">
+          <path d="M32 8L36 28L56 32L36 36L32 56L28 36L8 32L28 28L32 8Z" fill="currentColor" fill-opacity="0.75"/>
+        </svg>`;
       }
-      return `<svg viewBox="0 0 64 64" fill="currentColor" class="w-full h-full"><circle cx="32" cy="32" r="7"/><circle cx="32" cy="17" r="8" fill-opacity="0.65"/><circle cx="32" cy="47" r="8" fill-opacity="0.65"/><circle cx="17" cy="32" r="8" fill-opacity="0.65"/><circle cx="47" cy="32" r="8" fill-opacity="0.65"/></svg>`;
+      return `<svg viewBox="0 0 64 64" fill="none" class="w-full h-full text-sage-400">
+        <circle cx="32" cy="32" r="7" fill="currentColor" fill-opacity="0.85"/>
+        <circle cx="32" cy="18" r="7" fill="currentColor" fill-opacity="0.45"/>
+        <circle cx="32" cy="46" r="7" fill="currentColor" fill-opacity="0.45"/>
+        <circle cx="18" cy="32" r="7" fill="currentColor" fill-opacity="0.45"/>
+        <circle cx="46" cy="32" r="7" fill="currentColor" fill-opacity="0.45"/>
+      </svg>`;
+    }
+
+    function renderSectionDecorativeObjects() {
+      document.querySelectorAll('.section-custom-object-layer').forEach(el => el.remove());
+      const allObjs = WEDDING_CONFIG.sectionObjects || {};
+      Object.entries(allObjs).forEach(([secId, items]) => {
+        if (!Array.isArray(items) || items.length === 0) return;
+        const meta = SECTIONS_META.find(m => m.id === secId);
+        const secEl = meta ? document.getElementById(meta.domId) : null;
+        if (!secEl) return;
+
+        const layer = document.createElement('div');
+        layer.className = 'section-custom-object-layer absolute inset-0 pointer-events-none overflow-hidden z-[5]';
+        items.forEach(obj => {
+          const posObj = OBJECT_POSITIONS.find(p => p.id === obj.position) || OBJECT_POSITIONS[1];
+          const holder = document.createElement('div');
+          holder.className = `absolute ${posObj.cls} ${obj.animation || 'obj-anim-breathe'}`;
+          holder.style.width = `${obj.size || 64}px`;
+          holder.style.height = `${obj.size || 64}px`;
+          holder.style.opacity = `${(obj.opacity || 75) / 100}`;
+          holder.innerHTML = buildObjectSvgMarkup(obj.type);
+          layer.appendChild(holder);
+        });
+        secEl.appendChild(layer);
+      });
     }
 
     function applyThemeAndTypography() {
+      const c = WEDDING_CONFIG;
       const root = document.documentElement;
-      const body = document.body;
 
-      body.setAttribute('data-card-style', WEDDING_CONFIG.cardStyle || 'botanical-soft');
-      body.setAttribute('data-photo-frame', WEDDING_CONFIG.photoFrame || 'arch');
-
-      if (WEDDING_CONFIG.paletteId === 'custom-palette' || WEDDING_CONFIG.designThemeId === 'custom-theme') {
-        const customVars = buildCustomPaletteVars(WEDDING_CONFIG.customThemeColors || { light: '#FFFFFF', accent: '#5BA379', dark: '#2D5640' });
-        Object.entries(customVars).forEach(([k, v]) => root.style.setProperty(k, v));
+      let vars = null;
+      if (c.paletteId === 'custom-palette') {
+        vars = buildCustomPaletteVars(c.customThemeColors || {});
       } else {
-        const pal = THEME_PALETTES.find(p => p.id === WEDDING_CONFIG.paletteId) || THEME_PALETTES[0];
-        Object.entries(pal.vars).forEach(([k, v]) => root.style.setProperty(k, v));
+        const pal = THEME_PALETTES.find(p => p.id === c.paletteId) || THEME_PALETTES[0];
+        vars = pal.vars;
+      }
+      if (vars) {
+        Object.entries(vars).forEach(([k, v]) => root.style.setProperty(k, v));
       }
 
-      const fp = FONT_PAIRINGS.find(f => f.id === WEDDING_CONFIG.fontPairingId) || FONT_PAIRINGS[0];
-      const hScale = Number(WEDDING_CONFIG.headingScale) || 1;
-      const bScale = Number(WEDDING_CONFIG.bodyScale) || 1;
+      document.body.setAttribute('data-card-style', c.cardStyle || 'botanical-soft');
+      document.body.setAttribute('data-photo-frame', c.photoFrame || 'arch');
 
-      document.querySelectorAll('.typo-heading').forEach(el => {
-        el.style.fontFamily = fp.heading;
-        el.style.fontSize = hScale !== 1 ? `calc(1em * ${hScale})` : '';
-      });
-      document.querySelectorAll('.typo-body').forEach(el => {
-        el.style.fontFamily = fp.body;
-        el.style.fontSize = bScale !== 1 ? `calc(1em * ${bScale})` : '';
-      });
-
-      const mainContainer = document.querySelector('main');
-      if (mainContainer) {
-        const allMovableIds = SECTIONS_META.filter(m => m.id !== 'cover').map(m => m.id);
-        let order = Array.isArray(WEDDING_CONFIG.sectionOrder) ? [...WEDDING_CONFIG.sectionOrder] : [];
-        allMovableIds.forEach(id => {
-          if (!order.includes(id)) order.push(id);
-        });
-        order = order.filter(id => allMovableIds.includes(id));
-        WEDDING_CONFIG.sectionOrder = order;
-
-        order.forEach(secId => {
-          const meta = SECTIONS_META.find(m => m.id === secId);
-          if (meta) {
-            const secEl = document.getElementById(meta.domId);
-            if (secEl && secEl.parentElement === mainContainer) {
-              mainContainer.appendChild(secEl);
-            }
-          }
-        });
+      const navPill = document.querySelector('.quick-nav-pill');
+      if (navPill) {
+        navPill.style.backgroundColor = c.navBgColor || '#5BA379';
+        navPill.style.color = c.navIconColor || '#FFFFFF';
+        navPill.style.borderColor = c.navBorderColor || '#DAF1E3';
       }
 
       document.querySelectorAll('[data-ornament]').forEach(el => {
-        el.classList.toggle('hidden', el.getAttribute('data-ornament') !== (WEDDING_CONFIG.ornamentStyle || 'white-floral'));
+        el.classList.toggle('hidden', el.getAttribute('data-ornament') !== (c.ornamentStyle || 'white-floral'));
       });
 
-      const navPill = document.querySelector('#quick-nav-bar .quick-nav-pill');
-      if (navPill) {
-        navPill.style.backgroundColor = WEDDING_CONFIG.navBgColor || '#5BA379';
-        navPill.style.borderColor = WEDDING_CONFIG.navBorderColor || '#DAF1E3';
-        navPill.querySelectorAll('a').forEach(a => {
-          a.style.color = WEDDING_CONFIG.navIconColor || '#FFFFFF';
-        });
-      }
+      const globalFont = FONT_PAIRINGS.find(f => f.id === c.fontPairingId) || FONT_PAIRINGS[0];
+      document.body.style.fontFamily = globalFont.body;
+      const hScale = Number(c.headingScale) || 1;
+      const bScale = Number(c.bodyScale) || 1;
 
       const bgClasses = ['bg-pearl-50', 'bg-pearl-100', 'bg-pearl-200', 'bg-pearl-200/75', 'bg-pearl-200/70', 'bg-botanical-900', 'bg-botanical-950'];
+
       SECTIONS_META.forEach(sec => {
         const el = document.getElementById(sec.domId);
         if (!el) return;
-        const st = (WEDDING_CONFIG.sectionSettings && WEDDING_CONFIG.sectionSettings[sec.id]) || {};
+        const st = (c.sectionSettings && c.sectionSettings[sec.id]) || {};
 
         if (sec.id !== 'cover') {
           el.classList.toggle('hidden', st.visible === false);
         }
 
         if (st.bg && st.bg !== 'theme-default') {
-          bgClasses.forEach(c => el.classList.remove(c));
-          el.classList.add('bg-' + st.bg);
-          if (st.bg.startsWith('botanical')) {
-            el.classList.add('text-pearl-50');
-            el.classList.remove('text-ink-900');
-          } else {
-            el.classList.add('text-ink-900');
-            el.classList.remove('text-pearl-50');
+          bgClasses.forEach(cls => el.classList.remove(cls));
+          el.classList.add(`bg-${st.bg}`);
+          const isDarkBg = st.bg.startsWith('botanical-');
+          el.classList.toggle('text-pearl-50', isDarkBg);
+          el.classList.toggle('text-ink-900', !isDarkBg);
+        }
+
+        if (sec.id !== 'cover') {
+          el.className = el.className.replace(/\bsec-(in|loop)-[a-z-]+\b/g, '').trim();
+          el.classList.add(`sec-in-${st.sectionAnimIn || 'fade-up'}`);
+          if (st.sectionAnimLoop && st.sectionAnimLoop !== 'none') {
+            el.classList.add(`sec-loop-${st.sectionAnimLoop}`);
           }
         }
 
-        const hIn = st.headingAnimIn || 'fade-up';
-        const hLoop = st.headingAnimLoop || 'none';
-        const hFontPair = st.headingFontId ? FONT_PAIRINGS.find(f => f.id === st.headingFontId) : null;
+        const hFont = st.headingFontId ? (FONT_PAIRINGS.find(f => f.id === st.headingFontId) || globalFont) : globalFont;
+        const bFont = st.bodyFontId ? (FONT_PAIRINGS.find(f => f.id === st.bodyFontId) || globalFont) : globalFont;
+
         el.querySelectorAll('.typo-heading').forEach(h => {
-          h.className = h.className.replace(/\btext-(in|loop)-[\w-]+\b/g, '').trim();
-          h.classList.add('text-in-' + hIn, 'is-text-visible');
-          if (hLoop !== 'none') h.classList.add('text-loop-' + hLoop);
+          h.style.fontFamily = hFont.heading;
           h.style.color = st.headingColor || '';
-          h.style.fontFamily = hFontPair ? hFontPair.heading : fp.heading;
+          h.style.zoom = hScale !== 1 ? String(hScale) : '';
+          h.className = h.className.replace(/\btext-(in|loop)-[a-z-]+\b/g, '').trim();
+          h.classList.add(`text-in-${st.headingAnimIn || 'fade-up'}`);
+          if (sec.id === 'cover') h.classList.add('is-text-visible');
+          if (st.headingAnimLoop && st.headingAnimLoop !== 'none') {
+            h.classList.add(`text-loop-${st.headingAnimLoop}`);
+          }
         });
 
-        const bIn = st.bodyAnimIn || 'fade-up';
-        const bLoop = st.bodyAnimLoop || 'none';
-        const bFontPair = st.bodyFontId ? FONT_PAIRINGS.find(f => f.id === st.bodyFontId) : null;
         el.querySelectorAll('.typo-body').forEach(b => {
-          b.className = b.className.replace(/\btext-(in|loop)-[\w-]+\b/g, '').trim();
-          b.classList.add('text-in-' + bIn, 'is-text-visible');
-          if (bLoop !== 'none') b.classList.add('text-loop-' + bLoop);
+          b.style.fontFamily = bFont.body;
           b.style.color = st.bodyColor || '';
-          b.style.fontFamily = bFontPair ? bFontPair.body : fp.body;
+          b.style.zoom = bScale !== 1 ? String(bScale) : '';
+          b.className = b.className.replace(/\btext-(in|loop)-[a-z-]+\b/g, '').trim();
+          b.classList.add(`text-in-${st.bodyAnimIn || 'fade-up'}`);
+          if (sec.id === 'cover') b.classList.add('is-text-visible');
+          if (st.bodyAnimLoop && st.bodyAnimLoop !== 'none') {
+            b.classList.add(`text-loop-${st.bodyAnimLoop}`);
+          }
         });
-
-        el.querySelectorAll('.section-deco-layer').forEach(node => node.remove());
-        const objs = (WEDDING_CONFIG.sectionObjects && WEDDING_CONFIG.sectionObjects[sec.id]) || [];
-        if (objs.length > 0) {
-          const layer = document.createElement('div');
-          layer.className = 'section-deco-layer absolute inset-0 pointer-events-none overflow-hidden z-20';
-          objs.forEach(o => {
-            const posObj = OBJECT_POSITIONS.find(p => p.id === o.position) || OBJECT_POSITIONS[0];
-            const item = document.createElement('div');
-            item.className = `absolute ${posObj.cls} text-sage-500 ${o.animation || 'obj-anim-breathe'}`;
-            item.style.width = (o.size || 60) + 'px';
-            item.style.height = (o.size || 60) + 'px';
-            item.style.opacity = ((o.opacity || 75) / 100).toString();
-            item.innerHTML = renderObjectSvg(o.type);
-            layer.appendChild(item);
-          });
-          el.appendChild(layer);
-        }
       });
+
+      applySectionDomOrder();
+      renderSectionDecorativeObjects();
     }
 
     // =========================================================================
-    // 4. RENDER CONTENT & INTERACTIVE SLIDERS
+    // 3. CONTENT RENDERING, STORY SLIDER & GALLERY SLIDER
     // =========================================================================
-    function formatLinesHtml(text) {
-      return String(text || '').split('\n').map(l => escapeHtml(l)).join('<br/>');
+    function setText(id, val) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = val ?? '';
     }
 
-    function parseEventDateParts(isoStr) {
-      const parts = String(isoStr || '2027-01-21').split('-');
-      const d = new Date(Number(parts[0]) || 2027, (Number(parts[1]) || 1) - 1, Number(parts[2]) || 21);
+    function setHtmlMultiline(id, val) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.innerHTML = escapeHtml(val ?? '').replace(/\n/g, '<br/>');
+      }
+    }
+
+    function setSrc(id, val) {
+      const el = document.getElementById(id);
+      if (el && val) el.src = val;
+    }
+
+    function setHref(id, val) {
+      const el = document.getElementById(id);
+      if (el && val) el.href = val;
+    }
+
+    function formatIgHandle(ig) {
+      const clean = String(ig || '').trim().replace(/^@+/, '');
+      return clean ? '@' + clean : '';
+    }
+
+    function parseIndonesianDateParts(isoStr) {
       const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
       const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+      const parts = String(isoStr || '2027-01-21').split('-').map(Number);
+      if (parts.length !== 3 || parts.some(isNaN)) {
+        return { dayName: 'Kamis', dayNum: '21', monthYear: 'Januari 2027' };
+      }
+      const d = new Date(parts[0], parts[1] - 1, parts[2]);
       return {
-        dayName: days[d.getDay()],
-        dayNumber: String(d.getDate()).padStart(2, '0'),
-        monthYear: `${months[d.getMonth()]} ${d.getFullYear()}`
+        dayName: days[d.getDay()] || 'Kamis',
+        dayNum: String(d.getDate()).padStart(2, '0'),
+        monthYear: `${months[d.getMonth()] || 'Januari'} ${d.getFullYear()}`
       };
+    }
+
+    function renderStoryItem(idx) {
+      const stories = Array.isArray(WEDDING_CONFIG.stories) && WEDDING_CONFIG.stories.length
+        ? WEDDING_CONFIG.stories
+        : DEFAULT_CONFIG.stories;
+      currentStoryIndex = ((idx % stories.length) + stories.length) % stories.length;
+      const item = stories[currentStoryIndex];
+
+      setSrc('story-photo', item.photo);
+      setText('story-date', item.date);
+      setText('story-title', item.title);
+      setText('story-description', item.description);
+      setText('story-counter', `${String(currentStoryIndex + 1).padStart(2, '0')} / ${String(stories.length).padStart(2, '0')}`);
+
+      const dotsEl = document.getElementById('story-dots');
+      if (dotsEl) {
+        dotsEl.innerHTML = stories.map((_, i) => `
+          <button type="button" onclick="renderStoryItem(${i})" aria-label="Cerita ${i + 1}"
+            class="h-2 rounded-full transition-all cursor-pointer ${i === currentStoryIndex ? 'w-5 bg-sage-600' : 'w-2 bg-sage-500/35'}"></button>
+        `).join('');
+      }
+    }
+
+    function initStorySlider() {
+      const prevBtn = document.getElementById('story-prev');
+      const nextBtn = document.getElementById('story-next');
+      if (prevBtn) prevBtn.addEventListener('click', () => renderStoryItem(currentStoryIndex - 1));
+      if (nextBtn) nextBtn.addEventListener('click', () => renderStoryItem(currentStoryIndex + 1));
+      renderStoryItem(0);
+    }
+
+    function renderGalleryItem(idx) {
+      const gallery = Array.isArray(WEDDING_CONFIG.gallery) && WEDDING_CONFIG.gallery.length
+        ? WEDDING_CONFIG.gallery
+        : DEFAULT_CONFIG.gallery;
+      currentGalleryIndex = ((idx % gallery.length) + gallery.length) % gallery.length;
+      const item = gallery[currentGalleryIndex];
+
+      setSrc('gallery-main-img', item.url);
+      setText('gallery-caption', item.caption || 'Momen Bahagia');
+      setText('gallery-counter', `${String(currentGalleryIndex + 1).padStart(2, '0')} / ${String(gallery.length).padStart(2, '0')}`);
+
+      const thumbsEl = document.getElementById('gallery-thumbs');
+      if (thumbsEl) {
+        thumbsEl.innerHTML = gallery.map((g, i) => `
+          <button type="button" onclick="renderGalleryItem(${i})" aria-label="Foto ${i + 1}"
+            class="w-11 h-11 rounded-xl overflow-hidden shrink-0 border-2 transition-all cursor-pointer ${i === currentGalleryIndex ? 'border-pearl-50 scale-105' : 'border-transparent opacity-60 hover:opacity-90'}">
+            <img src="${escapeHtml(g.url)}" alt="${escapeHtml(g.caption || '')}" class="w-full h-full object-cover" />
+          </button>
+        `).join('');
+      }
+    }
+
+    function initGallerySlider() {
+      const prevBtn = document.getElementById('gallery-prev');
+      const nextBtn = document.getElementById('gallery-next');
+      const openLbBtn = document.getElementById('gallery-open-lightbox');
+      const lbModal = document.getElementById('gallery-lightbox');
+      const lbClose = document.getElementById('lightbox-close');
+
+      if (prevBtn) prevBtn.addEventListener('click', () => renderGalleryItem(currentGalleryIndex - 1));
+      if (nextBtn) nextBtn.addEventListener('click', () => renderGalleryItem(currentGalleryIndex + 1));
+
+      if (openLbBtn && lbModal) {
+        openLbBtn.addEventListener('click', () => {
+          const gallery = WEDDING_CONFIG.gallery || DEFAULT_CONFIG.gallery;
+          const item = gallery[currentGalleryIndex] || gallery[0];
+          if (!item) return;
+          setSrc('lightbox-img', item.url);
+          setText('lightbox-caption', item.caption || '');
+          lbModal.classList.remove('hidden');
+          lbModal.classList.add('flex');
+        });
+      }
+
+      if (lbClose && lbModal) {
+        lbClose.addEventListener('click', () => {
+          lbModal.classList.add('hidden');
+          lbModal.classList.remove('flex');
+        });
+        lbModal.addEventListener('click', (e) => {
+          if (e.target === lbModal) {
+            lbModal.classList.add('hidden');
+            lbModal.classList.remove('flex');
+          }
+        });
+      }
+
+      renderGalleryItem(0);
     }
 
     function renderAllInvitationContent() {
       const c = WEDDING_CONFIG;
-      const couplePair = `${c.groomShort} & ${c.brideShort}`;
+      const isBrideFirst = c.coupleOrder === 'bride-first';
+      const firstShort = isBrideFirst ? c.brideShort : c.groomShort;
+      const secondShort = isBrideFirst ? c.groomShort : c.brideShort;
+      const pairTitle = `${firstShort} & ${secondShort}`;
 
-      document.title = `The Wedding of ${couplePair}`;
-      const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val || ''; };
-      const setHtml = (id, val) => { const el = document.getElementById(id); if (el) el.innerHTML = val || ''; };
-      const setSrc = (id, val) => { const el = document.getElementById(id); if (el && val) el.src = val; };
-      const setHref = (id, val) => { const el = document.getElementById(id); if (el && val) el.href = val; };
+      document.title = `The Wedding of ${pairTitle}`;
 
       setText('cover-subtitle', c.coverSubtitle);
-      setText('cover-couple-names', couplePair);
+      setText('cover-couple-names', pairTitle);
       setText('cover-date-text', c.displayDateText);
       setSrc('cover-bg-img', c.coverPhoto);
 
       setText('hero-subtitle', c.coverSubtitle);
       setSrc('hero-photo-img', c.heroPhoto);
-      setText('hero-groom-short', c.groomShort);
-      setText('hero-bride-short', c.brideShort);
+      setText('hero-first-short', firstShort);
+      setText('hero-second-short', secondShort);
       setText('hero-date-text', c.displayDateText);
 
       setText('quote-text', c.quoteText);
       setText('quote-source', c.quoteSource);
 
+      // Couple Cards & Order
+      const stackEl = document.getElementById('couple-cards-stack');
+      const groomCard = document.getElementById('groom-profile-card');
+      const brideCard = document.getElementById('bride-profile-card');
+      const dividerEl = document.getElementById('couple-ampersand-divider');
+      if (stackEl && groomCard && brideCard && dividerEl) {
+        if (isBrideFirst) {
+          stackEl.appendChild(brideCard);
+          stackEl.appendChild(dividerEl);
+          stackEl.appendChild(groomCard);
+        } else {
+          stackEl.appendChild(groomCard);
+          stackEl.appendChild(dividerEl);
+          stackEl.appendChild(brideCard);
+        }
+      }
+
       setSrc('groom-photo-img', c.groomPhoto);
       setText('groom-full-name', c.groomFull);
-      setHtml('groom-parents', formatLinesHtml(c.groomParents));
+      setHtmlMultiline('groom-parents', c.groomParents);
       setText('groom-bio', c.groomBio);
-      const gHandle = (c.groomIg || '').replace(/^@/, '');
-      setText('groom-ig-text', '@' + gHandle);
-      setHref('groom-ig-link', 'https://instagram.com/' + gHandle);
+      const groomIgClean = String(c.groomIg || '').replace(/^@+/, '');
+      setText('groom-ig-text', formatIgHandle(c.groomIg));
+      setHref('groom-ig-link', groomIgClean ? `https://instagram.com/${groomIgClean}` : '#');
 
       setSrc('bride-photo-img', c.bridePhoto);
       setText('bride-full-name', c.brideFull);
-      setHtml('bride-parents', formatLinesHtml(c.brideParents));
+      setHtmlMultiline('bride-parents', c.brideParents);
       setText('bride-bio', c.brideBio);
-      const bHandle = (c.brideIg || '').replace(/^@/, '');
-      setText('bride-ig-text', '@' + bHandle);
-      setHref('bride-ig-link', 'https://instagram.com/' + bHandle);
+      const brideIgClean = String(c.brideIg || '').replace(/^@+/, '');
+      setText('bride-ig-text', formatIgHandle(c.brideIg));
+      setHref('bride-ig-link', brideIgClean ? `https://instagram.com/${brideIgClean}` : '#');
 
-      setText('countdown-date-text', `${c.resepsiDateText} · Resepsi`);
+      // Countdown & Events
+      setText('countdown-date-text', `${c.resepsiDateText || c.displayDateText} · Resepsi`);
+      const evParts = parseIndonesianDateParts(c.resepsiIsoDate || c.akadIsoDate);
+      setText('event-day-name', evParts.dayName);
+      setText('event-day-number', evParts.dayNum);
+      setText('event-month-year', evParts.monthYear);
 
-      const evDate = parseEventDateParts(c.resepsiIsoDate);
-      setText('event-day-name', evDate.dayName);
-      setText('event-day-number', evDate.dayNumber);
-      setText('event-month-year', evDate.monthYear);
-
-      const akadBadge = document.getElementById('akad-diff-date-badge');
-      if (akadBadge) {
-        const diff = c.akadIsoDate && c.resepsiIsoDate && c.akadIsoDate !== c.resepsiIsoDate;
-        akadBadge.classList.toggle('hidden', !diff);
+      const diffBadge = document.getElementById('akad-diff-date-badge');
+      if (diffBadge) {
+        const isDiff = c.akadIsoDate && c.resepsiIsoDate && c.akadIsoDate !== c.resepsiIsoDate;
+        diffBadge.classList.toggle('hidden', !isDiff);
         setText('akad-diff-date-label', `Akad Nikah: ${c.akadDateText}`);
       }
 
@@ -2488,208 +2964,64 @@
       setText('resepsi-address-display', c.resepsiAddress);
       setHref('resepsi-map-link', c.resepsiMapUrl);
 
+      // Dresscode swatches
+      const swatchesEl = document.getElementById('dresscode-swatches');
+      if (swatchesEl) {
+        swatchesEl.innerHTML = ['#FFFFFF', '#F5F1E8', '#90CBA7', '#5BA379'].map(hex => `
+          <span class="w-9 h-9 rounded-full border border-sage-500/40 shadow-sm" style="background:${hex}"></span>
+        `).join('');
+      }
+
+      // Live Streaming
       setText('stream-schedule-text', c.streamSchedule);
       setHref('stream-youtube-link', c.streamUrl);
 
+      // Gift & Bank
       setText('bank1-name', c.bank1Name);
       setText('bank1-number', c.bank1Number);
       setText('bank1-holder', c.bank1Holder);
-      const b1Btn = document.getElementById('btn-copy-bank1');
-      if (b1Btn) b1Btn.setAttribute('data-copy', c.bank1Number);
+      const copyB1 = document.getElementById('btn-copy-bank1');
+      if (copyB1) copyB1.setAttribute('data-copy', c.bank1Number);
 
       setText('bank2-name', c.bank2Name);
       setText('bank2-number', c.bank2Number);
       setText('bank2-holder', c.bank2Holder);
-      const b2Btn = document.getElementById('btn-copy-bank2');
-      if (b2Btn) b2Btn.setAttribute('data-copy', c.bank2Number);
+      const copyB2 = document.getElementById('btn-copy-bank2');
+      if (copyB2) copyB2.setAttribute('data-copy', c.bank2Number);
 
       setSrc('qris-image-display', c.qrisImage || generateDefaultQrisSvg());
       setText('gift-recipient', c.giftRecipient);
       setText('gift-phone', c.giftPhone);
       setText('gift-address', c.giftAddress);
       setText('gift-note', c.giftNote);
-      const waClean = String(c.waNumber || '').replace(/\D/g, '');
-      setHref('wa-confirm-link', `https://wa.me/${waClean}?text=${encodeURIComponent('Halo ' + couplePair + ', saya sudah mengirimkan tanda kasih untuk pernikahan kalian.')}`);
 
+      const waClean = String(c.waNumber || '').replace(/[^0-9]/g, '');
+      setHref('wa-confirm-link', waClean ? `https://wa.me/${waClean}` : '#');
+
+      document.querySelectorAll('.copy-action-btn').forEach(btn => {
+        btn.onclick = () => {
+          const val = btn.getAttribute('data-copy') || '';
+          const lbl = btn.getAttribute('data-label') || 'Nomor rekening';
+          copyTextToClipboard(val, `${lbl} berhasil disalin`);
+        };
+      });
+
+      // Closing & Turut Mengundang
       setText('closing-message-text', c.closingMessage);
       setText('closing-salam-text', c.closingSalam);
-      setText('closing-couple-text', couplePair);
-      setHtml('turut-bride-display', formatLinesHtml(c.turutBrideList));
-      setHtml('turut-groom-display', formatLinesHtml(c.turutGroomList));
+      setText('closing-couple-text', pairTitle);
+      setHtmlMultiline('turut-bride-display', c.turutBrideList);
+      setHtmlMultiline('turut-groom-display', c.turutGroomList);
       setText('footer-text-display', c.footerText);
 
-      renderStorySlide(currentStoryIndex);
-      renderGallerySlide(currentGalleryIndex);
+      renderStoryItem(currentStoryIndex);
+      renderGalleryItem(currentGalleryIndex);
       renderWishesList();
       applySectionCustomTexts();
     }
 
-    function applySectionCustomTexts() {
-      const customMap = WEDDING_CONFIG.sectionCustomTexts || {};
-      SECTIONS_META.forEach(sec => {
-        const secEl = document.getElementById(sec.domId);
-        if (!secEl) return;
-        const nodes = secEl.querySelectorAll('.typo-heading, .typo-body');
-        const overrides = customMap[sec.id] || {};
-        nodes.forEach((node, idx) => {
-          if (!node.hasAttribute('data-orig-text')) {
-            node.setAttribute('data-orig-text', node.textContent.trim());
-          }
-          if (Object.prototype.hasOwnProperty.call(overrides, idx)) {
-            node.textContent = overrides[idx];
-          }
-        });
-      });
-    }
-
-    function updateSectionCustomText(secId, nodeIdx, newVal) {
-      if (!WEDDING_CONFIG.sectionCustomTexts) WEDDING_CONFIG.sectionCustomTexts = {};
-      if (!WEDDING_CONFIG.sectionCustomTexts[secId]) WEDDING_CONFIG.sectionCustomTexts[secId] = {};
-      WEDDING_CONFIG.sectionCustomTexts[secId][nodeIdx] = newVal;
-      persistConfig();
-      applySectionCustomTexts();
-    }
-
-    function resetSectionCustomTexts(secId) {
-      if (WEDDING_CONFIG.sectionCustomTexts && WEDDING_CONFIG.sectionCustomTexts[secId]) {
-        delete WEDDING_CONFIG.sectionCustomTexts[secId];
-        persistConfig();
-      }
-      const meta = SECTIONS_META.find(m => m.id === secId);
-      const secEl = meta ? document.getElementById(meta.domId) : null;
-      if (secEl) {
-        secEl.querySelectorAll('.typo-heading, .typo-body').forEach(node => {
-          const orig = node.getAttribute('data-orig-text');
-          if (orig !== null) node.textContent = orig;
-        });
-      }
-      renderAllInvitationContent();
-      renderEditorTabContent('sections');
-      showToast('Teks section dikembalikan ke default');
-    }
-
-    function moveSectionOrder(secId, direction) {
-      const allMovableIds = SECTIONS_META.filter(m => m.id !== 'cover').map(m => m.id);
-      let order = Array.isArray(WEDDING_CONFIG.sectionOrder) ? [...WEDDING_CONFIG.sectionOrder] : [];
-      allMovableIds.forEach(id => {
-        if (!order.includes(id)) order.push(id);
-      });
-      order = order.filter(id => allMovableIds.includes(id));
-
-      const idx = order.indexOf(secId);
-      if (idx === -1) return;
-      const targetIdx = idx + direction;
-      if (targetIdx < 0 || targetIdx >= order.length) return;
-
-      const temp = order[idx];
-      order[idx] = order[targetIdx];
-      order[targetIdx] = temp;
-      WEDDING_CONFIG.sectionOrder = order;
-
-      persistConfig();
-      applyThemeAndTypography();
-      renderEditorTabContent('sections');
-
-      const meta = SECTIONS_META.find(m => m.id === secId);
-      const movedEl = meta ? document.getElementById(meta.domId) : null;
-      if (movedEl) {
-        movedEl.classList.remove('section-focus-enter');
-        void movedEl.offsetWidth;
-        movedEl.classList.add('section-focus-enter');
-      }
-      showToast('Posisi section di halaman berhasil dipindah');
-    }
-
-    function renderStorySlide(idx) {
-      const list = WEDDING_CONFIG.stories || [];
-      if (list.length === 0) return;
-      currentStoryIndex = ((idx % list.length) + list.length) % list.length;
-      const item = list[currentStoryIndex];
-      const img = document.getElementById('story-photo');
-      if (img && item.photo) img.src = item.photo;
-      const counter = document.getElementById('story-counter');
-      if (counter) counter.textContent = `${String(currentStoryIndex + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}`;
-      const dateEl = document.getElementById('story-date');
-      if (dateEl) dateEl.textContent = item.date || '';
-      const titleEl = document.getElementById('story-title');
-      if (titleEl) titleEl.textContent = item.title || '';
-      const descEl = document.getElementById('story-description');
-      if (descEl) descEl.textContent = item.description || '';
-
-      const dots = document.getElementById('story-dots');
-      if (dots) {
-        dots.innerHTML = list.map((_, i) => `
-          <button type="button" onclick="renderStorySlide(${i})" aria-label="Cerita ${i + 1}"
-            class="h-2 rounded-full transition-all cursor-pointer ${i === currentStoryIndex ? 'w-6 bg-sage-600' : 'w-2 bg-sage-400/50'}"></button>
-        `).join('');
-      }
-    }
-
-    function initStorySlider() {
-      const prev = document.getElementById('story-prev');
-      const next = document.getElementById('story-next');
-      if (prev) prev.addEventListener('click', () => renderStorySlide(currentStoryIndex - 1));
-      if (next) next.addEventListener('click', () => renderStorySlide(currentStoryIndex + 1));
-    }
-
-    function renderGallerySlide(idx) {
-      const list = WEDDING_CONFIG.gallery || [];
-      if (list.length === 0) return;
-      currentGalleryIndex = ((idx % list.length) + list.length) % list.length;
-      const item = list[currentGalleryIndex];
-      const mainImg = document.getElementById('gallery-main-img');
-      if (mainImg && item.url) mainImg.src = item.url;
-      const cap = document.getElementById('gallery-caption');
-      if (cap) cap.textContent = item.caption || '';
-      const counter = document.getElementById('gallery-counter');
-      if (counter) counter.textContent = `${String(currentGalleryIndex + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}`;
-
-      const thumbs = document.getElementById('gallery-thumbs');
-      if (thumbs) {
-        thumbs.innerHTML = list.map((g, i) => `
-          <button type="button" onclick="renderGallerySlide(${i})"
-            class="w-11 h-11 rounded-xl overflow-hidden shrink-0 border-2 transition-all cursor-pointer ${i === currentGalleryIndex ? 'border-pearl-50 scale-105' : 'border-transparent opacity-60 hover:opacity-90'}">
-            <img src="${escapeHtml(g.url)}" alt="" class="w-full h-full object-cover" />
-          </button>
-        `).join('');
-      }
-    }
-
-    function initGallerySlider() {
-      const prev = document.getElementById('gallery-prev');
-      const next = document.getElementById('gallery-next');
-      const openLb = document.getElementById('gallery-open-lightbox');
-      const closeLb = document.getElementById('lightbox-close');
-      const lbModal = document.getElementById('gallery-lightbox');
-
-      if (prev) prev.addEventListener('click', () => renderGallerySlide(currentGalleryIndex - 1));
-      if (next) next.addEventListener('click', () => renderGallerySlide(currentGalleryIndex + 1));
-      if (openLb && lbModal) {
-        openLb.addEventListener('click', () => {
-          const item = (WEDDING_CONFIG.gallery || [])[currentGalleryIndex];
-          if (!item) return;
-          document.getElementById('lightbox-img').src = item.url;
-          document.getElementById('lightbox-caption').textContent = item.caption || '';
-          lbModal.classList.remove('hidden');
-          lbModal.classList.add('flex');
-        });
-      }
-      if (closeLb && lbModal) {
-        closeLb.addEventListener('click', () => {
-          lbModal.classList.add('hidden');
-          lbModal.classList.remove('flex');
-        });
-      }
-
-      document.querySelectorAll('.copy-action-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          copyTextToClipboard(btn.getAttribute('data-copy'), (btn.getAttribute('data-label') || 'Teks') + ' berhasil disalin');
-        });
-      });
-    }
-
     // =========================================================================
-    // 5. GUEST RECIPIENT (#/slug & ?to=), RSVP & WISHES
+    // 5. GUEST RECIPIENT (#/nama-pasangan/tamu/ & ?to=), RSVP & WISHES
     // =========================================================================
     function formatSlugToName(slug) {
       return decodeURIComponent(slug || '')
@@ -2698,17 +3030,67 @@
         .replace(/\b\w/g, ch => ch.toUpperCase());
     }
 
-    function initGuestRecipient() {
-      let guestName = '';
-      const hash = window.location.hash || '';
-      if (hash.startsWith('#/')) {
-        const slug = hash.slice(2).split(/[?#]/)[0].trim().toLowerCase();
-        if (slug === 'edit-isi') {
-          openAdminLoginModal();
-        } else if (slug) {
-          const mapped = WEDDING_CONFIG.shortGuestMap && WEDDING_CONFIG.shortGuestMap[slug];
-          guestName = mapped || formatSlugToName(slug);
+    function buildCoupleBaseUrl(coupleSlug) {
+      const slug = sanitizeSlug(coupleSlug) || ACTIVE_COUPLE_SLUG || 'raditya-sekar';
+      const base = window.location.href.split('#')[0].split('?')[0];
+      return `${base}#/${slug}/`;
+    }
+
+    function buildShortGuestUrl(guestSlug, coupleSlug) {
+      const cSlug = sanitizeSlug(coupleSlug) || ACTIVE_COUPLE_SLUG || 'raditya-sekar';
+      const gSlug = sanitizeSlug(guestSlug);
+      const base = window.location.href.split('#')[0].split('?')[0];
+      return `${base}#/${cSlug}/${gSlug}/`;
+    }
+
+    async function switchActiveCouple(newSlug, options = {}) {
+      const cleanSlug = sanitizeSlug(newSlug) || 'raditya-sekar';
+      const slugChanged = cleanSlug !== ACTIVE_COUPLE_SLUG;
+      ACTIVE_COUPLE_SLUG = cleanSlug;
+      window.ACTIVE_COUPLE_SLUG = cleanSlug;
+      currentStoryIndex = 0;
+      currentGalleryIndex = 0;
+
+      if (slugChanged) {
+        WEDDING_CONFIG = loadConfigForCouple(cleanSlug);
+        window.WEDDING_CONFIG = WEDDING_CONFIG;
+        WISHES_LIST = loadWishesForCouple(cleanSlug);
+        applyThemeAndTypography();
+        renderAllInvitationContent();
+        initFallingPetals();
+
+        if (window.FIREBASE_BRIDGE) {
+          if (typeof window.FIREBASE_BRIDGE.loadConfigFromCloud === 'function') {
+            window.FIREBASE_BRIDGE.loadConfigFromCloud(cleanSlug).then(cloudCfg => {
+              if (cloudCfg && ACTIVE_COUPLE_SLUG === cleanSlug) {
+                window.applyCloudConfig(cloudCfg);
+              }
+            }).catch(() => {});
+          }
+          if (typeof window.startCloudWishesSync === 'function') {
+            window.startCloudWishesSync();
+          }
         }
+      }
+
+      if (options.updateHash) {
+        const gPart = options.guestSlug ? `${sanitizeSlug(options.guestSlug)}/` : '';
+        history.replaceState(null, '', `#/${cleanSlug}/${gPart}`);
+      }
+    }
+
+    function initGuestRecipient() {
+      const route = parseHashRoute();
+      if (route.mode === 'dashboard') {
+        openAdminLoginModal();
+      } else if (route.coupleSlug && route.coupleSlug !== ACTIVE_COUPLE_SLUG) {
+        switchActiveCouple(route.coupleSlug);
+      }
+
+      let guestName = '';
+      if (route.mode === 'invitation' && route.guestSlug) {
+        const mapped = WEDDING_CONFIG.shortGuestMap && WEDDING_CONFIG.shortGuestMap[route.guestSlug];
+        guestName = mapped || formatSlugToName(route.guestSlug);
       }
       if (!guestName) {
         const params = new URLSearchParams(window.location.search);
@@ -2725,25 +3107,27 @@
       ['rsvp-name', 'wish-name'].forEach(inputId => {
         const inp = document.getElementById(inputId);
         const badge = document.getElementById(inputId + '-lock-badge');
-        if (inp && guestName) {
-          inp.value = guestName;
-          inp.readOnly = true;
-          inp.classList.add('opacity-80', 'cursor-not-allowed');
-          if (badge) badge.classList.remove('hidden');
+        if (inp) {
+          if (guestName) {
+            inp.value = guestName;
+            inp.readOnly = true;
+            inp.classList.add('opacity-80', 'cursor-not-allowed');
+            if (badge) badge.classList.remove('hidden');
+          } else {
+            inp.value = '';
+            inp.readOnly = false;
+            inp.classList.remove('opacity-80', 'cursor-not-allowed');
+            if (badge) badge.classList.add('hidden');
+          }
         }
       });
-    }
-
-    function buildShortGuestUrl(slug) {
-      const base = window.location.href.split('#')[0].split('?')[0];
-      return `${base}#/${slug}`;
     }
 
     function saveShortGuestSlug() {
       const slugInput = document.getElementById('new-guest-slug');
       const nameInput = document.getElementById('new-guest-fullname');
       if (!slugInput || !nameInput) return;
-      const rawSlug = slugInput.value.trim().toLowerCase().replace(/[^a-z0-9-_]+/g, '-').replace(/^-+|-+$/g, '');
+      const rawSlug = sanitizeSlug(slugInput.value);
       const fullName = nameInput.value.trim();
       if (!rawSlug || !fullName) {
         showToast('Isi slug dan nama lengkap tamu terlebih dahulu');
@@ -2752,7 +3136,7 @@
       if (!WEDDING_CONFIG.shortGuestMap) WEDDING_CONFIG.shortGuestMap = {};
       WEDDING_CONFIG.shortGuestMap[rawSlug] = fullName;
       persistConfig();
-      copyTextToClipboard(buildShortGuestUrl(rawSlug), 'Link pendek disimpan & disalin!');
+      copyTextToClipboard(buildShortGuestUrl(rawSlug, ACTIVE_COUPLE_SLUG), 'Link tamu disimpan & disalin!');
       renderEditorTabContent('share');
     }
 
@@ -2795,7 +3179,7 @@
           if (!name) return;
 
           if (window.FIREBASE_BRIDGE && typeof window.FIREBASE_BRIDGE.addRsvpToCloud === 'function') {
-            window.FIREBASE_BRIDGE.addRsvpToCloud({ name, status, guests, message }).catch(() => {});
+            window.FIREBASE_BRIDGE.addRsvpToCloud({ name, status, guests, message }, ACTIVE_COUPLE_SLUG).catch(() => {});
           }
 
           const fb = document.getElementById('rsvp-feedback');
@@ -2848,7 +3232,7 @@
         renderWishesList();
 
         if (window.FIREBASE_BRIDGE && typeof window.FIREBASE_BRIDGE.addWishToCloud === 'function') {
-          window.FIREBASE_BRIDGE.addWishToCloud(newWish).catch(() => {});
+          window.FIREBASE_BRIDGE.addWishToCloud(newWish, ACTIVE_COUPLE_SLUG).catch(() => {});
         }
 
         if (!lockedGuestName) nameEl.value = '';
@@ -2860,7 +3244,7 @@
     function deleteWishItem(idx) {
       const item = WISHES_LIST[idx];
       if (item && item.id && window.FIREBASE_BRIDGE && typeof window.FIREBASE_BRIDGE.deleteWishFromCloud === 'function') {
-        window.FIREBASE_BRIDGE.deleteWishFromCloud(item.id).catch(() => {});
+        window.FIREBASE_BRIDGE.deleteWishFromCloud(item.id, ACTIVE_COUPLE_SLUG).catch(() => {});
       }
       WISHES_LIST.splice(idx, 1);
       persistWishes();
@@ -2872,12 +3256,12 @@
     window.startCloudWishesSync = function() {
       if (window.FIREBASE_BRIDGE && typeof window.FIREBASE_BRIDGE.subscribeCloudWishes === 'function') {
         window.FIREBASE_BRIDGE.subscribeCloudWishes((cloudItems) => {
-          if (Array.isArray(cloudItems) && cloudItems.length > 0) {
+          if (Array.isArray(cloudItems)) {
             WISHES_LIST = cloudItems;
             persistWishes();
             renderWishesList();
           }
-        });
+        }, ACTIVE_COUPLE_SLUG);
       }
     };
 
@@ -2893,7 +3277,7 @@
         sectionCustomTexts: { ...(cloudCfg.sectionCustomTexts || {}) }
       };
       window.WEDDING_CONFIG = WEDDING_CONFIG;
-      localStorage.setItem(STORAGE_CONFIG_KEY, JSON.stringify(WEDDING_CONFIG));
+      localStorage.setItem(STORAGE_CONFIG_PREFIX + ACTIVE_COUPLE_SLUG, JSON.stringify(WEDDING_CONFIG));
       applyThemeAndTypography();
       renderAllInvitationContent();
       initGuestRecipient();
@@ -3042,7 +3426,11 @@
       const saveCalBtn = document.getElementById('btn-save-calendar');
       if (saveCalBtn) {
         saveCalBtn.addEventListener('click', () => {
-          const title = encodeURIComponent(`Pernikahan ${WEDDING_CONFIG.groomShort} & ${WEDDING_CONFIG.brideShort}`);
+          const isBrideFirst = WEDDING_CONFIG.coupleOrder === 'bride-first';
+          const pairTitle = isBrideFirst
+            ? `${WEDDING_CONFIG.brideShort} & ${WEDDING_CONFIG.groomShort}`
+            : `${WEDDING_CONFIG.groomShort} & ${WEDDING_CONFIG.brideShort}`;
+          const title = encodeURIComponent(`Pernikahan ${pairTitle}`);
           const loc = encodeURIComponent(`${WEDDING_CONFIG.resepsiVenue}, ${WEDDING_CONFIG.resepsiAddress}`);
           const dClean = (WEDDING_CONFIG.resepsiIsoDate || '2027-01-21').replace(/-/g, '');
           const gcalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${dClean}T040000Z/${dClean}T080000Z&location=${loc}`;
@@ -3169,9 +3557,569 @@
       updateActiveNavByViewportRatio();
     }
 
+    function initScrollRevealObserver() {
+      const sections = document.querySelectorAll('section[id^="section-"]');
+      if (!('IntersectionObserver' in window)) {
+        sections.forEach(s => {
+          s.classList.add('is-sec-visible');
+          s.querySelectorAll('.typo-heading, .typo-body').forEach(t => t.classList.add('is-text-visible'));
+        });
+        return;
+      }
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const sec = entry.target;
+            sec.classList.add('is-sec-visible');
+            sec.querySelectorAll('.typo-heading, .typo-body').forEach((t, idx) => {
+              t.style.setProperty('--text-stagger', `${Math.min(idx * 0.08, 0.45)}s`);
+              t.classList.add('is-text-visible');
+            });
+          }
+        });
+      }, { threshold: 0.14 });
+
+      sections.forEach(sec => {
+        sec.classList.remove('is-sec-visible');
+        sec.querySelectorAll('.typo-heading, .typo-body').forEach(t => t.classList.remove('is-text-visible'));
+        observer.observe(sec);
+      });
+    }
+
+    function previewSectionAnimation(secId) {
+      const meta = SECTIONS_META.find(m => m.id === secId);
+      const secEl = meta ? document.getElementById(meta.domId) : null;
+      if (!secEl) return;
+
+      secEl.classList.remove('is-sec-visible');
+      secEl.querySelectorAll('.typo-heading, .typo-body').forEach(t => t.classList.remove('is-text-visible'));
+      void secEl.offsetWidth;
+
+      requestAnimationFrame(() => {
+        secEl.classList.add('is-sec-visible');
+        secEl.querySelectorAll('.typo-heading, .typo-body').forEach((t, idx) => {
+          t.style.setProperty('--text-stagger', `${Math.min(idx * 0.08, 0.45)}s`);
+          t.classList.add('is-text-visible');
+        });
+      });
+    }
+
     // =========================================================================
-    // 7. ADMIN AUTH GATE & STUDIO EDITOR CONTROLS
+    // 7. ADMIN AUTH GATE, MULTI-COUPLE DASHBOARD & STUDIO EDITOR CONTROLS
     // =========================================================================
+    function switchToDashboardView() {
+      activeEditorView = 'dashboard';
+      const subtitleEl = document.getElementById('editor-header-subtitle');
+      const titleEl = document.getElementById('editor-header-title');
+      const backBtn = document.getElementById('btn-back-to-dashboard');
+      const tabsBar = document.getElementById('editor-tabs-bar');
+      const footerBar = document.getElementById('editor-footer-bar');
+
+      if (subtitleEl) subtitleEl.textContent = 'SaaS Invitation Dashboard';
+      if (titleEl) titleEl.textContent = 'Daftar Undangan Pasangan';
+      if (backBtn) backBtn.classList.add('hidden');
+      if (tabsBar) tabsBar.classList.add('hidden');
+      if (footerBar) footerBar.classList.add('hidden');
+
+      renderDashboardView();
+    }
+
+    function openCoupleEditorView(coupleSlug) {
+      if (coupleSlug) {
+        switchActiveCouple(coupleSlug, { updateHash: true });
+      }
+      activeEditorView = 'couple-editor';
+      const subtitleEl = document.getElementById('editor-header-subtitle');
+      const titleEl = document.getElementById('editor-header-title');
+      const backBtn = document.getElementById('btn-back-to-dashboard');
+      const tabsBar = document.getElementById('editor-tabs-bar');
+      const footerBar = document.getElementById('editor-footer-bar');
+
+      const meta = COUPLES_REGISTRY[ACTIVE_COUPLE_SLUG];
+      if (subtitleEl) subtitleEl.textContent = `Edit Undangan · #/${ACTIVE_COUPLE_SLUG}/`;
+      if (titleEl) titleEl.textContent = meta ? meta.coupleName : 'Edit Isi Undangan';
+      if (backBtn) backBtn.classList.remove('hidden');
+      if (tabsBar) tabsBar.classList.remove('hidden');
+      if (footerBar) footerBar.classList.remove('hidden');
+
+      renderEditorTabContent(activeEditorTab);
+    }
+
+    function createNewCoupleInvitation() {
+      const slugInp = document.getElementById('dash-new-couple-slug');
+      const groomInp = document.getElementById('dash-new-groom');
+      const brideInp = document.getElementById('dash-new-bride');
+      const dateInp = document.getElementById('dash-new-date');
+      if (!slugInp || !groomInp || !brideInp) return;
+
+      const groomShort = groomInp.value.trim() || 'Putra';
+      const brideShort = brideInp.value.trim() || 'Putri';
+      const rawSlug = sanitizeSlug(slugInp.value || `${groomShort}-${brideShort}`);
+      const displayDate = (dateInp && dateInp.value.trim()) || 'Sabtu, 12 Desember 2027';
+
+      if (!rawSlug) {
+        showToast('Masukkan URL slug pasangan terlebih dahulu');
+        return;
+      }
+      if (rawSlug === 'edit-isi' || rawSlug === 'dashboard') {
+        showToast('Slug tidak boleh menggunakan kata sistem');
+        return;
+      }
+      if (COUPLES_REGISTRY[rawSlug]) {
+        showToast('URL pasangan tersebut sudah terdaftar, gunakan nama lain');
+        return;
+      }
+
+      const freshCfg = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+      freshCfg.groomShort = groomShort;
+      freshCfg.groomFull = groomShort;
+      freshCfg.brideShort = brideShort;
+      freshCfg.brideFull = brideShort;
+      freshCfg.displayDateText = displayDate;
+      freshCfg.akadDateText = displayDate;
+      freshCfg.resepsiDateText = displayDate;
+      freshCfg.streamSchedule = `${displayDate} · 08:00`;
+      freshCfg.shortGuestMap = { 'tamu-kehormatan': 'Bapak / Ibu / Saudara/i' };
+
+      ACTIVE_COUPLE_SLUG = rawSlug;
+      window.ACTIVE_COUPLE_SLUG = rawSlug;
+      WEDDING_CONFIG = freshCfg;
+      window.WEDDING_CONFIG = WEDDING_CONFIG;
+      WISHES_LIST = [];
+
+      persistConfig();
+      persistWishes();
+      applyThemeAndTypography();
+      renderAllInvitationContent();
+      showToast(`Undangan #/${rawSlug}/ berhasil dibuat`);
+      openCoupleEditorView(rawSlug);
+    }
+
+    function deleteCoupleInvitation(slug) {
+      const keys = Object.keys(COUPLES_REGISTRY);
+      if (keys.length <= 1) {
+        showToast('Minimal harus tersisa 1 undangan pasangan');
+        return;
+      }
+      delete COUPLES_REGISTRY[slug];
+      saveCouplesRegistry();
+      try {
+        localStorage.removeItem(STORAGE_CONFIG_PREFIX + slug);
+        localStorage.removeItem(STORAGE_WISHES_PREFIX + slug);
+      } catch (e) {}
+      if (window.FIREBASE_BRIDGE && typeof window.FIREBASE_BRIDGE.deleteCoupleFromCloud === 'function') {
+        window.FIREBASE_BRIDGE.deleteCoupleFromCloud(slug).catch(() => {});
+      }
+      if (ACTIVE_COUPLE_SLUG === slug) {
+        const nextSlug = Object.keys(COUPLES_REGISTRY)[0];
+        switchActiveCouple(nextSlug);
+      }
+      renderDashboardView();
+      showToast(`Undangan #/${slug}/ telah dihapus`);
+    }
+
+    function setDefaultLandingCouple(slug) {
+      if (!COUPLES_REGISTRY[slug]) return;
+      localStorage.setItem(STORAGE_DEFAULT_SLUG_KEY, slug);
+      renderDashboardView();
+      showToast(`#/${slug}/ dijadikan halaman utama default`);
+    }
+
+    // =========================================================================
+    // 7A. EXCEL (.XLSX) EXPORT & IMPORT ENGINE FOR FULL TEXT CONTENT
+    // =========================================================================
+    const EXCEL_TEXT_FIELDS = [
+      { key: 'coupleOrder', label: 'Urutan Mempelai (groom-first / bride-first)', section: 'Sampul & Mempelai' },
+      { key: 'coverSubtitle', label: 'Subjudul Sampul & Hero', section: 'Sampul & Hero' },
+      { key: 'displayDateText', label: 'Teks Tanggal Utama (Sampul & Hero)', section: 'Sampul & Hero' },
+      { key: 'groomShort', label: 'Nama Panggilan Mempelai Pria', section: 'Mempelai Pria' },
+      { key: 'groomFull', label: 'Nama Lengkap & Gelar Mempelai Pria', section: 'Mempelai Pria' },
+      { key: 'groomParents', label: 'Nama Orang Tua Mempelai Pria (gunakan baris baru untuk &)', section: 'Mempelai Pria' },
+      { key: 'groomBio', label: 'Bio Singkat Mempelai Pria', section: 'Mempelai Pria' },
+      { key: 'groomIg', label: 'Username Instagram Mempelai Pria', section: 'Mempelai Pria' },
+      { key: 'brideShort', label: 'Nama Panggilan Mempelai Wanita', section: 'Mempelai Wanita' },
+      { key: 'brideFull', label: 'Nama Lengkap & Gelar Mempelai Wanita', section: 'Mempelai Wanita' },
+      { key: 'brideParents', label: 'Nama Orang Tua Mempelai Wanita (gunakan baris baru untuk &)', section: 'Mempelai Wanita' },
+      { key: 'brideBio', label: 'Bio Singkat Mempelai Wanita', section: 'Mempelai Wanita' },
+      { key: 'brideIg', label: 'Username Instagram Mempelai Wanita', section: 'Mempelai Wanita' },
+      { key: 'quoteText', label: 'Isi Kutipan / Ayat Pernikahan', section: 'Kutipan / Ayat' },
+      { key: 'quoteSource', label: 'Sumber Kutipan / Ayat', section: 'Kutipan / Ayat' },
+      { key: 'akadIsoDate', label: 'Tanggal ISO Akad Nikah (YYYY-MM-DD)', section: 'Acara - Akad Nikah' },
+      { key: 'akadDateText', label: 'Teks Tanggal Akad Nikah', section: 'Acara - Akad Nikah' },
+      { key: 'akadTime', label: 'Waktu / Jam Akad Nikah', section: 'Acara - Akad Nikah' },
+      { key: 'akadVenue', label: 'Nama Gedung / Masjid Akad Nikah', section: 'Acara - Akad Nikah' },
+      { key: 'akadAddress', label: 'Alamat Lengkap Akad Nikah', section: 'Acara - Akad Nikah' },
+      { key: 'akadMapUrl', label: 'Link Google Maps Akad Nikah', section: 'Acara - Akad Nikah' },
+      { key: 'resepsiIsoDate', label: 'Tanggal ISO Resepsi & Countdown (YYYY-MM-DD)', section: 'Acara - Resepsi' },
+      { key: 'resepsiStartTime', label: 'Jam Mulai Resepsi untuk Countdown (HH:MM)', section: 'Acara - Resepsi' },
+      { key: 'resepsiDateText', label: 'Teks Tanggal Resepsi', section: 'Acara - Resepsi' },
+      { key: 'resepsiTime', label: 'Waktu / Jam Resepsi', section: 'Acara - Resepsi' },
+      { key: 'resepsiVenue', label: 'Nama Gedung / Tempat Resepsi', section: 'Acara - Resepsi' },
+      { key: 'resepsiAddress', label: 'Alamat Lengkap Resepsi', section: 'Acara - Resepsi' },
+      { key: 'resepsiMapUrl', label: 'Link Google Maps Resepsi', section: 'Acara - Resepsi' },
+      { key: 'streamSchedule', label: 'Jadwal Teks Live Streaming', section: 'Live Streaming' },
+      { key: 'streamUrl', label: 'Link YouTube Live Streaming', section: 'Live Streaming' },
+      { key: 'bank1Name', label: 'Nama Bank / E-Wallet 1', section: 'Tanda Kasih' },
+      { key: 'bank1Number', label: 'Nomor Rekening 1', section: 'Tanda Kasih' },
+      { key: 'bank1Holder', label: 'Atas Nama Rekening 1', section: 'Tanda Kasih' },
+      { key: 'bank2Name', label: 'Nama Bank / E-Wallet 2', section: 'Tanda Kasih' },
+      { key: 'bank2Number', label: 'Nomor Rekening 2', section: 'Tanda Kasih' },
+      { key: 'bank2Holder', label: 'Atas Nama Rekening 2', section: 'Tanda Kasih' },
+      { key: 'giftRecipient', label: 'Nama Penerima Kado Fisik', section: 'Tanda Kasih' },
+      { key: 'giftPhone', label: 'Nomor HP Penerima Kado', section: 'Tanda Kasih' },
+      { key: 'giftAddress', label: 'Alamat Lengkap Pengiriman Kado', section: 'Tanda Kasih' },
+      { key: 'giftNote', label: 'Catatan Patokan Alamat Kado', section: 'Tanda Kasih' },
+      { key: 'waNumber', label: 'Nomor WhatsApp Konfirmasi (format 628...)', section: 'Tanda Kasih' },
+      { key: 'closingMessage', label: 'Pesan Ucapan Terima Kasih Penutup', section: 'Penutup' },
+      { key: 'closingSalam', label: 'Salam Penutup', section: 'Penutup' },
+      { key: 'turutBrideList', label: 'Daftar Turut Mengundang Pihak Wanita (1 baris 1 nama)', section: 'Penutup' },
+      { key: 'turutGroomList', label: 'Daftar Turut Mengundang Pihak Pria (1 baris 1 nama)', section: 'Penutup' },
+      { key: 'footerText', label: 'Teks Footer Bawah', section: 'Penutup' }
+    ];
+
+    function exportInvitationToExcel(targetSlug) {
+      if (typeof XLSX === 'undefined') {
+        showToast('Library Excel sedang dimuat, silakan coba beberapa detik lagi');
+        return;
+      }
+      const slug = sanitizeSlug(targetSlug) || ACTIVE_COUPLE_SLUG || 'raditya-sekar';
+      const cfg = slug === ACTIVE_COUPLE_SLUG ? WEDDING_CONFIG : loadConfigForCouple(slug);
+
+      const wb = XLSX.utils.book_new();
+
+      // Sheet 1: Konten Utama
+      const mainRows = [
+        {
+          Section: 'Identitas URL',
+          Field_Key: 'coupleSlug',
+          Keterangan: 'URL Slug Pasangan (contoh: andi-maya)',
+          Isi_Teks: slug
+        },
+        ...EXCEL_TEXT_FIELDS.map(f => ({
+          Section: f.section,
+          Field_Key: f.key,
+          Keterangan: f.label,
+          Isi_Teks: cfg[f.key] !== undefined && cfg[f.key] !== null ? String(cfg[f.key]) : ''
+        }))
+      ];
+      const wsMain = XLSX.utils.json_to_sheet(mainRows);
+      wsMain['!cols'] = [{ wch: 22 }, { wch: 22 }, { wch: 46 }, { wch: 65 }];
+      XLSX.utils.book_append_sheet(wb, wsMain, 'Konten_Undangan');
+
+      // Sheet 2: Our Story
+      const stories = Array.isArray(cfg.stories) && cfg.stories.length ? cfg.stories : DEFAULT_CONFIG.stories;
+      const storyRows = stories.map((st, idx) => ({
+        Urutan: idx + 1,
+        Waktu_Tanggal: st.date || '',
+        Judul_Cerita: st.title || '',
+        Isi_Cerita: st.description || '',
+        URL_Foto: st.photo || ''
+      }));
+      const wsStory = XLSX.utils.json_to_sheet(storyRows);
+      wsStory['!cols'] = [{ wch: 8 }, { wch: 20 }, { wch: 28 }, { wch: 60 }, { wch: 45 }];
+      XLSX.utils.book_append_sheet(wb, wsStory, 'Our_Story');
+
+      // Sheet 3: Teks Kustom Per Section
+      const customRows = [];
+      SECTIONS_META.forEach(sec => {
+        const secEl = document.getElementById(sec.domId);
+        const overrides = (cfg.sectionCustomTexts && cfg.sectionCustomTexts[sec.id]) || {};
+        if (secEl) {
+          const textNodes = Array.from(secEl.querySelectorAll('.typo-heading, .typo-body')).filter(
+            node => !node.querySelector('#hero-first-short, #hero-second-short, br')
+          );
+          textNodes.forEach((node, idx) => {
+            const val = overrides[idx] !== undefined ? overrides[idx] : node.textContent.trim();
+            customRows.push({
+              Section_ID: sec.id,
+              Nama_Section: sec.name,
+              Index_Teks: idx,
+              Tipe: node.classList.contains('typo-heading') ? 'Judul' : 'Isi',
+              Isi_Teks: val
+            });
+          });
+        }
+      });
+      if (customRows.length > 0) {
+        const wsCustom = XLSX.utils.json_to_sheet(customRows);
+        wsCustom['!cols'] = [{ wch: 16 }, { wch: 28 }, { wch: 12 }, { wch: 10 }, { wch: 65 }];
+        XLSX.utils.book_append_sheet(wb, wsCustom, 'Teks_Per_Section');
+      }
+
+      // Sheet 4: Daftar Tamu
+      const guestEntries = Object.entries(cfg.shortGuestMap || {});
+      const guestRows = guestEntries.length
+        ? guestEntries.map(([gSlug, gName]) => ({ Slug_Tamu: gSlug, Nama_Lengkap_Tamu: gName }))
+        : [{ Slug_Tamu: 'bpk-agus', Nama_Lengkap_Tamu: 'Bpk. Agus & Keluarga' }];
+      const wsGuests = XLSX.utils.json_to_sheet(guestRows);
+      wsGuests['!cols'] = [{ wch: 24 }, { wch: 42 }];
+      XLSX.utils.book_append_sheet(wb, wsGuests, 'Daftar_Tamu');
+
+      XLSX.writeFile(wb, `undangan-${slug}.xlsx`);
+      showToast(`File Excel undangan-${slug}.xlsx berhasil diekspor`);
+    }
+
+    function handleExcelImportFromDashboard(inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+      if (typeof XLSX === 'undefined') {
+        showToast('Library Excel belum siap, coba beberapa detik lagi');
+        return;
+      }
+
+      const overrideSlugInp = document.getElementById('dash-import-slug-override');
+      const customSlugInput = overrideSlugInp ? sanitizeSlug(overrideSlugInp.value) : '';
+
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const data = new Uint8Array(ev.target.result);
+          const wb = XLSX.read(data, { type: 'array' });
+
+          // 1. Parse Sheet Konten_Undangan
+          const mainSheetName = wb.SheetNames.includes('Konten_Undangan') ? 'Konten_Undangan' : wb.SheetNames[0];
+          const mainRows = XLSX.utils.sheet_to_json(wb.Sheets[mainSheetName], { defval: '' });
+
+          let excelSlug = '';
+          const importedFields = {};
+          mainRows.forEach(row => {
+            const key = String(row.Field_Key || row.field_key || row.Key || '').trim();
+            const val = row.Isi_Teks !== undefined ? String(row.Isi_Teks) : (row.Value !== undefined ? String(row.Value) : '');
+            if (!key) return;
+            if (key === 'coupleSlug') {
+              excelSlug = sanitizeSlug(val);
+            } else {
+              importedFields[key] = val;
+            }
+          });
+
+          const fallbackNameSlug = sanitizeSlug(
+            `${importedFields.groomShort || ''}-${importedFields.brideShort || ''}`
+          );
+          const targetSlug = customSlugInput || excelSlug || fallbackNameSlug || ('pasangan-' + Date.now().toString().slice(-4));
+
+          if (targetSlug === 'edit-isi' || targetSlug === 'dashboard') {
+            showToast('Slug URL tidak valid');
+            return;
+          }
+
+          // Load existing couple config if updating, or start from DEFAULT_CONFIG
+          const baseCfg = COUPLES_REGISTRY[targetSlug]
+            ? loadConfigForCouple(targetSlug)
+            : JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+
+          Object.entries(importedFields).forEach(([k, v]) => {
+            if (k in baseCfg && v !== '') {
+              baseCfg[k] = v;
+            } else if (k in baseCfg && v === '' && ['groomBio', 'brideBio', 'giftNote', 'turutBrideList', 'turutGroomList'].includes(k)) {
+              baseCfg[k] = '';
+            }
+          });
+
+          // 2. Parse Sheet Our_Story
+          if (wb.SheetNames.includes('Our_Story')) {
+            const storyRows = XLSX.utils.sheet_to_json(wb.Sheets['Our_Story'], { defval: '' });
+            const parsedStories = storyRows
+              .filter(r => String(r.Judul_Cerita || r.Isi_Cerita || '').trim() !== '')
+              .map((r, idx) => ({
+                date: String(r.Waktu_Tanggal || '').trim() || `Babak ${idx + 1}`,
+                title: String(r.Judul_Cerita || '').trim() || `Cerita ${idx + 1}`,
+                description: String(r.Isi_Cerita || '').trim(),
+                photo: String(r.URL_Foto || '').trim() || (baseCfg.stories[idx] && baseCfg.stories[idx].photo) || baseCfg.heroPhoto
+              }));
+            if (parsedStories.length > 0) {
+              baseCfg.stories = parsedStories;
+            }
+          }
+
+          // 3. Parse Sheet Teks_Per_Section
+          if (wb.SheetNames.includes('Teks_Per_Section')) {
+            const customRows = XLSX.utils.sheet_to_json(wb.Sheets['Teks_Per_Section'], { defval: '' });
+            const customMap = {};
+            customRows.forEach(r => {
+              const sId = String(r.Section_ID || '').trim();
+              const idx = Number(r.Index_Teks);
+              const txt = String(r.Isi_Teks || '');
+              if (sId && !isNaN(idx) && txt !== '') {
+                if (!customMap[sId]) customMap[sId] = {};
+                customMap[sId][idx] = txt;
+              }
+            });
+            if (Object.keys(customMap).length > 0) {
+              baseCfg.sectionCustomTexts = customMap;
+            }
+          }
+
+          // 4. Parse Sheet Daftar_Tamu
+          if (wb.SheetNames.includes('Daftar_Tamu')) {
+            const guestRows = XLSX.utils.sheet_to_json(wb.Sheets['Daftar_Tamu'], { defval: '' });
+            const gMap = {};
+            guestRows.forEach(r => {
+              const gSlug = sanitizeSlug(r.Slug_Tamu || r.slug || '');
+              const gName = String(r.Nama_Lengkap_Tamu || r.nama || '').trim();
+              if (gSlug && gName) gMap[gSlug] = gName;
+            });
+            if (Object.keys(gMap).length > 0) {
+              baseCfg.shortGuestMap = gMap;
+            }
+          }
+
+          // Activate & persist imported invitation
+          ACTIVE_COUPLE_SLUG = targetSlug;
+          window.ACTIVE_COUPLE_SLUG = targetSlug;
+          WEDDING_CONFIG = baseCfg;
+          window.WEDDING_CONFIG = WEDDING_CONFIG;
+          WISHES_LIST = loadWishesForCouple(targetSlug);
+
+          persistConfig();
+          applyThemeAndTypography();
+          renderAllInvitationContent();
+          initFallingPetals();
+          history.replaceState(null, '', `#/${targetSlug}/`);
+
+          inputEl.value = '';
+          showToast(`Berhasil mengimpor Excel ke undangan #/${targetSlug}/`);
+          openCoupleEditorView(targetSlug);
+        } catch (err) {
+          console.error('Excel import error:', err);
+          showToast('Gagal membaca file Excel. Pastikan format sesuai hasil ekspor.');
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    function renderDashboardView() {
+      const body = document.getElementById('editor-body');
+      if (!body) return;
+      const couples = Object.values(COUPLES_REGISTRY).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+      const defaultSlug = getDefaultCoupleSlug();
+      const creds = window.FIREBASE_BRIDGE ? window.FIREBASE_BRIDGE.getSavedCredentials() : { email: WEDDING_CONFIG.adminEmail };
+
+      body.innerHTML = `
+        <div class="space-y-4">
+          <div class="p-4 rounded-2xl bg-emerald-50/75 border border-emerald-600/30 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-950">Import Undangan dari Excel (.xlsx)</h3>
+              <span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-semibold">Auto-Fill Teks</span>
+            </div>
+            <p class="text-[11px] text-ink-700 leading-relaxed">
+              Unggah file <strong>.xlsx</strong> yang telah Anda edit teksnya untuk langsung membuat undangan baru atau memperbarui undangan pasangan yang sudah ada.
+            </p>
+            <input id="dash-import-slug-override" type="text" placeholder="Opsional: URL Slug khusus (kosongkan untuk pakai slug di Excel)"
+              class="w-full px-3 py-2 rounded-xl bg-white border border-emerald-600/30 text-xs font-mono" />
+            <label class="w-full py-2.5 px-4 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold shadow-sm flex items-center justify-center gap-2 transition-colors cursor-pointer">
+              <span>Pilih File Excel (.xlsx) &amp; Terapkan</span>
+              <input type="file" accept=".xlsx,.xls" onchange="handleExcelImportFromDashboard(this)" class="hidden" />
+            </label>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-pearl-50 border border-sage-500/25 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-botanical-900">+ Buat Undangan Pasangan Baru</h3>
+              <span class="px-2 py-0.5 rounded-full bg-sage-200/70 text-botanical-900 text-[10px] font-semibold">Multi-Client</span>
+            </div>
+            <p class="text-[11px] text-ink-600 leading-relaxed">
+              Setiap pasangan memiliki alamat URL tersendiri <code class="px-1 py-0.5 rounded bg-pearl-200">#/nama-pasangan/</code> dan link tamu <code class="px-1 py-0.5 rounded bg-pearl-200">#/nama-pasangan/tamu/</code>.
+            </p>
+            <div class="grid grid-cols-2 gap-2">
+              <input id="dash-new-groom" type="text" placeholder="Nama Panggilan Pria (misal: Andi)" class="w-full px-3 py-2 rounded-xl bg-pearl-100 border border-sage-500/30 text-xs" />
+              <input id="dash-new-bride" type="text" placeholder="Nama Panggilan Wanita (misal: Maya)" class="w-full px-3 py-2 rounded-xl bg-pearl-100 border border-sage-500/30 text-xs" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <input id="dash-new-couple-slug" type="text" placeholder="URL Slug (misal: andi-maya)" class="w-full px-3 py-2 rounded-xl bg-pearl-100 border border-sage-500/30 text-xs font-mono" />
+              <input id="dash-new-date" type="text" placeholder="Tanggal (misal: Sabtu, 12 Des 2027)" class="w-full px-3 py-2 rounded-xl bg-pearl-100 border border-sage-500/30 text-xs" />
+            </div>
+            <button type="button" onclick="createNewCoupleInvitation()"
+              class="w-full py-2.5 rounded-full bg-sage-600 hover:bg-sage-700 text-pearl-50 text-xs font-semibold shadow-sm transition-colors cursor-pointer">
+              + Buat &amp; Edit Undangan Pasangan
+            </button>
+          </div>
+
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between px-1">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-botanical-900">Daftar Pasangan (${couples.length})</h3>
+              <span class="text-[11px] text-ink-600">Klik Edit Isi atau Ekspor Excel</span>
+            </div>
+
+            ${couples.map(item => {
+              const isCurrent = item.slug === ACTIVE_COUPLE_SLUG;
+              const isDefault = item.slug === defaultSlug;
+              const themeObj = FULL_DESIGN_THEMES.find(t => t.id === item.themeId);
+              return `
+                <div class="p-4 rounded-2xl bg-pearl-50 border ${isCurrent ? 'border-sage-600 shadow-sm' : 'border-sage-500/25'} space-y-2.5">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-1.5 flex-wrap">
+                        <h4 class="font-serif text-lg font-bold text-ink-900">${escapeHtml(item.coupleName || item.slug)}</h4>
+                        ${isDefault ? '<span class="px-2 py-0.5 rounded-full bg-botanical-900 text-pearl-50 text-[10px] font-semibold">Utama</span>' : ''}
+                      </div>
+                      <p class="text-[11px] font-mono text-sage-700 truncate mt-0.5">#/${escapeHtml(item.slug)}/</p>
+                      <p class="text-[11px] text-ink-600 mt-0.5">${escapeHtml(item.eventDate || '')}${themeObj ? ' · ' + escapeHtml(themeObj.name) : ''}</p>
+                    </div>
+                    ${couples.length > 1 ? `
+                      <button type="button" onclick="deleteCoupleInvitation('${escapeHtml(item.slug)}')" title="Hapus Undangan Pasangan"
+                        class="w-7 h-7 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold flex items-center justify-center shrink-0 cursor-pointer">
+                        &times;
+                      </button>
+                    ` : ''}
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-1.5 pt-1 border-t border-sage-500/15">
+                    <button type="button" onclick="openCoupleEditorView('${escapeHtml(item.slug)}')"
+                      class="px-3.5 py-1.5 rounded-full bg-sage-600 hover:bg-sage-700 text-pearl-50 text-xs font-semibold shadow-sm transition-colors cursor-pointer">
+                      Edit Isi Undangan
+                    </button>
+                    <button type="button" onclick="exportInvitationToExcel('${escapeHtml(item.slug)}')"
+                      class="px-3 py-1.5 rounded-full bg-emerald-50 hover:bg-emerald-100 border border-emerald-600/35 text-emerald-900 text-[11px] font-semibold transition-colors cursor-pointer">
+                      Ekspor Excel
+                    </button>
+                    <button type="button" onclick="copyTextToClipboard(buildCoupleBaseUrl('${escapeHtml(item.slug)}'), 'Link pasangan #/${escapeHtml(item.slug)}/ disalin')"
+                      class="px-3 py-1.5 rounded-full bg-pearl-200 hover:bg-sage-200 text-botanical-900 text-[11px] font-semibold transition-colors cursor-pointer">
+                      Salin Link Pasangan
+                    </button>
+                    <button type="button" onclick="switchActiveCouple('${escapeHtml(item.slug)}', { updateHash: true }); closeEditorDrawer(); showToast('Menampilkan undangan ${escapeHtml(item.coupleName || item.slug)}');"
+                      class="px-3 py-1.5 rounded-full border border-sage-500/35 text-ink-700 hover:bg-pearl-100 text-[11px] font-semibold transition-colors cursor-pointer">
+                      Pratinjau
+                    </button>
+                    ${!isDefault ? `
+                      <button type="button" onclick="setDefaultLandingCouple('${escapeHtml(item.slug)}')"
+                        class="px-2.5 py-1.5 rounded-full text-[10px] font-semibold text-sage-700 hover:underline cursor-pointer">
+                        Jadikan Utama
+                      </button>
+                    ` : ''}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <details class="p-4 rounded-2xl bg-pearl-50 border border-sage-500/25">
+            <summary class="text-xs font-bold uppercase tracking-wider text-botanical-900 cursor-pointer select-none">
+              Pengaturan Akun Admin Firebase
+            </summary>
+            <form onsubmit="handleAdminAccountUpdate(event)" class="mt-3 space-y-2.5">
+              <div>
+                <label class="block text-xs font-semibold mb-1">Kata Sandi Saat Ini</label>
+                <input id="acc-current-pass" type="password" required placeholder="Masukkan kata sandi saat ini" class="w-full px-3 py-2 rounded-xl bg-pearl-100 border border-sage-500/30 text-xs" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">Email Admin Baru</label>
+                <input id="acc-new-email" type="email" required value="${escapeHtml(creds.email || WEDDING_CONFIG.adminEmail)}" class="w-full px-3 py-2 rounded-xl bg-pearl-100 border border-sage-500/30 text-xs" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">Kata Sandi Baru (kosongkan jika tidak diubah)</label>
+                <input id="acc-new-pass" type="password" minlength="6" placeholder="Minimal 6 karakter" class="w-full px-3 py-2 rounded-xl bg-pearl-100 border border-sage-500/30 text-xs" />
+              </div>
+              <button type="submit" class="w-full py-2.5 rounded-full bg-sage-600 hover:bg-sage-700 text-pearl-50 text-xs font-semibold cursor-pointer">
+                Simpan Perubahan Akun
+              </button>
+            </form>
+          </details>
+        </div>
+      `;
+    }
+
     function openEditorDrawer() {
       const drawer = document.getElementById('editor-drawer');
       const backdrop = document.getElementById('editor-backdrop');
@@ -3182,7 +4130,7 @@
       if (drawer) {
         drawer.classList.remove('translate-x-full');
       }
-      renderEditorTabContent(activeEditorTab);
+      switchToDashboardView();
     }
 
     function closeEditorDrawer() {
@@ -3251,10 +4199,10 @@
           const submitBtn = document.getElementById('btn-submit-admin-login');
           if (window.FIREBASE_BRIDGE.isRegisterMode) {
             toggleRegBtn.textContent = 'Sudah punya akun admin? Kembali ke Login';
-            if (submitBtn) submitBtn.textContent = 'Daftar Akun & Buka Editor';
+            if (submitBtn) submitBtn.textContent = 'Daftar Akun & Buka Dashboard';
           } else {
             toggleRegBtn.textContent = 'Belum punya akun admin? Daftar akun baru';
-            if (submitBtn) submitBtn.textContent = 'Masuk & Buka Editor';
+            if (submitBtn) submitBtn.textContent = 'Masuk & Buka Dashboard';
           }
         });
       }
@@ -3287,7 +4235,7 @@
           } finally {
             if (submitBtn) {
               submitBtn.disabled = false;
-              submitBtn.textContent = window.FIREBASE_BRIDGE.isRegisterMode ? 'Daftar Akun & Buka Editor' : 'Masuk & Buka Editor';
+              submitBtn.textContent = window.FIREBASE_BRIDGE.isRegisterMode ? 'Daftar Akun & Buka Dashboard' : 'Masuk & Buka Dashboard';
             }
           }
         });
@@ -3356,6 +4304,29 @@
       reader.onload = (ev) => {
         updateField(targetKey, ev.target.result);
         showToast('Gambar berhasil diperbarui');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleAudioUpload(inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+      if (file.size > 15 * 1024 * 1024) {
+        showToast('Ukuran file MP3 maksimal 15 MB');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        WEDDING_CONFIG.musicPresetId = 'uploaded-mp3';
+        WEDDING_CONFIG.musicUrl = ev.target.result;
+        WEDDING_CONFIG.musicFileName = file.name;
+        persistConfig();
+        if (bgAudio) {
+          bgAudio.src = WEDDING_CONFIG.musicUrl;
+          if (isMusicPlaying) bgAudio.play().catch(() => {});
+        }
+        renderEditorTabContent('music');
+        showToast(`Lagu "${file.name}" berhasil diunggah`);
       };
       reader.readAsDataURL(file);
     }
@@ -3495,10 +4466,14 @@
               const canMoveDown = movableIdx !== -1 && movableIdx < orderList.length - 1;
 
               const secEl = document.getElementById(sec.domId);
-              const textNodes = secEl ? Array.from(secEl.querySelectorAll('.typo-heading, .typo-body')) : [];
+              const textNodes = secEl
+                ? Array.from(secEl.querySelectorAll('.typo-heading, .typo-body')).filter(
+                    node => !node.querySelector('#hero-first-short, #hero-second-short, br')
+                  )
+                : [];
 
               return `
-                <div class="p-4 rounded-2xl bg-pearl-50 border border-sage-500/25 space-y-2.5">
+                <div class="p-3.5 rounded-2xl bg-pearl-50 border border-sage-500/25 space-y-2.5">
                   <div class="flex items-center justify-between gap-2">
                     <div class="flex items-center gap-1.5 min-w-0">
                       ${sec.id !== 'cover' ? `
@@ -3560,33 +4535,59 @@
                     </details>
                   ` : ''}
 
-                  <div class="grid grid-cols-2 gap-2">
-                    <div>
-                      <label class="block text-[10px] font-semibold text-ink-700 mb-1">Animasi Masuk Judul</label>
-                      <select onchange="updateSectionSetting('${sec.id}', 'headingAnimIn', this.value)" class="w-full px-2.5 py-1.5 rounded-xl bg-pearl-100 border border-sage-500/30 text-[11px]">
-                        ${TEXT_IN_ANIMATIONS.map(a => `<option value="${a.id}" ${(st.headingAnimIn || 'fade-up') === a.id ? 'selected' : ''}>${a.name}</option>`).join('')}
-                      </select>
+                  <div class="p-2.5 rounded-xl bg-pearl-100/70 border border-sage-500/20 space-y-2">
+                    <div class="flex items-center justify-between">
+                      <span class="text-[11px] font-bold text-botanical-900">Pengaturan Animasi (Kotak, Judul &amp; Isi)</span>
+                      <button type="button" onclick="previewSectionAnimation('${sec.id}')" class="px-2 py-0.5 rounded-full bg-sage-600 text-pearl-50 text-[10px] font-semibold cursor-pointer">
+                        Tes Animasi
+                      </button>
                     </div>
-                    <div>
-                      <label class="block text-[10px] font-semibold text-ink-700 mb-1">Animasi Loop Judul</label>
-                      <select onchange="updateSectionSetting('${sec.id}', 'headingAnimLoop', this.value)" class="w-full px-2.5 py-1.5 rounded-xl bg-pearl-100 border border-sage-500/30 text-[11px]">
-                        ${TEXT_LOOP_ANIMATIONS.map(a => `<option value="${a.id}" ${(st.headingAnimLoop || 'none') === a.id ? 'selected' : ''}>${a.name}</option>`).join('')}
-                      </select>
-                    </div>
-                  </div>
 
-                  <div class="grid grid-cols-2 gap-2">
-                    <div>
-                      <label class="block text-[10px] font-semibold text-ink-700 mb-1">Animasi Masuk Teks Isi</label>
-                      <select onchange="updateSectionSetting('${sec.id}', 'bodyAnimIn', this.value)" class="w-full px-2.5 py-1.5 rounded-xl bg-pearl-100 border border-sage-500/30 text-[11px]">
-                        ${TEXT_IN_ANIMATIONS.map(a => `<option value="${a.id}" ${(st.bodyAnimIn || 'fade-up') === a.id ? 'selected' : ''}>${a.name}</option>`).join('')}
-                      </select>
+                    ${sec.id !== 'cover' ? `
+                      <div class="grid grid-cols-2 gap-2">
+                        <div>
+                          <label class="block text-[10px] font-semibold text-ink-700 mb-1">Animasi Masuk Kotak Section</label>
+                          <select onchange="updateSectionSetting('${sec.id}', 'sectionAnimIn', this.value); previewSectionAnimation('${sec.id}');" class="w-full px-2.5 py-1.5 rounded-xl bg-pearl-50 border border-sage-500/30 text-[11px]">
+                            ${TEXT_IN_ANIMATIONS.map(a => `<option value="${a.id}" ${(st.sectionAnimIn || 'fade-up') === a.id ? 'selected' : ''}>${a.name}</option>`).join('')}
+                          </select>
+                        </div>
+                        <div>
+                          <label class="block text-[10px] font-semibold text-ink-700 mb-1">Animasi Gerak Kotak Section</label>
+                          <select onchange="updateSectionSetting('${sec.id}', 'sectionAnimLoop', this.value)" class="w-full px-2.5 py-1.5 rounded-xl bg-pearl-50 border border-sage-500/30 text-[11px]">
+                            ${TEXT_LOOP_ANIMATIONS.map(a => `<option value="${a.id}" ${(st.sectionAnimLoop || 'none') === a.id ? 'selected' : ''}>${a.name}</option>`).join('')}
+                          </select>
+                        </div>
+                      </div>
+                    ` : ''}
+
+                    <div class="grid grid-cols-2 gap-2">
+                      <div>
+                        <label class="block text-[10px] font-semibold text-ink-700 mb-1">Animasi Masuk Judul</label>
+                        <select onchange="updateSectionSetting('${sec.id}', 'headingAnimIn', this.value); previewSectionAnimation('${sec.id}');" class="w-full px-2.5 py-1.5 rounded-xl bg-pearl-50 border border-sage-500/30 text-[11px]">
+                          ${TEXT_IN_ANIMATIONS.map(a => `<option value="${a.id}" ${(st.headingAnimIn || 'fade-up') === a.id ? 'selected' : ''}>${a.name}</option>`).join('')}
+                        </select>
+                      </div>
+                      <div>
+                        <label class="block text-[10px] font-semibold text-ink-700 mb-1">Animasi Gerak Judul</label>
+                        <select onchange="updateSectionSetting('${sec.id}', 'headingAnimLoop', this.value)" class="w-full px-2.5 py-1.5 rounded-xl bg-pearl-50 border border-sage-500/30 text-[11px]">
+                          ${TEXT_LOOP_ANIMATIONS.map(a => `<option value="${a.id}" ${(st.headingAnimLoop || 'none') === a.id ? 'selected' : ''}>${a.name}</option>`).join('')}
+                        </select>
+                      </div>
                     </div>
-                    <div>
-                      <label class="block text-[10px] font-semibold text-ink-700 mb-1">Animasi Loop Teks Isi</label>
-                      <select onchange="updateSectionSetting('${sec.id}', 'bodyAnimLoop', this.value)" class="w-full px-2.5 py-1.5 rounded-xl bg-pearl-100 border border-sage-500/30 text-[11px]">
-                        ${TEXT_LOOP_ANIMATIONS.map(a => `<option value="${a.id}" ${(st.bodyAnimLoop || 'none') === a.id ? 'selected' : ''}>${a.name}</option>`).join('')}
-                      </select>
+
+                    <div class="grid grid-cols-2 gap-2">
+                      <div>
+                        <label class="block text-[10px] font-semibold text-ink-700 mb-1">Animasi Masuk Teks Isi</label>
+                        <select onchange="updateSectionSetting('${sec.id}', 'bodyAnimIn', this.value); previewSectionAnimation('${sec.id}');" class="w-full px-2.5 py-1.5 rounded-xl bg-pearl-50 border border-sage-500/30 text-[11px]">
+                          ${TEXT_IN_ANIMATIONS.map(a => `<option value="${a.id}" ${(st.bodyAnimIn || 'fade-up') === a.id ? 'selected' : ''}>${a.name}</option>`).join('')}
+                        </select>
+                      </div>
+                      <div>
+                        <label class="block text-[10px] font-semibold text-ink-700 mb-1">Animasi Gerak Teks Isi</label>
+                        <select onchange="updateSectionSetting('${sec.id}', 'bodyAnimLoop', this.value)" class="w-full px-2.5 py-1.5 rounded-xl bg-pearl-50 border border-sage-500/30 text-[11px]">
+                          ${TEXT_LOOP_ANIMATIONS.map(a => `<option value="${a.id}" ${(st.bodyAnimLoop || 'none') === a.id ? 'selected' : ''}>${a.name}</option>`).join('')}
+                        </select>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -3805,29 +4806,60 @@
           </div>
         `;
       } else if (tab === 'music') {
+        const isDataAudio = (c.musicUrl || '').startsWith('data:audio');
         body.innerHTML = `
-          <div class="p-4 rounded-2xl bg-pearl-50 border border-sage-500/25 space-y-3">
+          <div class="p-4 rounded-2xl bg-pearl-50 border border-sage-500/25 space-y-3.5">
             <h3 class="text-xs font-bold uppercase tracking-wider text-botanical-900">Lagu Latar Undangan</h3>
             <div>
               <label class="block text-xs font-semibold text-ink-700 mb-1">Pilih Preset Lagu</label>
-              <select onchange="const p = MUSIC_PRESETS.find(m => m.id === this.value); updateField('musicPresetId', this.value); if(p && p.url) updateField('musicUrl', p.url); renderEditorTabContent('music');"
+              <select onchange="const p = MUSIC_PRESETS.find(m => m.id === this.value); updateField('musicPresetId', this.value); if(p && p.url) { updateField('musicUrl', p.url); updateField('musicFileName', ''); } renderEditorTabContent('music');"
                 class="w-full px-3 py-2 rounded-xl bg-pearl-100 border border-sage-500/30 text-xs">
                 ${MUSIC_PRESETS.map(m => `<option value="${m.id}" ${c.musicPresetId === m.id ? 'selected' : ''}>${m.title}</option>`).join('')}
               </select>
             </div>
-            <div>
-              <label class="block text-xs font-semibold text-ink-700 mb-1">URL Audio MP3</label>
-              <input type="url" value="${escapeHtml(c.musicUrl || '')}" onchange="updateField('musicUrl', this.value)" class="w-full px-3 py-2 rounded-xl bg-pearl-100 border border-sage-500/30 text-xs" />
+
+            <div class="p-3 rounded-xl bg-pearl-100 border border-dashed border-sage-500/45 space-y-2">
+              <label class="block text-xs font-semibold text-botanical-900">Upload File MP3 dari Perangkat</label>
+              <input type="file" accept="audio/mp3,audio/mpeg,audio/*" onchange="handleAudioUpload(this)"
+                class="block w-full text-[11px] text-ink-700 file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-sage-600 file:text-pearl-50 hover:file:bg-sage-700 cursor-pointer" />
+              ${c.musicFileName ? `<p class="text-[11px] text-sage-700 font-semibold">File aktif: ${escapeHtml(c.musicFileName)}</p>` : '<p class="text-[10px] text-ink-500">Format .mp3 / .m4a (maksimal 15 MB).</p>'}
             </div>
-            <label class="inline-flex items-center gap-2 text-xs cursor-pointer">
-              <input type="checkbox" ${c.musicAutoplay !== false ? 'checked' : ''} onchange="updateField('musicAutoplay', this.checked)" />
-              <span>Putar otomatis saat tombol Buka Undangan diklik</span>
-            </label>
+
+            <div>
+              <label class="block text-xs font-semibold text-ink-700 mb-1">Atau Masukkan URL Audio MP3</label>
+              <input type="url" value="${isDataAudio ? '' : escapeHtml(c.musicUrl || '')}" placeholder="https://example.com/lagu.mp3" onchange="updateField('musicUrl', this.value); updateField('musicPresetId', 'custom-url'); updateField('musicFileName', '');" class="w-full px-3 py-2 rounded-xl bg-pearl-100 border border-sage-500/30 text-xs" />
+            </div>
+
+            <div class="flex items-center justify-between pt-1">
+              <label class="inline-flex items-center gap-2 text-xs cursor-pointer">
+                <input type="checkbox" ${c.musicAutoplay !== false ? 'checked' : ''} onchange="updateField('musicAutoplay', this.checked)" class="accent-sage-600" />
+                <span>Putar otomatis saat undangan dibuka</span>
+              </label>
+              <button type="button" onclick="toggleMusicPlayback()" class="px-3.5 py-1.5 rounded-full bg-sage-600 hover:bg-sage-700 text-pearl-50 text-xs font-semibold cursor-pointer">
+                Tes Putar / Jeda
+              </button>
+            </div>
           </div>
         `;
       } else if (tab === 'couple') {
+        const isBrideFirst = c.coupleOrder === 'bride-first';
         body.innerHTML = `
           <div class="space-y-4">
+            <div class="p-4 rounded-2xl bg-pearl-50 border border-sage-500/25 space-y-3">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-botanical-900">Urutan Penampilan Mempelai</h3>
+              <p class="text-[11px] text-ink-600">Pilih mempelai mana yang ditampilkan lebih dulu pada Sampul, Hero, Penutup, dan Profil Mempelai.</p>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="updateField('coupleOrder', 'groom-first'); renderEditorTabContent('couple');"
+                  class="p-2.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${!isBrideFirst ? 'bg-sage-600 text-pearl-50 border-sage-600 shadow-sm' : 'bg-pearl-100 text-ink-700 border-sage-500/30 hover:bg-pearl-200'}">
+                  Pria Dulu (${escapeHtml(c.groomShort)} &amp; ${escapeHtml(c.brideShort)})
+                </button>
+                <button type="button" onclick="updateField('coupleOrder', 'bride-first'); renderEditorTabContent('couple');"
+                  class="p-2.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${isBrideFirst ? 'bg-sage-600 text-pearl-50 border-sage-600 shadow-sm' : 'bg-pearl-100 text-ink-700 border-sage-500/30 hover:bg-pearl-200'}">
+                  Wanita Dulu (${escapeHtml(c.brideShort)} &amp; ${escapeHtml(c.groomShort)})
+                </button>
+              </div>
+            </div>
+
             <div class="p-4 rounded-2xl bg-pearl-50 border border-sage-500/25 space-y-3">
               <h3 class="text-xs font-bold uppercase tracking-wider text-botanical-900">Sampul &amp; Hero</h3>
               <div>
@@ -3852,7 +4884,7 @@
 
             <div class="p-4 rounded-2xl bg-pearl-50 border border-sage-500/25 space-y-3">
               <h3 class="text-xs font-bold uppercase tracking-wider text-botanical-900">Mempelai Pria</h3>
-              <input type="text" placeholder="Nama Panggilan" value="${escapeHtml(c.groomShort)}" onchange="updateField('groomShort', this.value)" class="w-full px-3 py-2 rounded-xl bg-pearl-100 border border-sage-500/30 text-xs" />
+              <input type="text" placeholder="Nama Panggilan" value="${escapeHtml(c.groomShort)}" onchange="updateField('groomShort', this.value); renderEditorTabContent('couple');" class="w-full px-3 py-2 rounded-xl bg-pearl-100 border border-sage-500/30 text-xs" />
               <input type="text" placeholder="Nama Lengkap & Gelar" value="${escapeHtml(c.groomFull)}" onchange="updateField('groomFull', this.value)" class="w-full px-3 py-2 rounded-xl bg-pearl-100 border border-sage-500/30 text-xs" />
               <textarea rows="2" placeholder="Nama Orang Tua" onchange="updateField('groomParents', this.value)" class="w-full px-3 py-2 rounded-xl bg-pearl-100 border border-sage-500/30 text-xs">${escapeHtml(c.groomParents)}</textarea>
               <textarea rows="2" placeholder="Bio Singkat" onchange="updateField('groomBio', this.value)" class="w-full px-3 py-2 rounded-xl bg-pearl-100 border border-sage-500/30 text-xs">${escapeHtml(c.groomBio)}</textarea>
@@ -3862,7 +4894,7 @@
 
             <div class="p-4 rounded-2xl bg-pearl-50 border border-sage-500/25 space-y-3">
               <h3 class="text-xs font-bold uppercase tracking-wider text-botanical-900">Mempelai Wanita</h3>
-              <input type="text" placeholder="Nama Panggilan" value="${escapeHtml(c.brideShort)}" onchange="updateField('brideShort', this.value)" class="w-full px-3 py-2 rounded-xl bg-pearl-100 border border-sage-500/30 text-xs" />
+              <input type="text" placeholder="Nama Panggilan" value="${escapeHtml(c.brideShort)}" onchange="updateField('brideShort', this.value); renderEditorTabContent('couple');" class="w-full px-3 py-2 rounded-xl bg-pearl-100 border border-sage-500/30 text-xs" />
               <input type="text" placeholder="Nama Lengkap & Gelar" value="${escapeHtml(c.brideFull)}" onchange="updateField('brideFull', this.value)" class="w-full px-3 py-2 rounded-xl bg-pearl-100 border border-sage-500/30 text-xs" />
               <textarea rows="2" placeholder="Nama Orang Tua" onchange="updateField('brideParents', this.value)" class="w-full px-3 py-2 rounded-xl bg-pearl-100 border border-sage-500/30 text-xs">${escapeHtml(c.brideParents)}</textarea>
               <textarea rows="2" placeholder="Bio Singkat" onchange="updateField('brideBio', this.value)" class="w-full px-3 py-2 rounded-xl bg-pearl-100 border border-sage-500/30 text-xs">${escapeHtml(c.brideBio)}</textarea>
@@ -3996,57 +5028,46 @@
       } else if (tab === 'share') {
         const map = c.shortGuestMap || {};
         const entries = Object.entries(map);
+        const coupleUrl = buildCoupleBaseUrl(ACTIVE_COUPLE_SLUG);
         body.innerHTML = `
           <div class="space-y-4">
+            <div class="p-4 rounded-2xl bg-pearl-50 border border-sage-500/25 space-y-2.5">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-botanical-900">Alamat URL Pasangan Ini</h3>
+              <div class="p-2.5 rounded-xl bg-pearl-100 border border-sage-500/25 flex items-center justify-between gap-2">
+                <code class="text-[11px] font-mono text-botanical-900 truncate">${escapeHtml(coupleUrl)}</code>
+                <button type="button" onclick="copyTextToClipboard('${escapeHtml(coupleUrl)}', 'Link utama pasangan disalin')"
+                  class="px-3 py-1 rounded-lg bg-sage-600 text-pearl-50 text-[11px] font-semibold shrink-0 cursor-pointer">
+                  Salin
+                </button>
+              </div>
+            </div>
+
             <div class="p-4 rounded-2xl bg-pearl-50 border border-sage-500/25 space-y-3">
-              <h3 class="text-xs font-bold uppercase tracking-wider text-botanical-900">Buat Link Pendek Tamu (#/slug)</h3>
-              <p class="text-[11px] text-ink-600">Contoh: slug <code class="px-1 py-0.5 rounded bg-pearl-200">bpk-agus</code> menghasilkan tautan <code class="px-1 py-0.5 rounded bg-pearl-200">.../index.html#/bpk-agus</code>.</p>
-              <input id="new-guest-slug" type="text" placeholder="Slug singkat (misal: bpk-agus)" class="w-full px-3 py-2 rounded-xl bg-pearl-100 border border-sage-500/30 text-xs" />
+              <h3 class="text-xs font-bold uppercase tracking-wider text-botanical-900">Buat Link Tamu (#/${escapeHtml(ACTIVE_COUPLE_SLUG)}/tamu/)</h3>
+              <p class="text-[11px] text-ink-600">Contoh: slug <code class="px-1 py-0.5 rounded bg-pearl-200">bpk-agus</code> menghasilkan <code class="px-1 py-0.5 rounded bg-pearl-200">#/${escapeHtml(ACTIVE_COUPLE_SLUG)}/bpk-agus/</code>.</p>
+              <input id="new-guest-slug" type="text" placeholder="Slug tamu (misal: bpk-agus)" class="w-full px-3 py-2 rounded-xl bg-pearl-100 border border-sage-500/30 text-xs" />
               <input id="new-guest-fullname" type="text" placeholder="Nama Lengkap Tamu (misal: Bpk. H. Agus & Keluarga)" class="w-full px-3 py-2 rounded-xl bg-pearl-100 border border-sage-500/30 text-xs" />
               <button type="button" onclick="saveShortGuestSlug()" class="w-full py-2.5 rounded-full bg-sage-600 text-pearl-50 text-xs font-semibold cursor-pointer">
-                Simpan &amp; Salin Link Pendek
+                Simpan &amp; Salin Link Tamu
               </button>
             </div>
 
             <div class="p-4 rounded-2xl bg-pearl-50 border border-sage-500/25 space-y-2.5">
               <h3 class="text-xs font-bold uppercase tracking-wider text-botanical-900">Daftar Link Tamu (${entries.length})</h3>
-              ${entries.length === 0 ? '<p class="text-xs text-ink-500">Belum ada slug tamu tersimpan.</p>' : entries.map(([slug, fullName]) => `
+              ${entries.length === 0 ? '<p class="text-xs text-ink-500">Belum ada tamu tersimpan.</p>' : entries.map(([slug, fullName]) => `
                 <div class="p-2.5 rounded-xl bg-pearl-100 border border-sage-500/20 flex items-center justify-between gap-2">
                   <div class="min-w-0">
                     <p class="text-xs font-bold text-ink-900 truncate">${escapeHtml(fullName)}</p>
-                    <p class="text-[11px] font-mono text-sage-700 truncate">#/${escapeHtml(slug)}</p>
+                    <p class="text-[11px] font-mono text-sage-700 truncate">#/${escapeHtml(ACTIVE_COUPLE_SLUG)}/${escapeHtml(slug)}/</p>
                   </div>
                   <div class="flex items-center gap-1.5 shrink-0">
-                    <button type="button" onclick="copyTextToClipboard(buildShortGuestUrl('${escapeHtml(slug)}'), 'Link ${escapeHtml(slug)} disalin')" class="px-2.5 py-1 rounded-lg bg-sage-600 text-pearl-50 text-[11px] font-semibold cursor-pointer">Salin</button>
+                    <button type="button" onclick="copyTextToClipboard(buildShortGuestUrl('${escapeHtml(slug)}', '${escapeHtml(ACTIVE_COUPLE_SLUG)}'), 'Link tamu ${escapeHtml(slug)} disalin')" class="px-2.5 py-1 rounded-lg bg-sage-600 text-pearl-50 text-[11px] font-semibold cursor-pointer">Salin</button>
                     <button type="button" onclick="deleteShortGuestSlug('${escapeHtml(slug)}')" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-700 text-[11px] font-semibold cursor-pointer">&times;</button>
                   </div>
                 </div>
               `).join('')}
             </div>
           </div>
-        `;
-      } else if (tab === 'account') {
-        const creds = window.FIREBASE_BRIDGE ? window.FIREBASE_BRIDGE.getSavedCredentials() : { email: c.adminEmail };
-        body.innerHTML = `
-          <form onsubmit="handleAdminAccountUpdate(event)" class="p-4 rounded-2xl bg-pearl-50 border border-sage-500/25 space-y-3">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-botanical-900">Pengaturan Akun Admin Firebase</h3>
-            <p class="text-[11px] text-ink-600">Perbarui email atau kata sandi login admin. Perubahan akan disinkronkan ke Firebase Authentication.</p>
-            <div>
-              <label class="block text-xs font-semibold mb-1">Kata Sandi Saat Ini</label>
-              <input id="acc-current-pass" type="password" required placeholder="Masukkan kata sandi saat ini" class="w-full px-3 py-2 rounded-xl bg-pearl-100 border border-sage-500/30 text-xs" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold mb-1">Email Admin Baru</label>
-              <input id="acc-new-email" type="email" required value="${escapeHtml(creds.email || c.adminEmail)}" class="w-full px-3 py-2 rounded-xl bg-pearl-100 border border-sage-500/30 text-xs" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold mb-1">Kata Sandi Baru (kosongkan jika tidak diubah)</label>
-              <input id="acc-new-pass" type="password" minlength="6" placeholder="Minimal 6 karakter" class="w-full px-3 py-2 rounded-xl bg-pearl-100 border border-sage-500/30 text-xs" />
-            </div>
-            <button type="submit" class="w-full py-2.5 rounded-full bg-sage-600 hover:bg-sage-700 text-pearl-50 text-xs font-semibold cursor-pointer">
-              Simpan Perubahan Akun
-            </button>
-          </form>
         `;
       }
     }
@@ -4062,7 +5083,7 @@
           persistConfig();
           window.updateAdminAuthUi({ email: res.email });
           showToast('Email / kata sandi admin berhasil diperbarui');
-          renderEditorTabContent('account');
+          if (activeEditorView === 'dashboard') renderDashboardView();
         }
       } catch (err) {
         showToast(err.message || 'Gagal memperbarui akun admin');
@@ -4081,14 +5102,14 @@
 
       const serializedCfg = JSON.stringify(WEDDING_CONFIG).replace(/<\/script>/gi, '<\\/script>');
       const injectScript = document.createElement('script');
-      injectScript.textContent = `try { localStorage.setItem('${STORAGE_CONFIG_KEY}', JSON.stringify(${serializedCfg})); } catch(e) {}`;
+      injectScript.textContent = `try { localStorage.setItem('${STORAGE_CONFIG_PREFIX}${ACTIVE_COUPLE_SLUG}', JSON.stringify(${serializedCfg})); } catch(e) {}`;
       docClone.querySelector('head').appendChild(injectScript);
 
       const blob = new Blob(['<!DOCTYPE html>\n' + docClone.outerHTML], { type: 'text/html;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `undangan-${(WEDDING_CONFIG.groomShort || 'raditya').toLowerCase()}-${(WEDDING_CONFIG.brideShort || 'sekar').toLowerCase()}.html`;
+      a.download = `undangan-${ACTIVE_COUPLE_SLUG}.html`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -4107,7 +5128,7 @@
       if (saveCloseBtn) {
         saveCloseBtn.addEventListener('click', () => {
           persistConfig();
-          closeEditorDrawer();
+          switchToDashboardView();
           showToast('Perubahan disimpan');
         });
       }
@@ -4121,7 +5142,7 @@
           renderAllInvitationContent();
           initFallingPetals();
           renderEditorTabContent(activeEditorTab);
-          showToast('Pengaturan dikembalikan ke default');
+          showToast('Pengaturan pasangan dikembalikan ke default');
         });
       }
       if (exportBtn) exportBtn.addEventListener('click', exportStandaloneHtml);
@@ -4133,6 +5154,7 @@
     window.addEventListener('hashchange', initGuestRecipient);
 
     document.addEventListener('DOMContentLoaded', () => {
+      syncActiveCoupleMetadata();
       applyThemeAndTypography();
       renderAllInvitationContent();
       initGuestRecipient();
@@ -4144,6 +5166,7 @@
       initCountdown();
       initFallingPetals();
       initSmoothNav();
+      initScrollRevealObserver();
       initAdminAuthGate();
       initEditorControls();
     });
