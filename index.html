@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>SS Invitia — Platform Undangan Pernikahan Digital &amp; Multi-Pasangan</title>
 
-  <!-- Google Fonts for Curated Wedding Themes -->
+  <!-- Google Fonts for Curated Wedding Themes & Per-Section Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Lora:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@400;500;600;700&family=Parisienne&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=Quicksand:wght@500;600;700&family=Sacramento&display=swap" rel="stylesheet" />
@@ -53,9 +53,15 @@
       display: none !important;
     }
 
-    .font-heading { font-family: var(--font-heading); }
-    .font-script { font-family: var(--font-script); }
-    .font-body { font-family: var(--font-body); }
+    /* Supports global theme fonts with optional per-section overrides */
+    .font-heading { font-family: var(--sec-font-heading, var(--font-heading)); }
+    .font-script { font-family: var(--sec-font-script, var(--font-script)); }
+    .font-body { font-family: var(--sec-font-body, var(--font-body)); }
+
+    .sec-title-scale-sm .font-heading { font-size: 1.55rem !important; }
+    .sec-title-scale-lg .font-heading { font-size: 2.2rem !important; }
+    .sec-body-scale-sm { font-size: 0.92em; }
+    .sec-body-scale-lg { font-size: 1.09em; }
 
     /* =========================================================================
        BOTTOM NAVIGATION ICON BAR & SCROLL-SPY ACTIVE INDICATOR
@@ -470,13 +476,13 @@
         <p id="cover-date-text" class="font-heading text-base sm:text-lg font-semibold tracking-wide" style="color: var(--text-secondary);">Sabtu, 24 Oktober 2026</p>
 
         <div class="py-3.5 px-4 rounded-2xl" style="background: var(--bg-secondary);">
-          <p class="text-[10px] uppercase tracking-[0.18em]" style="color: var(--text-secondary);">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+          <p id="cover-to-label" class="text-[10px] uppercase tracking-[0.18em]" style="color: var(--text-secondary);">Kepada Yth. Bapak/Ibu/Saudara/i</p>
           <p id="cover-guest-name" class="font-heading text-xl font-bold mt-1" style="color: var(--text-primary);">Tamu Undangan</p>
         </div>
 
         <button type="button" id="btn-open-invitation" class="w-full py-3.5 px-6 rounded-full text-white text-xs uppercase tracking-[0.18em] font-semibold shadow-lg transition transform hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-2" style="background: var(--accent);">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 19v-8.93a2 2 0 01.89-1.664l7-4.666a2 2 0 012.22 0l7 4.666A2 2 0 0121 10.07V19M3 19a2 2 0 002 2h14a2 2 0 002-2M3 19l6.75-4.5M21 19l-6.75-4.5M3 10l6.75 4.5M21 10l-6.75 4.5m0 0l-1.14.76a2 2 0 01-2.22 0l-1.14-.76"/></svg>
-          <span>Buka Undangan</span>
+          <span id="cover-open-btn-label">Buka Undangan</span>
         </button>
       </div>
     </div>
@@ -650,12 +656,12 @@
     <div id="dashboard-couple-editor" class="hidden max-w-5xl mx-auto px-4 sm:px-6 pt-6 space-y-5">
       <!-- Editor Tabs -->
       <div class="flex gap-2 overflow-x-auto pb-1">
-        <button type="button" data-editor-tab="theme-anim" class="editor-tab-btn px-4 py-2 rounded-full bg-stone-900 text-white text-xs font-semibold whitespace-nowrap">1. Tema, Warna &amp; Animasi</button>
+        <button type="button" data-editor-tab="theme-anim" class="editor-tab-btn px-4 py-2 rounded-full bg-stone-900 text-white text-xs font-semibold whitespace-nowrap">1. Tema, Warna &amp; Animasi Global</button>
         <button type="button" data-editor-tab="couple-info" class="editor-tab-btn px-4 py-2 rounded-full bg-white text-stone-700 border border-stone-200 text-xs font-semibold whitespace-nowrap">2. Mempelai &amp; Sampul</button>
         <button type="button" data-editor-tab="events" class="editor-tab-btn px-4 py-2 rounded-full bg-white text-stone-700 border border-stone-200 text-xs font-semibold whitespace-nowrap">3. Jadwal Acara</button>
         <button type="button" data-editor-tab="story-gallery" class="editor-tab-btn px-4 py-2 rounded-full bg-white text-stone-700 border border-stone-200 text-xs font-semibold whitespace-nowrap">4. Cerita &amp; Galeri</button>
         <button type="button" data-editor-tab="gift-music" class="editor-tab-btn px-4 py-2 rounded-full bg-white text-stone-700 border border-stone-200 text-xs font-semibold whitespace-nowrap">5. Hadiah, Musik &amp; Auto-Scroll</button>
-        <button type="button" data-editor-tab="sections-ornaments" class="editor-tab-btn px-4 py-2 rounded-full bg-white text-stone-700 border border-stone-200 text-xs font-semibold whitespace-nowrap">6. Section, Turut Mengundang &amp; Urutan</button>
+        <button type="button" data-editor-tab="sections-ornaments" class="editor-tab-btn px-4 py-2 rounded-full bg-white text-stone-700 border border-stone-200 text-xs font-semibold whitespace-nowrap">6. Teks, Font, Animasi &amp; Urutan Section</button>
         <button type="button" data-editor-tab="guests-excel" class="editor-tab-btn px-4 py-2 rounded-full bg-white text-stone-700 border border-stone-200 text-xs font-semibold whitespace-nowrap">7. Tamu &amp; Ekspor Excel</button>
         <button type="button" data-editor-tab="wishes-moderation" class="editor-tab-btn px-4 py-2 rounded-full bg-white text-stone-700 border border-stone-200 text-xs font-semibold whitespace-nowrap">8. Kontrol Ucapan Tamu</button>
       </div>
@@ -984,6 +990,13 @@
         { label: 'Lora (Sastra Klasik)', value: "'Lora', serif" }
       ]
     };
+
+    const ALL_FONT_OPTIONS = [
+      { label: 'Ikuti Tema Global (Default)', value: 'inherit' },
+      ...FONT_CATALOG.heading,
+      ...FONT_CATALOG.script,
+      ...FONT_CATALOG.body.filter((b) => !FONT_CATALOG.heading.some((h) => h.value === b.value))
+    ];
 
     const ORNAMENT_MOTIFS = {
       none: { label: 'Tanpa Ornamen', svg: '' },
@@ -1557,8 +1570,85 @@
     // =========================================================================
     // 4. DEFAULT COUPLES DATA & STATE MANAGEMENT
     // =========================================================================
+    function createDefaultSectionTexts() {
+      return {
+        hero: {
+          countdownLabel: 'Menuju Hari Bahagia',
+          quote: '“Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya.” (QS. Ar-Rum: 21)',
+          coverToLabel: 'Kepada Yth. Bapak/Ibu/Saudara/i',
+          openBtnText: 'Buka Undangan',
+          footerNote: 'Merupakan suatu kehormatan dan kebahagiaan bagi kami atas kehadiran dan doa restu Anda.'
+        },
+        couple: {
+          opening: 'Assalamu’alaikum Warahmatullahi Wabarakatuh. Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:',
+          groomRole: 'Mempelai Pria',
+          brideRole: 'Mempelai Wanita',
+          ampersand: '&'
+        },
+        story: {
+          subtitle: 'Setiap langkah kecil membawa kami pada hari istimewa ini.'
+        },
+        event: {
+          subtitle: 'Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir memberikan doa restu.',
+          mapBtnText: 'Buka Google Maps'
+        },
+        gallery: {
+          subtitle: 'Potret kebahagiaan menjelang hari pernikahan kami.'
+        },
+        turut: {
+          subtitle: 'Merupakan kebahagiaan bagi keluarga besar kami atas kehadiran dan doa restu Bapak/Ibu/Saudara/i.'
+        },
+        gift: {
+          subtitle: 'Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Namun jika memberi adalah ungkapan tanda kasih, Anda dapat mengirimkannya melalui:',
+          copyBtnText: 'Salin Rekening'
+        },
+        wishes: {
+          subtitle: 'Kirimkan ucapan, doa terbaik, serta konfirmasi kehadiran Anda.',
+          nameLabel: 'Nama Pengirim',
+          attendanceLabel: 'Konfirmasi Kehadiran',
+          messageLabel: 'Ucapan & Doa Restu',
+          messagePlaceholder: 'Tuliskan doa terbaik untuk kedua mempelai...',
+          submitBtnText: 'Kirim Ucapan & Konfirmasi'
+        }
+      };
+    }
+
+    function createDefaultSectionTypography() {
+      const obj = {};
+      ALL_SECTION_KEYS.forEach((k) => {
+        obj[k] = {
+          titleFont: 'inherit',
+          bodyFont: 'inherit',
+          scriptFont: 'inherit',
+          titleScale: 'normal',
+          bodyScale: 'normal'
+        };
+      });
+      return obj;
+    }
+
+    function createDefaultSectionAnimations() {
+      const obj = {};
+      ALL_SECTION_KEYS.forEach((k) => {
+        obj[k] = {
+          mode: 'global',
+          boxAnim: 'anim-in-fade-up',
+          titleAnim: 'anim-in-blur-clear',
+          bodyAnim: 'anim-in-fade-up',
+          mediaAnim: 'anim-in-scale-up',
+          delayMs: 200,
+          durationMs: 950
+        };
+      });
+      return obj;
+    }
+
     function createDefaultCoupleData(overrides) {
       const slugVal = (overrides && overrides.slug) ? overrides.slug : 'raditya-sekar';
+      const defaultSecTexts = createDefaultSectionTexts();
+      const defaultSecTypo = createDefaultSectionTypography();
+      const defaultSecAnim = createDefaultSectionAnimations();
+
       const base = {
         slug: slugVal,
         themeId: 'glamour-grey',
@@ -1648,6 +1738,7 @@
           wishes: true
         },
         sectionTitles: {
+          hero: '',
           couple: 'Mempelai Berbahagia',
           story: 'Kisah Cinta Kami',
           event: 'Waktu & Tempat Acara',
@@ -1656,33 +1747,9 @@
           gift: 'Tanda Kasih',
           wishes: 'Konfirmasi Kehadiran & Ucapan'
         },
-        sectionTexts: {
-          hero: {
-            countdownLabel: 'Menuju Hari Bahagia',
-            quote: '“Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya.” (QS. Ar-Rum: 21)'
-          },
-          couple: {
-            opening: 'Assalamu’alaikum Warahmatullahi Wabarakatuh. Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:'
-          },
-          story: {
-            subtitle: 'Setiap langkah kecil membawa kami pada hari istimewa ini.'
-          },
-          event: {
-            subtitle: 'Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir memberikan doa restu.'
-          },
-          gallery: {
-            subtitle: 'Potret kebahagiaan menjelang hari pernikahan kami.'
-          },
-          turut: {
-            subtitle: 'Merupakan kebahagiaan bagi keluarga besar kami atas kehadiran dan doa restu Bapak/Ibu/Saudara/i.'
-          },
-          gift: {
-            subtitle: 'Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Namun jika memberi adalah ungkapan tanda kasih, Anda dapat mengirimkannya melalui:'
-          },
-          wishes: {
-            subtitle: 'Kirimkan ucapan, doa terbaik, serta konfirmasi kehadiran Anda.'
-          }
-        },
+        sectionTexts: defaultSecTexts,
+        sectionTypography: defaultSecTypo,
+        sectionAnimations: defaultSecAnim,
         sectionOrnaments: {
           hero: { motif: 'none', position: 'corners', colorMode: 'accent', customColor: '#4a515d', anim: 'sway' },
           couple: { motif: 'olive', position: 'top-corners', colorMode: 'accent', customColor: '#4a515d', anim: 'float' },
@@ -1737,6 +1804,7 @@
         hero: true, couple: true, story: true, event: true, gallery: true, turut: true, gift: true, wishes: true
       }, merged.sectionsVisible || {});
       merged.sectionTitles = Object.assign({
+        hero: '',
         couple: 'Mempelai Berbahagia',
         story: 'Kisah Cinta Kami',
         event: 'Waktu & Tempat Acara',
@@ -1745,6 +1813,28 @@
         gift: 'Tanda Kasih',
         wishes: 'Konfirmasi Kehadiran & Ucapan'
       }, merged.sectionTitles || {});
+
+      // Deep-merge sectionTexts per section key
+      const mergedTexts = {};
+      ALL_SECTION_KEYS.forEach((k) => {
+        mergedTexts[k] = Object.assign({}, defaultSecTexts[k] || {}, (overrides && overrides.sectionTexts && overrides.sectionTexts[k]) || {});
+      });
+      merged.sectionTexts = mergedTexts;
+
+      // Deep-merge sectionTypography per section key
+      const mergedTypo = {};
+      ALL_SECTION_KEYS.forEach((k) => {
+        mergedTypo[k] = Object.assign({}, defaultSecTypo[k], (overrides && overrides.sectionTypography && overrides.sectionTypography[k]) || {});
+      });
+      merged.sectionTypography = mergedTypo;
+
+      // Deep-merge sectionAnimations per section key
+      const mergedAnim = {};
+      ALL_SECTION_KEYS.forEach((k) => {
+        mergedAnim[k] = Object.assign({}, defaultSecAnim[k], (overrides && overrides.sectionAnimations && overrides.sectionAnimations[k]) || {});
+      });
+      merged.sectionAnimations = mergedAnim;
+
       merged.turutMengundang = Object.assign({
         groomLabel: 'Pihak Mempelai Laki-Laki',
         groomNames: [],
@@ -1761,6 +1851,7 @@
       activeGuestName: 'Tamu Undangan',
       editingCoupleSlug: 'raditya-sekar',
       activeEditorTab: 'theme-anim',
+      activeSectionFilter: 'all',
       wishModFilter: 'all',
       dashboardMode: 'couples',
       activeLpTab: 'brand-wa-color',
@@ -2101,7 +2192,7 @@
     }
 
     // =========================================================================
-    // 5. COUPLE HELPERS, THEME ENGINE & ORNAMENT RENDERER
+    // 5. COUPLE HELPERS, THEME ENGINE, PER-SECTION TYPOGRAPHY & ANIMATION RESOLVER
     // =========================================================================
     function getEffectiveCoupleColors(couple) {
       const theme = WEDDING_THEMES[couple.themeId] || WEDDING_THEMES['glamour-grey'];
@@ -2113,12 +2204,65 @@
       return { ...theme.fonts, ...(couple.customFonts || {}) };
     }
 
+    function getEffectiveSectionChoreography(couple, secKey) {
+      const theme = WEDDING_THEMES[couple.themeId] || WEDDING_THEMES['glamour-grey'];
+      const globalChoreo = couple.choreography || theme.choreography;
+      const secAnim = couple.sectionAnimations && couple.sectionAnimations[secKey];
+      if (secAnim && secAnim.mode === 'custom') {
+        return {
+          boxAnim: secAnim.boxAnim || globalChoreo.boxAnim,
+          titleAnim: secAnim.titleAnim || globalChoreo.titleAnim,
+          bodyAnim: secAnim.bodyAnim || globalChoreo.bodyAnim,
+          mediaAnim: secAnim.mediaAnim || globalChoreo.mediaAnim,
+          delayMs: secAnim.delayMs !== undefined ? Number(secAnim.delayMs) : (Number(globalChoreo.delayMs) || 200),
+          durationMs: secAnim.durationMs !== undefined ? Number(secAnim.durationMs) : (Number(globalChoreo.durationMs) || 950)
+        };
+      }
+      return globalChoreo;
+    }
+
+    function getSectionStyleAndClasses(couple, secKey) {
+      const choreo = getEffectiveSectionChoreography(couple, secKey);
+      const typo = (couple.sectionTypography && couple.sectionTypography[secKey]) || {};
+      const styles = [
+        `--anim-base-delay: ${Number(choreo.delayMs) || 200}ms`,
+        `--anim-duration: ${Number(choreo.durationMs) || 950}ms`,
+        `font-family: var(--sec-font-body, var(--font-body))`
+      ];
+      if (typo.titleFont && typo.titleFont !== 'inherit') {
+        styles.push(`--sec-font-heading: ${typo.titleFont}`);
+      }
+      if (typo.bodyFont && typo.bodyFont !== 'inherit') {
+        styles.push(`--sec-font-body: ${typo.bodyFont}`);
+      }
+      if (typo.scriptFont && typo.scriptFont !== 'inherit') {
+        styles.push(`--sec-font-script: ${typo.scriptFont}`);
+      }
+
+      const scaleClasses = [];
+      if (typo.titleScale === 'sm') scaleClasses.push('sec-title-scale-sm');
+      if (typo.titleScale === 'lg') scaleClasses.push('sec-title-scale-lg');
+      if (typo.bodyScale === 'sm') scaleClasses.push('sec-body-scale-sm');
+      if (typo.bodyScale === 'lg') scaleClasses.push('sec-body-scale-lg');
+
+      return {
+        choreo,
+        styleAttr: styles.join('; ') + ';',
+        scaleClassStr: scaleClasses.join(' '),
+        totalAnimMs: (Number(choreo.delayMs) || 200) + (Number(choreo.durationMs) || 950)
+      };
+    }
+
     function getOrderedCoupleProfiles(couple) {
       const isBrideFirst = couple.coupleOrder === 'bride-first';
       const first = isBrideFirst ? couple.bride : couple.groom;
       const second = isBrideFirst ? couple.groom : couple.bride;
-      const firstRole = isBrideFirst ? 'Mempelai Wanita' : 'Mempelai Pria';
-      const secondRole = isBrideFirst ? 'Mempelai Pria' : 'Mempelai Wanita';
+      const firstRole = isBrideFirst
+        ? (couple.sectionTexts?.couple?.brideRole || 'Mempelai Wanita')
+        : (couple.sectionTexts?.couple?.groomRole || 'Mempelai Pria');
+      const secondRole = isBrideFirst
+        ? (couple.sectionTexts?.couple?.groomRole || 'Mempelai Pria')
+        : (couple.sectionTexts?.couple?.brideRole || 'Mempelai Wanita');
       return {
         isBrideFirst,
         first,
@@ -2374,7 +2518,7 @@
         `;
       }
 
-      // 3. SQUARE CATALOG SECTION (1:1 THUMBNAILS + EDITABLE TITLE + WHATSAPP ORDER)
+      // 3. SQUARE CATALOG SECTION
       let themesHtml = '';
       if (cfg.sectionsVisible.themes !== false) {
         const visibleCatalog = (cfg.themeCatalog || []).filter((item) => item.visible !== false);
@@ -2393,7 +2537,6 @@
                 <p class="text-xs sm:text-sm lp-text-muted">${escapeHtml(cfg.themesSection.subtitle)}</p>
               </div>
 
-              <!-- Category Filter Pills -->
               <div class="flex flex-wrap items-center justify-center gap-2">
                 ${categories.map((cat) => {
                   const isAct = cat === activeFilter;
@@ -2405,7 +2548,6 @@
                 }).join('')}
               </div>
 
-              <!-- Square 1:1 Catalog Cards Grid -->
               <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
                 ${filteredCatalog.map((item) => {
                   const th = WEDDING_THEMES[item.id] || WEDDING_THEMES['glamour-grey'];
@@ -2582,7 +2724,7 @@
     }
 
     // =========================================================================
-    // 7. LANDING PAGE DASHBOARD EDITOR (BRAND, HERO, SQUARE CATALOG, PRICING, FAQ)
+    // 7. LANDING PAGE DASHBOARD EDITOR
     // =========================================================================
     function renderLandingEditor() {
       const cfg = APP_STATE.landingConfig || createDefaultLandingConfig();
@@ -2766,7 +2908,6 @@
         return;
       }
 
-      // TAB 3: KELOLA KATALOG (SQUARE 1:1 THUMBNAIL UPLOAD + EDIT JUDUL KATALOG)
       if (tab === 'catalog') {
         panel.innerHTML = `
           <div class="space-y-6">
@@ -2823,7 +2964,6 @@
         return;
       }
 
-      // TAB 4: PAKET HARGA
       if (tab === 'pricing') {
         panel.innerHTML = `
           <div class="space-y-6">
@@ -2860,7 +3000,6 @@
         return;
       }
 
-      // TAB 5: TESTIMONI, FAQ & VISIBILITAS SECTION
       if (tab === 'social-faq') {
         panel.innerHTML = `
           <div class="space-y-6">
@@ -3055,7 +3194,7 @@
     }
 
     // =========================================================================
-    // 8. RENDER INVITATION PAGE (DYNAMIC SECTION ORDER, TURUT MENGUNDANG, GUEST-ONLY WISHES)
+    // 8. RENDER INVITATION PAGE (WITH PER-SECTION TEXTS, FONTS & ANIMATIONS)
     // =========================================================================
     function renderPublicWishesListHtml(couple) {
       const visibleWishes = (couple.wishes || []).filter((w) => !w.hidden);
@@ -3093,7 +3232,6 @@
 
       applyCoupleThemeToDocument(couple);
       const theme = WEDDING_THEMES[couple.themeId] || WEDDING_THEMES['glamour-grey'];
-      const choreo = couple.choreography || theme.choreography;
       const frameStyle = theme.frameStyle || 'arch';
       const ordered = getOrderedCoupleProfiles(couple);
 
@@ -3112,17 +3250,30 @@
       }
       APP_STATE.activeGuestName = displayGuest;
 
-      // Update Cover Gate
+      // Update Cover Gate (including Hero section typography & customizable texts)
+      const heroTypo = (couple.sectionTypography && couple.sectionTypography.hero) || {};
+      const coverGate = document.getElementById('cover-gate');
+      if (coverGate) {
+        coverGate.style.setProperty('--sec-font-heading', heroTypo.titleFont && heroTypo.titleFont !== 'inherit' ? heroTypo.titleFont : '');
+        coverGate.style.setProperty('--sec-font-body', heroTypo.bodyFont && heroTypo.bodyFont !== 'inherit' ? heroTypo.bodyFont : '');
+        coverGate.style.setProperty('--sec-font-script', heroTypo.scriptFont && heroTypo.scriptFont !== 'inherit' ? heroTypo.scriptFont : '');
+        coverGate.style.fontFamily = 'var(--sec-font-body, var(--font-body))';
+      }
+
       const coverSub = document.getElementById('cover-subtitle');
       const coverNames = document.getElementById('cover-couple-names');
       const coverDate = document.getElementById('cover-date-text');
+      const coverToLbl = document.getElementById('cover-to-label');
       const coverGuest = document.getElementById('cover-guest-name');
+      const coverOpenBtnLbl = document.getElementById('cover-open-btn-label');
       const coverBg = document.getElementById('cover-bg-image');
 
       if (coverSub) coverSub.textContent = couple.coverSubtitle || 'The Wedding of';
       if (coverNames) coverNames.textContent = ordered.pairTitle;
       if (coverDate) coverDate.textContent = couple.displayDate;
+      if (coverToLbl) coverToLbl.textContent = couple.sectionTexts?.hero?.coverToLabel || 'Kepada Yth. Bapak/Ibu/Saudara/i';
       if (coverGuest) coverGuest.textContent = displayGuest;
+      if (coverOpenBtnLbl) coverOpenBtnLbl.textContent = couple.sectionTexts?.hero?.openBtnText || 'Buka Undangan';
       if (coverBg && couple.coverImage) {
         coverBg.style.backgroundImage = `url('${couple.coverImage}')`;
       }
@@ -3158,325 +3309,362 @@
       const secondTurutNames = ordered.isBrideFirst ? (tm.groomNames || []) : (tm.brideNames || []);
 
       const sectionBuilders = {
-        hero: (bandClass) => `
-          <section id="sec-hero" class="relative overflow-hidden px-6 pt-12 pb-14 text-center ${bandClass}">
-            ${renderSectionBackgroundHtml(couple, 'hero')}
-            ${renderSectionOrnamentsHtml(couple, 'hero')}
-            <div class="relative z-10 space-y-6">
-              <p class="anim-target stage-0 ${choreo.titleAnim} text-[11px] uppercase tracking-[0.28em] font-semibold" style="color: var(--accent);">
-                ${escapeHtml(couple.coverSubtitle)}
-              </p>
-
-              <div class="anim-target stage-1 ${choreo.mediaAnim} mx-auto w-56 h-72 overflow-hidden shadow-xl avatar-frame-${frameStyle}">
-                <img src="${escapeHtml(couple.coverImage)}" alt="${escapeHtml(ordered.pairTitle)}" class="w-full h-full object-cover" />
-              </div>
-
-              <div class="anim-target stage-2 ${choreo.titleAnim} space-y-1">
-                <h2 class="font-script text-5xl sm:text-6xl leading-tight" style="color: var(--text-primary);">${escapeHtml(ordered.pairTitle)}</h2>
-                <p class="font-heading text-lg font-semibold" style="color: var(--text-secondary);">${escapeHtml(couple.displayDate)}</p>
-              </div>
-
-              <!-- Countdown Timer -->
-              <div class="anim-target stage-2 ${choreo.bodyAnim} space-y-2.5 pt-2">
-                <p class="text-[10px] uppercase tracking-[0.22em] font-semibold" style="color: var(--accent);">
-                  ${escapeHtml(couple.sectionTexts?.hero?.countdownLabel || 'Menuju Hari Bahagia')}
+        hero: (bandClass) => {
+          const { choreo, styleAttr, scaleClassStr, totalAnimMs } = getSectionStyleAndClasses(couple, 'hero');
+          const heroTitle = couple.sectionTitles?.hero || '';
+          return `
+            <section id="sec-hero" data-anim-total="${totalAnimMs}" style="${styleAttr}" class="relative overflow-hidden px-6 pt-12 pb-14 text-center ${bandClass} ${scaleClassStr}">
+              ${renderSectionBackgroundHtml(couple, 'hero')}
+              ${renderSectionOrnamentsHtml(couple, 'hero')}
+              <div class="relative z-10 space-y-6">
+                <p class="anim-target stage-0 ${choreo.titleAnim} text-[11px] uppercase tracking-[0.28em] font-semibold" style="color: var(--accent);">
+                  ${escapeHtml(couple.coverSubtitle)}
                 </p>
-                <div class="grid grid-cols-4 gap-2 max-w-xs mx-auto">
-                  <div class="p-3 rounded-2xl seamless-elevated-card">
-                    <span id="cd-days" class="font-heading text-2xl font-bold block" style="color: var(--text-primary);">00</span>
-                    <span class="text-[10px] uppercase tracking-wider" style="color: var(--text-secondary);">Hari</span>
-                  </div>
-                  <div class="p-3 rounded-2xl seamless-elevated-card">
-                    <span id="cd-hours" class="font-heading text-2xl font-bold block" style="color: var(--text-primary);">00</span>
-                    <span class="text-[10px] uppercase tracking-wider" style="color: var(--text-secondary);">Jam</span>
-                  </div>
-                  <div class="p-3 rounded-2xl seamless-elevated-card">
-                    <span id="cd-mins" class="font-heading text-2xl font-bold block" style="color: var(--text-primary);">00</span>
-                    <span class="text-[10px] uppercase tracking-wider" style="color: var(--text-secondary);">Menit</span>
-                  </div>
-                  <div class="p-3 rounded-2xl seamless-elevated-card">
-                    <span id="cd-secs" class="font-heading text-2xl font-bold block" style="color: var(--text-primary);">00</span>
-                    <span class="text-[10px] uppercase tracking-wider" style="color: var(--text-secondary);">Detik</span>
+
+                ${heroTitle ? `
+                  <h2 class="anim-target stage-0 ${choreo.titleAnim} font-heading text-2xl font-bold" style="color: var(--text-primary);">
+                    ${escapeHtml(heroTitle)}
+                  </h2>
+                ` : ''}
+
+                <div class="anim-target stage-1 ${choreo.mediaAnim} mx-auto w-56 h-72 overflow-hidden shadow-xl avatar-frame-${frameStyle}">
+                  <img src="${escapeHtml(couple.coverImage)}" alt="${escapeHtml(ordered.pairTitle)}" class="w-full h-full object-cover" />
+                </div>
+
+                <div class="anim-target stage-2 ${choreo.titleAnim} space-y-1">
+                  <h2 class="font-script text-5xl sm:text-6xl leading-tight" style="color: var(--text-primary);">${escapeHtml(ordered.pairTitle)}</h2>
+                  <p class="font-heading text-lg font-semibold" style="color: var(--text-secondary);">${escapeHtml(couple.displayDate)}</p>
+                </div>
+
+                <!-- Countdown Timer -->
+                <div class="anim-target stage-2 ${choreo.bodyAnim} space-y-2.5 pt-2">
+                  <p class="text-[10px] uppercase tracking-[0.22em] font-semibold" style="color: var(--accent);">
+                    ${escapeHtml(couple.sectionTexts?.hero?.countdownLabel || 'Menuju Hari Bahagia')}
+                  </p>
+                  <div class="grid grid-cols-4 gap-2 max-w-xs mx-auto">
+                    <div class="p-3 rounded-2xl seamless-elevated-card">
+                      <span id="cd-days" class="font-heading text-2xl font-bold block" style="color: var(--text-primary);">00</span>
+                      <span class="text-[10px] uppercase tracking-wider" style="color: var(--text-secondary);">Hari</span>
+                    </div>
+                    <div class="p-3 rounded-2xl seamless-elevated-card">
+                      <span id="cd-hours" class="font-heading text-2xl font-bold block" style="color: var(--text-primary);">00</span>
+                      <span class="text-[10px] uppercase tracking-wider" style="color: var(--text-secondary);">Jam</span>
+                    </div>
+                    <div class="p-3 rounded-2xl seamless-elevated-card">
+                      <span id="cd-mins" class="font-heading text-2xl font-bold block" style="color: var(--text-primary);">00</span>
+                      <span class="text-[10px] uppercase tracking-wider" style="color: var(--text-secondary);">Menit</span>
+                    </div>
+                    <div class="p-3 rounded-2xl seamless-elevated-card">
+                      <span id="cd-secs" class="font-heading text-2xl font-bold block" style="color: var(--text-primary);">00</span>
+                      <span class="text-[10px] uppercase tracking-wider" style="color: var(--text-secondary);">Detik</span>
+                    </div>
                   </div>
                 </div>
+
+                ${couple.sectionTexts?.hero?.quote ? `
+                  <p class="anim-target stage-3 ${choreo.bodyAnim} text-xs italic leading-relaxed max-w-sm mx-auto pt-2" style="color: var(--text-secondary);">
+                    ${escapeHtml(couple.sectionTexts.hero.quote)}
+                  </p>
+                ` : ''}
               </div>
+            </section>
+          `;
+        },
 
-              <p class="anim-target stage-3 ${choreo.bodyAnim} text-xs italic leading-relaxed max-w-sm mx-auto pt-2" style="color: var(--text-secondary);">
-                ${escapeHtml(couple.sectionTexts?.hero?.quote || '')}
-              </p>
-            </div>
-          </section>
-        `,
-
-        couple: (bandClass) => `
-          <section id="sec-couple" class="relative overflow-hidden px-6 py-14 text-center ${bandClass}">
-            ${renderSectionBackgroundHtml(couple, 'couple')}
-            ${renderSectionOrnamentsHtml(couple, 'couple')}
-            <div class="relative z-10 space-y-8">
-              <div class="anim-target stage-0 ${choreo.titleAnim} space-y-2">
-                <h2 class="font-heading text-3xl font-bold" style="color: var(--text-primary);">${escapeHtml(couple.sectionTitles.couple)}</h2>
-                <p class="text-xs leading-relaxed max-w-sm mx-auto" style="color: var(--text-secondary);">${escapeHtml(couple.sectionTexts?.couple?.opening || '')}</p>
-              </div>
-
-              <!-- First Spouse -->
-              <div class="anim-target stage-1 ${choreo.boxAnim} p-6 rounded-3xl seamless-elevated-card space-y-3">
-                <div class="mx-auto w-28 h-32 overflow-hidden shadow-md avatar-frame-${frameStyle}">
-                  <img src="${escapeHtml(ordered.first.photo)}" alt="${escapeHtml(ordered.first.full)}" class="w-full h-full object-cover" />
+        couple: (bandClass) => {
+          const { choreo, styleAttr, scaleClassStr, totalAnimMs } = getSectionStyleAndClasses(couple, 'couple');
+          const ampersandTxt = couple.sectionTexts?.couple?.ampersand || '&';
+          return `
+            <section id="sec-couple" data-anim-total="${totalAnimMs}" style="${styleAttr}" class="relative overflow-hidden px-6 py-14 text-center ${bandClass} ${scaleClassStr}">
+              ${renderSectionBackgroundHtml(couple, 'couple')}
+              ${renderSectionOrnamentsHtml(couple, 'couple')}
+              <div class="relative z-10 space-y-8">
+                <div class="anim-target stage-0 ${choreo.titleAnim} space-y-2">
+                  <h2 class="font-heading text-3xl font-bold" style="color: var(--text-primary);">${escapeHtml(couple.sectionTitles.couple)}</h2>
+                  <p class="text-xs leading-relaxed max-w-sm mx-auto" style="color: var(--text-secondary);">${escapeHtml(couple.sectionTexts?.couple?.opening || '')}</p>
                 </div>
-                <span class="inline-block text-[10px] uppercase tracking-widest font-bold" style="color: var(--accent);">${escapeHtml(ordered.firstRole)}</span>
-                <h3 class="font-script text-4xl" style="color: var(--text-primary);">${escapeHtml(ordered.first.short)}</h3>
-                <p class="font-heading text-lg font-bold" style="color: var(--text-primary);">${escapeHtml(ordered.first.full)}</p>
-                <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">${escapeHtml(ordered.first.parents)}</p>
-                ${ordered.first.insta ? `<p class="text-[11px] font-semibold" style="color: var(--accent);">${escapeHtml(ordered.first.insta)}</p>` : ''}
-              </div>
 
-              <div class="anim-target stage-1 ${choreo.titleAnim} font-script text-4xl" style="color: var(--accent);">&amp;</div>
-
-              <!-- Second Spouse -->
-              <div class="anim-target stage-2 ${choreo.boxAnim} p-6 rounded-3xl seamless-elevated-card space-y-3">
-                <div class="mx-auto w-28 h-32 overflow-hidden shadow-md avatar-frame-${frameStyle}">
-                  <img src="${escapeHtml(ordered.second.photo)}" alt="${escapeHtml(ordered.second.full)}" class="w-full h-full object-cover" />
-                </div>
-                <span class="inline-block text-[10px] uppercase tracking-widest font-bold" style="color: var(--accent);">${escapeHtml(ordered.secondRole)}</span>
-                <h3 class="font-script text-4xl" style="color: var(--text-primary);">${escapeHtml(ordered.second.short)}</h3>
-                <p class="font-heading text-lg font-bold" style="color: var(--text-primary);">${escapeHtml(ordered.second.full)}</p>
-                <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">${escapeHtml(ordered.second.parents)}</p>
-                ${ordered.second.insta ? `<p class="text-[11px] font-semibold" style="color: var(--accent);">${escapeHtml(ordered.second.insta)}</p>` : ''}
-              </div>
-            </div>
-          </section>
-        `,
-
-        story: (bandClass) => `
-          <section id="sec-story" class="relative overflow-hidden px-6 py-14 ${bandClass}">
-            ${renderSectionBackgroundHtml(couple, 'story')}
-            ${renderSectionOrnamentsHtml(couple, 'story')}
-            <div class="relative z-10 space-y-7">
-              <div class="anim-target stage-0 ${choreo.titleAnim} text-center space-y-1.5">
-                <h2 class="font-heading text-3xl font-bold" style="color: var(--text-primary);">${escapeHtml(couple.sectionTitles.story)}</h2>
-                <p class="text-xs" style="color: var(--text-secondary);">${escapeHtml(couple.sectionTexts?.story?.subtitle || '')}</p>
-              </div>
-
-              <div class="space-y-4">
-                ${(couple.stories || []).map((st, idx) => `
-                  <div class="anim-target stage-${Math.min(3, idx + 1)} ${choreo.bodyAnim} p-5 rounded-3xl seamless-elevated-card space-y-1.5">
-                    <span class="inline-block px-3 py-0.5 rounded-full text-[11px] font-bold" style="background: var(--accent-soft); color: var(--accent);">${escapeHtml(st.year)}</span>
-                    <h3 class="font-heading text-xl font-bold" style="color: var(--text-primary);">${escapeHtml(st.title)}</h3>
-                    <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">${escapeHtml(st.desc)}</p>
-                  </div>
-                `).join('')}
-              </div>
-            </div>
-          </section>
-        `,
-
-        event: (bandClass) => `
-          <section id="sec-event" class="relative overflow-hidden px-6 py-14 text-center ${bandClass}">
-            ${renderSectionBackgroundHtml(couple, 'event')}
-            ${renderSectionOrnamentsHtml(couple, 'event')}
-            <div class="relative z-10 space-y-7">
-              <div class="anim-target stage-0 ${choreo.titleAnim} space-y-1.5">
-                <h2 class="font-heading text-3xl font-bold" style="color: var(--text-primary);">${escapeHtml(couple.sectionTitles.event)}</h2>
-                <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">${escapeHtml(couple.sectionTexts?.event?.subtitle || '')}</p>
-              </div>
-
-              <div class="space-y-4">
-                <!-- Akad -->
+                <!-- First Spouse -->
                 <div class="anim-target stage-1 ${choreo.boxAnim} p-6 rounded-3xl seamless-elevated-card space-y-3">
-                  <h3 class="font-heading text-2xl font-bold" style="color: var(--accent);">${escapeHtml(couple.akad.title)}</h3>
-                  <p class="text-xs font-bold" style="color: var(--text-primary);">${escapeHtml(couple.akad.date)}</p>
-                  <p class="text-xs font-semibold" style="color: var(--text-secondary);">${escapeHtml(couple.akad.time)}</p>
-                  <div class="pt-1 space-y-1">
-                    <p class="text-xs font-bold" style="color: var(--text-primary);">${escapeHtml(couple.akad.venue)}</p>
-                    <p class="text-[11px] leading-relaxed" style="color: var(--text-secondary);">${escapeHtml(couple.akad.address)}</p>
+                  <div class="mx-auto w-28 h-32 overflow-hidden shadow-md avatar-frame-${frameStyle}">
+                    <img src="${escapeHtml(ordered.first.photo)}" alt="${escapeHtml(ordered.first.full)}" class="w-full h-full object-cover" />
                   </div>
-                  ${couple.akad.mapUrl ? `
-                    <a href="${escapeHtml(couple.akad.mapUrl)}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-white text-[11px] font-semibold shadow mt-2" style="background: var(--accent);">
-                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                      <span>Buka Google Maps</span>
-                    </a>
-                  ` : ''}
+                  <span class="inline-block text-[10px] uppercase tracking-widest font-bold" style="color: var(--accent);">${escapeHtml(ordered.firstRole)}</span>
+                  <h3 class="font-script text-4xl" style="color: var(--text-primary);">${escapeHtml(ordered.first.short)}</h3>
+                  <p class="font-heading text-lg font-bold" style="color: var(--text-primary);">${escapeHtml(ordered.first.full)}</p>
+                  <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">${escapeHtml(ordered.first.parents)}</p>
+                  ${ordered.first.insta ? `<p class="text-[11px] font-semibold" style="color: var(--accent);">${escapeHtml(ordered.first.insta)}</p>` : ''}
                 </div>
 
-                <!-- Resepsi -->
+                <div class="anim-target stage-1 ${choreo.titleAnim} font-script text-4xl" style="color: var(--accent);">${escapeHtml(ampersandTxt)}</div>
+
+                <!-- Second Spouse -->
                 <div class="anim-target stage-2 ${choreo.boxAnim} p-6 rounded-3xl seamless-elevated-card space-y-3">
-                  <h3 class="font-heading text-2xl font-bold" style="color: var(--accent);">${escapeHtml(couple.resepsi.title)}</h3>
-                  <p class="text-xs font-bold" style="color: var(--text-primary);">${escapeHtml(couple.resepsi.date)}</p>
-                  <p class="text-xs font-semibold" style="color: var(--text-secondary);">${escapeHtml(couple.resepsi.time)}</p>
-                  <div class="pt-1 space-y-1">
-                    <p class="text-xs font-bold" style="color: var(--text-primary);">${escapeHtml(couple.resepsi.venue)}</p>
-                    <p class="text-[11px] leading-relaxed" style="color: var(--text-secondary);">${escapeHtml(couple.resepsi.address)}</p>
+                  <div class="mx-auto w-28 h-32 overflow-hidden shadow-md avatar-frame-${frameStyle}">
+                    <img src="${escapeHtml(ordered.second.photo)}" alt="${escapeHtml(ordered.second.full)}" class="w-full h-full object-cover" />
                   </div>
-                  ${couple.resepsi.mapUrl ? `
-                    <a href="${escapeHtml(couple.resepsi.mapUrl)}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-white text-[11px] font-semibold shadow mt-2" style="background: var(--accent);">
-                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                      <span>Buka Google Maps</span>
-                    </a>
+                  <span class="inline-block text-[10px] uppercase tracking-widest font-bold" style="color: var(--accent);">${escapeHtml(ordered.secondRole)}</span>
+                  <h3 class="font-script text-4xl" style="color: var(--text-primary);">${escapeHtml(ordered.second.short)}</h3>
+                  <p class="font-heading text-lg font-bold" style="color: var(--text-primary);">${escapeHtml(ordered.second.full)}</p>
+                  <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">${escapeHtml(ordered.second.parents)}</p>
+                  ${ordered.second.insta ? `<p class="text-[11px] font-semibold" style="color: var(--accent);">${escapeHtml(ordered.second.insta)}</p>` : ''}
+                </div>
+              </div>
+            </section>
+          `;
+        },
+
+        story: (bandClass) => {
+          const { choreo, styleAttr, scaleClassStr, totalAnimMs } = getSectionStyleAndClasses(couple, 'story');
+          return `
+            <section id="sec-story" data-anim-total="${totalAnimMs}" style="${styleAttr}" class="relative overflow-hidden px-6 py-14 ${bandClass} ${scaleClassStr}">
+              ${renderSectionBackgroundHtml(couple, 'story')}
+              ${renderSectionOrnamentsHtml(couple, 'story')}
+              <div class="relative z-10 space-y-7">
+                <div class="anim-target stage-0 ${choreo.titleAnim} text-center space-y-1.5">
+                  <h2 class="font-heading text-3xl font-bold" style="color: var(--text-primary);">${escapeHtml(couple.sectionTitles.story)}</h2>
+                  <p class="text-xs" style="color: var(--text-secondary);">${escapeHtml(couple.sectionTexts?.story?.subtitle || '')}</p>
+                </div>
+
+                <div class="space-y-4">
+                  ${(couple.stories || []).map((st, idx) => `
+                    <div class="anim-target stage-${Math.min(3, idx + 1)} ${choreo.boxAnim} p-5 rounded-3xl seamless-elevated-card space-y-1.5">
+                      <span class="inline-block px-3 py-0.5 rounded-full text-[11px] font-bold" style="background: var(--accent-soft); color: var(--accent);">${escapeHtml(st.year)}</span>
+                      <h3 class="font-heading text-xl font-bold" style="color: var(--text-primary);">${escapeHtml(st.title)}</h3>
+                      <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">${escapeHtml(st.desc)}</p>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </section>
+          `;
+        },
+
+        event: (bandClass) => {
+          const { choreo, styleAttr, scaleClassStr, totalAnimMs } = getSectionStyleAndClasses(couple, 'event');
+          const mapBtnLabel = couple.sectionTexts?.event?.mapBtnText || 'Buka Google Maps';
+          return `
+            <section id="sec-event" data-anim-total="${totalAnimMs}" style="${styleAttr}" class="relative overflow-hidden px-6 py-14 text-center ${bandClass} ${scaleClassStr}">
+              ${renderSectionBackgroundHtml(couple, 'event')}
+              ${renderSectionOrnamentsHtml(couple, 'event')}
+              <div class="relative z-10 space-y-7">
+                <div class="anim-target stage-0 ${choreo.titleAnim} space-y-1.5">
+                  <h2 class="font-heading text-3xl font-bold" style="color: var(--text-primary);">${escapeHtml(couple.sectionTitles.event)}</h2>
+                  <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">${escapeHtml(couple.sectionTexts?.event?.subtitle || '')}</p>
+                </div>
+
+                <div class="space-y-4">
+                  <!-- Akad -->
+                  <div class="anim-target stage-1 ${choreo.boxAnim} p-6 rounded-3xl seamless-elevated-card space-y-3">
+                    <h3 class="font-heading text-2xl font-bold" style="color: var(--accent);">${escapeHtml(couple.akad.title)}</h3>
+                    <p class="text-xs font-bold" style="color: var(--text-primary);">${escapeHtml(couple.akad.date)}</p>
+                    <p class="text-xs font-semibold" style="color: var(--text-secondary);">${escapeHtml(couple.akad.time)}</p>
+                    <div class="pt-1 space-y-1">
+                      <p class="text-xs font-bold" style="color: var(--text-primary);">${escapeHtml(couple.akad.venue)}</p>
+                      <p class="text-[11px] leading-relaxed" style="color: var(--text-secondary);">${escapeHtml(couple.akad.address)}</p>
+                    </div>
+                    ${couple.akad.mapUrl ? `
+                      <a href="${escapeHtml(couple.akad.mapUrl)}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-white text-[11px] font-semibold shadow mt-2" style="background: var(--accent);">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        <span>${escapeHtml(mapBtnLabel)}</span>
+                      </a>
+                    ` : ''}
+                  </div>
+
+                  <!-- Resepsi -->
+                  <div class="anim-target stage-2 ${choreo.boxAnim} p-6 rounded-3xl seamless-elevated-card space-y-3">
+                    <h3 class="font-heading text-2xl font-bold" style="color: var(--accent);">${escapeHtml(couple.resepsi.title)}</h3>
+                    <p class="text-xs font-bold" style="color: var(--text-primary);">${escapeHtml(couple.resepsi.date)}</p>
+                    <p class="text-xs font-semibold" style="color: var(--text-secondary);">${escapeHtml(couple.resepsi.time)}</p>
+                    <div class="pt-1 space-y-1">
+                      <p class="text-xs font-bold" style="color: var(--text-primary);">${escapeHtml(couple.resepsi.venue)}</p>
+                      <p class="text-[11px] leading-relaxed" style="color: var(--text-secondary);">${escapeHtml(couple.resepsi.address)}</p>
+                    </div>
+                    ${couple.resepsi.mapUrl ? `
+                      <a href="${escapeHtml(couple.resepsi.mapUrl)}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-white text-[11px] font-semibold shadow mt-2" style="background: var(--accent);">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        <span>${escapeHtml(mapBtnLabel)}</span>
+                      </a>
+                    ` : ''}
+                  </div>
+                </div>
+              </div>
+            </section>
+          `;
+        },
+
+        gallery: (bandClass) => {
+          const { choreo, styleAttr, scaleClassStr, totalAnimMs } = getSectionStyleAndClasses(couple, 'gallery');
+          return `
+            <section id="sec-gallery" data-anim-total="${totalAnimMs}" style="${styleAttr}" class="relative overflow-hidden px-6 py-14 ${bandClass} ${scaleClassStr}">
+              ${renderSectionBackgroundHtml(couple, 'gallery')}
+              ${renderSectionOrnamentsHtml(couple, 'gallery')}
+              <div class="relative z-10 space-y-7">
+                <div class="anim-target stage-0 ${choreo.titleAnim} text-center space-y-1.5">
+                  <h2 class="font-heading text-3xl font-bold" style="color: var(--text-primary);">${escapeHtml(couple.sectionTitles.gallery)}</h2>
+                  <p class="text-xs" style="color: var(--text-secondary);">${escapeHtml(couple.sectionTexts?.gallery?.subtitle || '')}</p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                  ${(couple.gallery || []).map((imgUrl, idx) => `
+                    <button type="button" data-lightbox-src="${escapeHtml(imgUrl)}" class="anim-target stage-${Math.min(3, (idx % 3) + 1)} ${choreo.mediaAnim} relative aspect-[4/5] rounded-2xl overflow-hidden shadow-md group">
+                      <img src="${escapeHtml(imgUrl)}" alt="Momen ${idx + 1}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" />
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            </section>
+          `;
+        },
+
+        turut: (bandClass) => {
+          const { choreo, styleAttr, scaleClassStr, totalAnimMs } = getSectionStyleAndClasses(couple, 'turut');
+          return `
+            <section id="sec-turut" data-anim-total="${totalAnimMs}" style="${styleAttr}" class="relative overflow-hidden px-6 py-14 text-center ${bandClass} ${scaleClassStr}">
+              ${renderSectionBackgroundHtml(couple, 'turut')}
+              ${renderSectionOrnamentsHtml(couple, 'turut')}
+              <div class="relative z-10 space-y-7">
+                <div class="anim-target stage-0 ${choreo.titleAnim} space-y-1.5">
+                  <h2 class="font-heading text-3xl font-bold" style="color: var(--text-primary);">${escapeHtml(couple.sectionTitles.turut)}</h2>
+                  <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">${escapeHtml(couple.sectionTexts?.turut?.subtitle || '')}</p>
+                </div>
+
+                <div class="space-y-4">
+                  ${firstTurutNames.length > 0 ? `
+                    <div class="anim-target stage-1 ${choreo.boxAnim} p-5 rounded-3xl seamless-elevated-card space-y-2.5">
+                      <h3 class="font-heading text-lg font-bold" style="color: var(--accent);">${escapeHtml(firstTurutLabel)}</h3>
+                      <ul class="space-y-1.5 text-xs" style="color: var(--text-primary);">
+                        ${firstTurutNames.map((nm) => `<li>${escapeHtml(nm)}</li>`).join('')}
+                      </ul>
+                    </div>
+                  ` : ''}
+
+                  ${secondTurutNames.length > 0 ? `
+                    <div class="anim-target stage-2 ${choreo.boxAnim} p-5 rounded-3xl seamless-elevated-card space-y-2.5">
+                      <h3 class="font-heading text-lg font-bold" style="color: var(--accent);">${escapeHtml(secondTurutLabel)}</h3>
+                      <ul class="space-y-1.5 text-xs" style="color: var(--text-primary);">
+                        ${secondTurutNames.map((nm) => `<li>${escapeHtml(nm)}</li>`).join('')}
+                      </ul>
+                    </div>
                   ` : ''}
                 </div>
               </div>
-            </div>
-          </section>
-        `,
+            </section>
+          `;
+        },
 
-        gallery: (bandClass) => `
-          <section id="sec-gallery" class="relative overflow-hidden px-6 py-14 ${bandClass}">
-            ${renderSectionBackgroundHtml(couple, 'gallery')}
-            ${renderSectionOrnamentsHtml(couple, 'gallery')}
-            <div class="relative z-10 space-y-7">
-              <div class="anim-target stage-0 ${choreo.titleAnim} text-center space-y-1.5">
-                <h2 class="font-heading text-3xl font-bold" style="color: var(--text-primary);">${escapeHtml(couple.sectionTitles.gallery)}</h2>
-                <p class="text-xs" style="color: var(--text-secondary);">${escapeHtml(couple.sectionTexts?.gallery?.subtitle || '')}</p>
-              </div>
-
-              <div class="grid grid-cols-2 gap-3">
-                ${(couple.gallery || []).map((imgUrl, idx) => `
-                  <button type="button" data-lightbox-src="${escapeHtml(imgUrl)}" class="anim-target stage-${Math.min(3, (idx % 3) + 1)} ${choreo.mediaAnim} relative aspect-[4/5] rounded-2xl overflow-hidden shadow-md group">
-                    <img src="${escapeHtml(imgUrl)}" alt="Momen ${idx + 1}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" />
-                  </button>
-                `).join('')}
-              </div>
-            </div>
-          </section>
-        `,
-
-        turut: (bandClass) => `
-          <section id="sec-turut" class="relative overflow-hidden px-6 py-14 text-center ${bandClass}">
-            ${renderSectionBackgroundHtml(couple, 'turut')}
-            ${renderSectionOrnamentsHtml(couple, 'turut')}
-            <div class="relative z-10 space-y-7">
-              <div class="anim-target stage-0 ${choreo.titleAnim} space-y-1.5">
-                <h2 class="font-heading text-3xl font-bold" style="color: var(--text-primary);">${escapeHtml(couple.sectionTitles.turut)}</h2>
-                <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">${escapeHtml(couple.sectionTexts?.turut?.subtitle || '')}</p>
-              </div>
-
-              <div class="space-y-4">
-                ${firstTurutNames.length > 0 ? `
-                  <div class="anim-target stage-1 ${choreo.boxAnim} p-5 rounded-3xl seamless-elevated-card space-y-2.5">
-                    <h3 class="font-heading text-lg font-bold" style="color: var(--accent);">${escapeHtml(firstTurutLabel)}</h3>
-                    <ul class="space-y-1.5 text-xs" style="color: var(--text-primary);">
-                      ${firstTurutNames.map((nm) => `<li>${escapeHtml(nm)}</li>`).join('')}
-                    </ul>
-                  </div>
-                ` : ''}
-
-                ${secondTurutNames.length > 0 ? `
-                  <div class="anim-target stage-2 ${choreo.boxAnim} p-5 rounded-3xl seamless-elevated-card space-y-2.5">
-                    <h3 class="font-heading text-lg font-bold" style="color: var(--accent);">${escapeHtml(secondTurutLabel)}</h3>
-                    <ul class="space-y-1.5 text-xs" style="color: var(--text-primary);">
-                      ${secondTurutNames.map((nm) => `<li>${escapeHtml(nm)}</li>`).join('')}
-                    </ul>
-                  </div>
-                ` : ''}
-              </div>
-            </div>
-          </section>
-        `,
-
-        gift: (bandClass) => `
-          <section id="sec-gift" class="relative overflow-hidden px-6 py-14 text-center ${bandClass}">
-            ${renderSectionBackgroundHtml(couple, 'gift')}
-            ${renderSectionOrnamentsHtml(couple, 'gift')}
-            <div class="relative z-10 space-y-7">
-              <div class="anim-target stage-0 ${choreo.titleAnim} space-y-1.5">
-                <h2 class="font-heading text-3xl font-bold" style="color: var(--text-primary);">${escapeHtml(couple.sectionTitles.gift)}</h2>
-                <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">${escapeHtml(couple.sectionTexts?.gift?.subtitle || '')}</p>
-              </div>
-
-              <div class="space-y-4">
-                ${couple.gift.accountNumber ? `
-                  <div class="anim-target stage-1 ${choreo.boxAnim} p-6 rounded-3xl gift-metallic-card text-left space-y-3">
-                    <div class="flex items-center justify-between">
-                      <span class="text-xs uppercase tracking-widest font-bold text-amber-300">${escapeHtml(couple.gift.bankName)}</span>
-                      <svg class="w-6 h-6 text-white/60" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
-                    </div>
-                    <p class="font-mono text-xl font-bold tracking-wider">${escapeHtml(couple.gift.accountNumber)}</p>
-                    <div class="flex items-center justify-between pt-1">
-                      <p class="text-xs text-slate-300">a.n. ${escapeHtml(couple.gift.accountHolder)}</p>
-                      <button type="button" data-copy-text="${escapeHtml(couple.gift.accountNumber)}" class="px-3.5 py-1.5 rounded-full bg-white text-stone-900 text-[11px] font-bold shadow">
-                        Salin Rekening
-                      </button>
-                    </div>
-                  </div>
-                ` : ''}
-
-                ${couple.gift.secondNumber ? `
-                  <div class="anim-target stage-2 ${choreo.boxAnim} p-6 rounded-3xl seamless-elevated-card text-left space-y-3">
-                    <div class="flex items-center justify-between">
-                      <span class="text-xs uppercase tracking-widest font-bold" style="color: var(--accent);">${escapeHtml(couple.gift.secondBank)}</span>
-                    </div>
-                    <p class="font-mono text-xl font-bold tracking-wider" style="color: var(--text-primary);">${escapeHtml(couple.gift.secondNumber)}</p>
-                    <div class="flex items-center justify-between pt-1">
-                      <p class="text-xs" style="color: var(--text-secondary);">a.n. ${escapeHtml(couple.gift.secondHolder)}</p>
-                      <button type="button" data-copy-text="${escapeHtml(couple.gift.secondNumber)}" class="px-3.5 py-1.5 rounded-full text-white text-[11px] font-bold shadow" style="background: var(--accent);">
-                        Salin Rekening
-                      </button>
-                    </div>
-                  </div>
-                ` : ''}
-              </div>
-            </div>
-          </section>
-        `,
-
-        wishes: (bandClass) => `
-          <section id="sec-wishes" class="relative overflow-hidden px-6 py-14 ${bandClass}">
-            ${renderSectionBackgroundHtml(couple, 'wishes')}
-            ${renderSectionOrnamentsHtml(couple, 'wishes')}
-            <div class="relative z-10 space-y-7">
-              <div class="anim-target stage-0 ${choreo.titleAnim} text-center space-y-1.5">
-                <h2 class="font-heading text-3xl font-bold" style="color: var(--text-primary);">${escapeHtml(couple.sectionTitles.wishes)}</h2>
-                <p class="text-xs" style="color: var(--text-secondary);">${escapeHtml(couple.sectionTexts?.wishes?.subtitle || '')}</p>
-              </div>
-
-              <!-- Attendance Stats -->
-              <div class="anim-target stage-1 ${choreo.bodyAnim} grid grid-cols-3 gap-2 text-center">
-                <div class="p-3 rounded-2xl seamless-elevated-card">
-                  <span id="wish-count-hadir" class="font-heading text-2xl font-bold block" style="color: var(--accent);">${countHadir}</span>
-                  <span class="text-[10px] uppercase tracking-wider" style="color: var(--text-secondary);">Hadir</span>
+        gift: (bandClass) => {
+          const { choreo, styleAttr, scaleClassStr, totalAnimMs } = getSectionStyleAndClasses(couple, 'gift');
+          const copyBtnLabel = couple.sectionTexts?.gift?.copyBtnText || 'Salin Rekening';
+          return `
+            <section id="sec-gift" data-anim-total="${totalAnimMs}" style="${styleAttr}" class="relative overflow-hidden px-6 py-14 text-center ${bandClass} ${scaleClassStr}">
+              ${renderSectionBackgroundHtml(couple, 'gift')}
+              ${renderSectionOrnamentsHtml(couple, 'gift')}
+              <div class="relative z-10 space-y-7">
+                <div class="anim-target stage-0 ${choreo.titleAnim} space-y-1.5">
+                  <h2 class="font-heading text-3xl font-bold" style="color: var(--text-primary);">${escapeHtml(couple.sectionTitles.gift)}</h2>
+                  <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">${escapeHtml(couple.sectionTexts?.gift?.subtitle || '')}</p>
                 </div>
-                <div class="p-3 rounded-2xl seamless-elevated-card">
-                  <span id="wish-count-ragu" class="font-heading text-2xl font-bold block" style="color: var(--text-primary);">${countRagu}</span>
-                  <span class="text-[10px] uppercase tracking-wider" style="color: var(--text-secondary);">Masih Ragu</span>
-                </div>
-                <div class="p-3 rounded-2xl seamless-elevated-card">
-                  <span id="wish-count-tidak" class="font-heading text-2xl font-bold block" style="color: var(--text-secondary);">${countTidak}</span>
-                  <span class="text-[10px] uppercase tracking-wider" style="color: var(--text-secondary);">Berhalangan</span>
+
+                <div class="space-y-4">
+                  ${couple.gift.accountNumber ? `
+                    <div class="anim-target stage-1 ${choreo.boxAnim} p-6 rounded-3xl gift-metallic-card text-left space-y-3">
+                      <div class="flex items-center justify-between">
+                        <span class="text-xs uppercase tracking-widest font-bold text-amber-300">${escapeHtml(couple.gift.bankName)}</span>
+                        <svg class="w-6 h-6 text-white/60" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+                      </div>
+                      <p class="font-mono text-xl font-bold tracking-wider">${escapeHtml(couple.gift.accountNumber)}</p>
+                      <div class="flex items-center justify-between pt-1">
+                        <p class="text-xs text-slate-300">a.n. ${escapeHtml(couple.gift.accountHolder)}</p>
+                        <button type="button" data-copy-text="${escapeHtml(couple.gift.accountNumber)}" class="px-3.5 py-1.5 rounded-full bg-white text-stone-900 text-[11px] font-bold shadow">
+                          ${escapeHtml(copyBtnLabel)}
+                        </button>
+                      </div>
+                    </div>
+                  ` : ''}
+
+                  ${couple.gift.secondNumber ? `
+                    <div class="anim-target stage-2 ${choreo.boxAnim} p-6 rounded-3xl seamless-elevated-card text-left space-y-3">
+                      <div class="flex items-center justify-between">
+                        <span class="text-xs uppercase tracking-widest font-bold" style="color: var(--accent);">${escapeHtml(couple.gift.secondBank)}</span>
+                      </div>
+                      <p class="font-mono text-xl font-bold tracking-wider" style="color: var(--text-primary);">${escapeHtml(couple.gift.secondNumber)}</p>
+                      <div class="flex items-center justify-between pt-1">
+                        <p class="text-xs" style="color: var(--text-secondary);">a.n. ${escapeHtml(couple.gift.secondHolder)}</p>
+                        <button type="button" data-copy-text="${escapeHtml(couple.gift.secondNumber)}" class="px-3.5 py-1.5 rounded-full text-white text-[11px] font-bold shadow" style="background: var(--accent);">
+                          ${escapeHtml(copyBtnLabel)}
+                        </button>
+                      </div>
+                    </div>
+                  ` : ''}
                 </div>
               </div>
+            </section>
+          `;
+        },
 
-              <!-- Wish Submission Form (Shown ONLY for invited guests on personal link — NO warning box when hidden) -->
-              ${canPostWish ? `
-                <form id="guest-wish-form" class="anim-target stage-1 ${choreo.boxAnim} p-5 rounded-3xl seamless-elevated-card space-y-3">
-                  <div>
-                    <label class="block text-[11px] font-semibold mb-1" style="color: var(--text-secondary);">Nama Pengirim</label>
-                    <input id="wish-sender-name" type="text" required value="${escapeHtml(displayGuest)}" class="w-full px-3.5 py-2.5 rounded-xl text-xs border focus:outline-none" style="background: var(--bg-primary); color: var(--text-primary); border-color: var(--border-color);" />
-                  </div>
-                  <div>
-                    <label class="block text-[11px] font-semibold mb-1" style="color: var(--text-secondary);">Konfirmasi Kehadiran</label>
-                    <select id="wish-attendance" class="w-full px-3.5 py-2.5 rounded-xl text-xs border focus:outline-none" style="background: var(--bg-primary); color: var(--text-primary); border-color: var(--border-color);">
-                      <option value="Hadir">InsyaAllah Hadir</option>
-                      <option value="Masih Ragu">Masih Ragu</option>
-                      <option value="Berhalangan">Maaf, Berhalangan Hadir</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label class="block text-[11px] font-semibold mb-1" style="color: var(--text-secondary);">Ucapan &amp; Doa Restu</label>
-                    <textarea id="wish-message" rows="3" required placeholder="Tuliskan doa terbaik untuk kedua mempelai..." class="w-full px-3.5 py-2.5 rounded-xl text-xs border focus:outline-none" style="background: var(--bg-primary); color: var(--text-primary); border-color: var(--border-color);"></textarea>
-                  </div>
-                  <button type="submit" class="w-full py-3 rounded-full text-white text-xs uppercase tracking-widest font-bold shadow-md transition hover:opacity-95" style="background: var(--accent);">
-                    Kirim Ucapan &amp; Konfirmasi
-                  </button>
-                </form>
-              ` : ''}
+        wishes: (bandClass) => {
+          const { choreo, styleAttr, scaleClassStr, totalAnimMs } = getSectionStyleAndClasses(couple, 'wishes');
+          const wt = couple.sectionTexts?.wishes || {};
+          return `
+            <section id="sec-wishes" data-anim-total="${totalAnimMs}" style="${styleAttr}" class="relative overflow-hidden px-6 py-14 ${bandClass} ${scaleClassStr}">
+              ${renderSectionBackgroundHtml(couple, 'wishes')}
+              ${renderSectionOrnamentsHtml(couple, 'wishes')}
+              <div class="relative z-10 space-y-7">
+                <div class="anim-target stage-0 ${choreo.titleAnim} text-center space-y-1.5">
+                  <h2 class="font-heading text-3xl font-bold" style="color: var(--text-primary);">${escapeHtml(couple.sectionTitles.wishes)}</h2>
+                  <p class="text-xs" style="color: var(--text-secondary);">${escapeHtml(wt.subtitle || '')}</p>
+                </div>
 
-              <!-- Approved Wishes Feed -->
-              <div id="wishes-list-container" class="anim-target stage-2 ${choreo.bodyAnim} space-y-3 max-h-[420px] overflow-y-auto pr-1">
-                ${renderPublicWishesListHtml(couple)}
+                <!-- Attendance Stats -->
+                <div class="anim-target stage-1 ${choreo.bodyAnim} grid grid-cols-3 gap-2 text-center">
+                  <div class="p-3 rounded-2xl seamless-elevated-card">
+                    <span id="wish-count-hadir" class="font-heading text-2xl font-bold block" style="color: var(--accent);">${countHadir}</span>
+                    <span class="text-[10px] uppercase tracking-wider" style="color: var(--text-secondary);">Hadir</span>
+                  </div>
+                  <div class="p-3 rounded-2xl seamless-elevated-card">
+                    <span id="wish-count-ragu" class="font-heading text-2xl font-bold block" style="color: var(--text-primary);">${countRagu}</span>
+                    <span class="text-[10px] uppercase tracking-wider" style="color: var(--text-secondary);">Masih Ragu</span>
+                  </div>
+                  <div class="p-3 rounded-2xl seamless-elevated-card">
+                    <span id="wish-count-tidak" class="font-heading text-2xl font-bold block" style="color: var(--text-secondary);">${countTidak}</span>
+                    <span class="text-[10px] uppercase tracking-wider" style="color: var(--text-secondary);">Berhalangan</span>
+                  </div>
+                </div>
+
+                <!-- Wish Submission Form (Shown ONLY for invited guests on personal link) -->
+                ${canPostWish ? `
+                  <form id="guest-wish-form" class="anim-target stage-1 ${choreo.boxAnim} p-5 rounded-3xl seamless-elevated-card space-y-3">
+                    <div>
+                      <label class="block text-[11px] font-semibold mb-1" style="color: var(--text-secondary);">${escapeHtml(wt.nameLabel || 'Nama Pengirim')}</label>
+                      <input id="wish-sender-name" type="text" required value="${escapeHtml(displayGuest)}" class="w-full px-3.5 py-2.5 rounded-xl text-xs border focus:outline-none" style="background: var(--bg-primary); color: var(--text-primary); border-color: var(--border-color);" />
+                    </div>
+                    <div>
+                      <label class="block text-[11px] font-semibold mb-1" style="color: var(--text-secondary);">${escapeHtml(wt.attendanceLabel || 'Konfirmasi Kehadiran')}</label>
+                      <select id="wish-attendance" class="w-full px-3.5 py-2.5 rounded-xl text-xs border focus:outline-none" style="background: var(--bg-primary); color: var(--text-primary); border-color: var(--border-color);">
+                        <option value="Hadir">InsyaAllah Hadir</option>
+                        <option value="Masih Ragu">Masih Ragu</option>
+                        <option value="Berhalangan">Maaf, Berhalangan Hadir</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="block text-[11px] font-semibold mb-1" style="color: var(--text-secondary);">${escapeHtml(wt.messageLabel || 'Ucapan & Doa Restu')}</label>
+                      <textarea id="wish-message" rows="3" required placeholder="${escapeHtml(wt.messagePlaceholder || 'Tuliskan doa terbaik untuk kedua mempelai...')}" class="w-full px-3.5 py-2.5 rounded-xl text-xs border focus:outline-none" style="background: var(--bg-primary); color: var(--text-primary); border-color: var(--border-color);"></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-3 rounded-full text-white text-xs uppercase tracking-widest font-bold shadow-md transition hover:opacity-95" style="background: var(--accent);">
+                      ${escapeHtml(wt.submitBtnText || 'Kirim Ucapan & Konfirmasi')}
+                    </button>
+                  </form>
+                ` : ''}
+
+                <!-- Approved Wishes Feed -->
+                <div id="wishes-list-container" class="anim-target stage-2 ${choreo.bodyAnim} space-y-3 max-h-[420px] overflow-y-auto pr-1">
+                  ${renderPublicWishesListHtml(couple)}
+                </div>
               </div>
-            </div>
-          </section>
-        `
+            </section>
+          `;
+        }
       };
 
       const sectionsHtml = visibleKeys.map((secKey, idx) => {
@@ -3484,8 +3672,11 @@
         return sectionBuilders[secKey] ? sectionBuilders[secKey](bandClass) : '';
       });
 
+      const footerNote = couple.sectionTexts?.hero?.footerNote || '';
+      const heroStyleObj = getSectionStyleAndClasses(couple, 'hero');
       sectionsHtml.push(`
-        <footer class="py-12 px-6 text-center space-y-2 opacity-80">
+        <footer style="${heroStyleObj.styleAttr}" class="py-12 px-6 text-center space-y-2 opacity-85">
+          ${footerNote ? `<p class="text-xs max-w-xs mx-auto leading-relaxed mb-3" style="color: var(--text-secondary);">${escapeHtml(footerNote)}</p>` : ''}
           <p class="font-script text-3xl" style="color: var(--text-primary);">${escapeHtml(ordered.pairTitle)}</p>
           <p class="text-[11px]" style="color: var(--text-secondary);">${escapeHtml(couple.displayDate)}</p>
         </footer>
@@ -3544,18 +3735,21 @@
 
       const couple = APP_STATE.couples[APP_STATE.activeCoupleSlug];
       const theme = WEDDING_THEMES[couple?.themeId] || WEDDING_THEMES['glamour-grey'];
-      const choreo = couple?.choreography || theme.choreography;
-      const totalAnimDuration = (Number(choreo.delayMs) || 200) + (Number(choreo.durationMs) || 950);
+      const globalChoreo = couple?.choreography || theme.choreography;
+      const defaultTotal = (Number(globalChoreo.delayMs) || 200) + (Number(globalChoreo.durationMs) || 950);
 
       animObserver = new IntersectionObserver((entries) => {
         const now = performance.now();
         entries.forEach((entry) => {
           const el = entry.target;
+          const parentSec = el.closest('section[data-anim-total]');
+          const secTotal = parentSec ? Number(parentSec.dataset.animTotal) : defaultTotal;
+
           if (entry.isIntersecting) {
             if (!el.classList.contains('is-visible')) {
               el.classList.remove('anim-reset-instant');
               el.classList.add('is-visible');
-              el.dataset.animDoneAt = String(now + totalAnimDuration);
+              el.dataset.animDoneAt = String(now + (secTotal || defaultTotal));
             }
           } else {
             const doneAt = Number(el.dataset.animDoneAt || 0);
@@ -3696,6 +3890,209 @@
       }).join('');
     }
 
+    function renderSectionTextFieldsHtml(couple, secKey) {
+      const st = (couple.sectionTexts && couple.sectionTexts[secKey]) || {};
+      const tm = couple.turutMengundang || {};
+
+      if (secKey === 'hero') {
+        return `
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold text-stone-700 mb-1">Teks Atas Sampul (Eyebrow)</label>
+              <input id="ed-sec-hero-coverSub" type="text" value="${escapeHtml(couple.coverSubtitle || '')}" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs bg-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-stone-700 mb-1">Judul Tambahan Hero (Opsional)</label>
+              <input id="ed-title-hero" type="text" value="${escapeHtml(couple.sectionTitles.hero || '')}" placeholder="Kosongkan jika tidak perlu" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs bg-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-stone-700 mb-1">Label "Kepada Yth..." di Sampul</label>
+              <input id="ed-sec-hero-coverToLabel" type="text" value="${escapeHtml(st.coverToLabel || 'Kepada Yth. Bapak/Ibu/Saudara/i')}" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs bg-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-stone-700 mb-1">Teks Tombol Buka Undangan</label>
+              <input id="ed-sec-hero-openBtnText" type="text" value="${escapeHtml(st.openBtnText || 'Buka Undangan')}" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs bg-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-stone-700 mb-1">Label Hitung Mundur (Countdown)</label>
+              <input id="ed-sec-hero-countdownLabel" type="text" value="${escapeHtml(st.countdownLabel || 'Menuju Hari Bahagia')}" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs bg-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-stone-700 mb-1">Kalimat Penutup Footer Bawah</label>
+              <input id="ed-sec-hero-footerNote" type="text" value="${escapeHtml(st.footerNote || '')}" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs bg-white" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-[11px] font-bold text-stone-700 mb-1">Kutipan Ayat / Doa Pernikahan</label>
+              <textarea id="ed-sec-hero-quote" rows="2" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs bg-white">${escapeHtml(st.quote || '')}</textarea>
+            </div>
+          </div>
+        `;
+      }
+
+      if (secKey === 'couple') {
+        return `
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div class="sm:col-span-2">
+              <label class="block text-[11px] font-bold text-stone-700 mb-1">Judul Section Mempelai</label>
+              <input id="ed-title-couple" type="text" value="${escapeHtml(couple.sectionTitles.couple || '')}" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs font-bold bg-white" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-[11px] font-bold text-stone-700 mb-1">Teks Salam &amp; Pengantar</label>
+              <textarea id="ed-sec-couple-opening" rows="2" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs bg-white">${escapeHtml(st.opening || '')}</textarea>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-stone-700 mb-1">Label Peran Pria</label>
+              <input id="ed-sec-couple-groomRole" type="text" value="${escapeHtml(st.groomRole || 'Mempelai Pria')}" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs bg-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-stone-700 mb-1">Label Peran Wanita</label>
+              <input id="ed-sec-couple-brideRole" type="text" value="${escapeHtml(st.brideRole || 'Mempelai Wanita')}" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs bg-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-stone-700 mb-1">Simbol Penghubung Nama</label>
+              <input id="ed-sec-couple-ampersand" type="text" value="${escapeHtml(st.ampersand || '&')}" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs bg-white" />
+            </div>
+          </div>
+        `;
+      }
+
+      if (secKey === 'story') {
+        return `
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold text-stone-700 mb-1">Judul Section Kisah Cinta</label>
+              <input id="ed-title-story" type="text" value="${escapeHtml(couple.sectionTitles.story || '')}" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs font-bold bg-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-stone-700 mb-1">Subjudul / Pengantar</label>
+              <input id="ed-sec-story-subtitle" type="text" value="${escapeHtml(st.subtitle || '')}" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs bg-white" />
+            </div>
+          </div>
+        `;
+      }
+
+      if (secKey === 'event') {
+        return `
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold text-stone-700 mb-1">Judul Section Acara</label>
+              <input id="ed-title-event" type="text" value="${escapeHtml(couple.sectionTitles.event || '')}" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs font-bold bg-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-stone-700 mb-1">Teks Tombol Lokasi Peta</label>
+              <input id="ed-sec-event-mapBtnText" type="text" value="${escapeHtml(st.mapBtnText || 'Buka Google Maps')}" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs bg-white" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-[11px] font-bold text-stone-700 mb-1">Subjudul / Pengantar Acara</label>
+              <textarea id="ed-sec-event-subtitle" rows="2" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs bg-white">${escapeHtml(st.subtitle || '')}</textarea>
+            </div>
+          </div>
+        `;
+      }
+
+      if (secKey === 'gallery') {
+        return `
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold text-stone-700 mb-1">Judul Section Galeri</label>
+              <input id="ed-title-gallery" type="text" value="${escapeHtml(couple.sectionTitles.gallery || '')}" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs font-bold bg-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-stone-700 mb-1">Subjudul / Pengantar Galeri</label>
+              <input id="ed-sec-gallery-subtitle" type="text" value="${escapeHtml(st.subtitle || '')}" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs bg-white" />
+            </div>
+          </div>
+        `;
+      }
+
+      if (secKey === 'turut') {
+        return `
+          <div class="space-y-3">
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-bold text-stone-700 mb-1">Judul Section Turut Mengundang</label>
+                <input id="ed-title-turut" type="text" value="${escapeHtml(couple.sectionTitles.turut || 'Turut Mengundang')}" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs font-bold bg-white" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-stone-700 mb-1">Subjudul Turut Mengundang</label>
+                <input id="ed-sec-turut-subtitle" type="text" value="${escapeHtml(st.subtitle || '')}" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs bg-white" />
+              </div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-3">
+              <div class="space-y-1.5">
+                <label class="block text-[11px] font-bold text-stone-700">Label Pihak Pria</label>
+                <input id="ed-turut-groom-label" type="text" value="${escapeHtml(tm.groomLabel || 'Pihak Mempelai Laki-Laki')}" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs font-semibold bg-white" />
+                <label class="block text-[10px] text-stone-500">Daftar Nama Pihak Pria (1 baris = 1 nama)</label>
+                <textarea id="ed-turut-groom-names" rows="4" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs bg-white">${escapeHtml((tm.groomNames || []).join('\n'))}</textarea>
+              </div>
+              <div class="space-y-1.5">
+                <label class="block text-[11px] font-bold text-stone-700">Label Pihak Wanita</label>
+                <input id="ed-turut-bride-label" type="text" value="${escapeHtml(tm.brideLabel || 'Pihak Mempelai Wanita')}" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs font-semibold bg-white" />
+                <label class="block text-[10px] text-stone-500">Daftar Nama Pihak Wanita (1 baris = 1 nama)</label>
+                <textarea id="ed-turut-bride-names" rows="4" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs bg-white">${escapeHtml((tm.brideNames || []).join('\n'))}</textarea>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (secKey === 'gift') {
+        return `
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold text-stone-700 mb-1">Judul Section Tanda Kasih</label>
+              <input id="ed-title-gift" type="text" value="${escapeHtml(couple.sectionTitles.gift || '')}" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs font-bold bg-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-stone-700 mb-1">Teks Tombol Salin Rekening</label>
+              <input id="ed-sec-gift-copyBtnText" type="text" value="${escapeHtml(st.copyBtnText || 'Salin Rekening')}" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs bg-white" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-[11px] font-bold text-stone-700 mb-1">Teks Pengantar Tanda Kasih</label>
+              <textarea id="ed-sec-gift-subtitle" rows="2" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs bg-white">${escapeHtml(st.subtitle || '')}</textarea>
+            </div>
+          </div>
+        `;
+      }
+
+      if (secKey === 'wishes') {
+        return `
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold text-stone-700 mb-1">Judul Section Ucapan &amp; RSVP</label>
+              <input id="ed-title-wishes" type="text" value="${escapeHtml(couple.sectionTitles.wishes || '')}" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs font-bold bg-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-stone-700 mb-1">Subjudul Ucapan &amp; RSVP</label>
+              <input id="ed-sec-wishes-subtitle" type="text" value="${escapeHtml(st.subtitle || '')}" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs bg-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-stone-700 mb-1">Label Kolom Nama Pengirim</label>
+              <input id="ed-sec-wishes-nameLabel" type="text" value="${escapeHtml(st.nameLabel || 'Nama Pengirim')}" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs bg-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-stone-700 mb-1">Label Kolom Kehadiran</label>
+              <input id="ed-sec-wishes-attendanceLabel" type="text" value="${escapeHtml(st.attendanceLabel || 'Konfirmasi Kehadiran')}" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs bg-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-stone-700 mb-1">Label Kolom Pesan Ucapan</label>
+              <input id="ed-sec-wishes-messageLabel" type="text" value="${escapeHtml(st.messageLabel || 'Ucapan & Doa Restu')}" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs bg-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-stone-700 mb-1">Teks Tombol Kirim Ucapan</label>
+              <input id="ed-sec-wishes-submitBtnText" type="text" value="${escapeHtml(st.submitBtnText || 'Kirim Ucapan & Konfirmasi')}" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs bg-white" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-[11px] font-bold text-stone-700 mb-1">Teks Placeholder Kotak Ucapan</label>
+              <input id="ed-sec-wishes-messagePlaceholder" type="text" value="${escapeHtml(st.messagePlaceholder || 'Tuliskan doa terbaik untuk kedua mempelai...')}" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs bg-white" />
+            </div>
+          </div>
+        `;
+      }
+
+      return '';
+    }
+
     function renderCoupleEditor() {
       const couple = APP_STATE.couples[APP_STATE.editingCoupleSlug] || Object.values(APP_STATE.couples)[0];
       if (!couple) return;
@@ -3717,7 +4114,7 @@
       const panel = document.getElementById('editor-panel-body');
       if (!panel) return;
 
-      // TAB 1: TEMA, WARNA & ANIMASI
+      // TAB 1: TEMA, WARNA & ANIMASI GLOBAL
       if (tab === 'theme-anim') {
         const effColors = getEffectiveCoupleColors(couple);
         const effFonts = getEffectiveCoupleFonts(couple);
@@ -3728,8 +4125,8 @@
         panel.innerHTML = `
           <div class="space-y-6">
             <div>
-              <h3 class="font-heading text-2xl font-bold text-stone-900">1. Tema Desain, Bentuk Siluet, Warna &amp; Animasi</h3>
-              <p class="text-xs text-stone-500">Pilih preset tema atau racik warna, font, dan animasi masuk elemen secara bebas.</p>
+              <h3 class="font-heading text-2xl font-bold text-stone-900">1. Tema Desain, Bentuk Siluet, Warna &amp; Animasi Global</h3>
+              <p class="text-xs text-stone-500">Pilih preset tema atau racik warna, font global, dan animasi bawaan (pengaturan per-section dapat diatur di Tab 6).</p>
             </div>
 
             <div class="grid sm:grid-cols-2 gap-3">
@@ -3782,19 +4179,19 @@
 
             <div class="grid sm:grid-cols-3 gap-3">
               <div>
-                <label class="block text-xs font-bold text-stone-700 mb-1">Font Nama Mempelai (Script)</label>
+                <label class="block text-xs font-bold text-stone-700 mb-1">Font Nama Mempelai (Script Global)</label>
                 <select id="ed-font-script" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs">
                   ${FONT_CATALOG.script.map((f) => `<option value="${escapeHtml(f.value)}" ${effFonts.script === f.value ? 'selected' : ''}>${escapeHtml(f.label)}</option>`).join('')}
                 </select>
               </div>
               <div>
-                <label class="block text-xs font-bold text-stone-700 mb-1">Font Judul Section (Heading)</label>
+                <label class="block text-xs font-bold text-stone-700 mb-1">Font Judul Section (Heading Global)</label>
                 <select id="ed-font-heading" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs">
                   ${FONT_CATALOG.heading.map((f) => `<option value="${escapeHtml(f.value)}" ${effFonts.heading === f.value ? 'selected' : ''}>${escapeHtml(f.label)}</option>`).join('')}
                 </select>
               </div>
               <div>
-                <label class="block text-xs font-bold text-stone-700 mb-1">Font Teks Paragraf (Body)</label>
+                <label class="block text-xs font-bold text-stone-700 mb-1">Font Teks Paragraf (Body Global)</label>
                 <select id="ed-font-body" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs">
                   ${FONT_CATALOG.body.map((f) => `<option value="${escapeHtml(f.value)}" ${effFonts.body === f.value ? 'selected' : ''}>${escapeHtml(f.label)}</option>`).join('')}
                 </select>
@@ -3802,7 +4199,7 @@
             </div>
 
             <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-3">
-              <h4 class="font-heading text-lg font-bold text-stone-900">Koreografi Animasi Scroll (Re-Trigger Cooldown 3 Detik)</h4>
+              <h4 class="font-heading text-lg font-bold text-stone-900">Koreografi Animasi Scroll Global (Re-Trigger Cooldown 3 Detik)</h4>
               <div class="grid sm:grid-cols-2 gap-3">
                 <div>
                   <label class="block text-xs font-bold text-stone-700 mb-1">Animasi Kotak / Kartu</label>
@@ -3885,7 +4282,6 @@
             </div>
 
             <div class="grid md:grid-cols-2 gap-4">
-              <!-- Groom -->
               <div class="p-4 rounded-2xl border border-stone-200 bg-stone-50/70 space-y-2.5">
                 <h4 class="font-heading text-lg font-bold text-stone-900">Mempelai Pria</h4>
                 <input id="ed-groom-short" type="text" value="${escapeHtml(couple.groom.short)}" placeholder="Nama Panggilan" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs font-bold bg-white" />
@@ -3901,7 +4297,6 @@
                 </div>
               </div>
 
-              <!-- Bride -->
               <div class="p-4 rounded-2xl border border-stone-200 bg-stone-50/70 space-y-2.5">
                 <h4 class="font-heading text-lg font-bold text-stone-900">Mempelai Wanita</h4>
                 <input id="ed-bride-short" type="text" value="${escapeHtml(couple.bride.short)}" placeholder="Nama Panggilan" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs font-bold bg-white" />
@@ -4065,9 +4460,10 @@
         return;
       }
 
-      // TAB 6: SECTION, TURUT MENGUNDANG & URUTAN LETAK
+      // TAB 6: KUSTOMISASI LENGKAP SETIAP SECTION (JUDUL, ISI TEKS, FONT, ANIMASI, ORNAMEN & URUTAN)
       if (tab === 'sections-ornaments') {
         const currentOrder = normalizeSectionOrder(couple.sectionOrder);
+        const secFilter = APP_STATE.activeSectionFilter || 'all';
         const secLabels = {
           hero: 'Sampul & Countdown (Hero)',
           couple: 'Biodata Mempelai',
@@ -4078,112 +4474,182 @@
           gift: 'Tanda Kasih / Amplop Digital',
           wishes: 'RSVP & Ucapan Tamu'
         };
-        const tm = couple.turutMengundang || {};
 
         panel.innerHTML = `
           <div class="space-y-6">
-            <div>
-              <h3 class="font-heading text-2xl font-bold text-stone-900">6. Turut Mengundang, Urutan Section &amp; Ornamen</h3>
-              <p class="text-xs text-stone-500">Geser urutan letak bagian undangan ke atas/bawah, aktif/nonaktifkan section, dan isi daftar Turut Mengundang.</p>
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <h3 class="font-heading text-2xl font-bold text-stone-900">6. Kustomisasi Teks, Font, Animasi &amp; Urutan Setiap Section</h3>
+                <p class="text-xs text-stone-500">Atur seluruh judul, teks isi, jenis font khusus, animasi masuk, ornamen, foto latar, maupun urutan letak tiap bagian undangan.</p>
+              </div>
+              <button type="button" id="btn-reset-section-order" class="px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-xs text-stone-800 font-semibold">Reset Urutan Bawaan</button>
             </div>
 
-            <!-- Turut Mengundang Editor -->
-            <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-4">
-              <div class="flex items-center justify-between">
-                <h4 class="font-heading text-xl font-bold text-amber-950">Daftar Keluarga Turut Mengundang</h4>
-                <label class="flex items-center gap-2 text-xs font-bold text-amber-900 cursor-pointer">
-                  <input id="ed-vis-turut" type="checkbox" ${couple.sectionsVisible.turut !== false ? 'checked' : ''} class="accent-amber-700" />
-                  <span>Tampilkan Section Turut Mengundang</span>
-                </label>
-              </div>
-
-              <div class="grid sm:grid-cols-2 gap-3">
-                <div>
-                  <label class="block text-xs font-bold text-stone-700 mb-1">Judul Section Turut Mengundang</label>
-                  <input id="ed-title-turut" type="text" value="${escapeHtml(couple.sectionTitles.turut || 'Turut Mengundang')}" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs font-bold bg-white" />
-                </div>
-                <div>
-                  <label class="block text-xs font-bold text-stone-700 mb-1">Subjudul Turut Mengundang</label>
-                  <input id="ed-sub-turut" type="text" value="${escapeHtml(couple.sectionTexts?.turut?.subtitle || '')}" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs bg-white" />
-                </div>
-              </div>
-
-              <div class="grid md:grid-cols-2 gap-4">
-                <div class="space-y-2">
-                  <label class="block text-xs font-bold text-stone-700">Label Pihak Pria</label>
-                  <input id="ed-turut-groom-label" type="text" value="${escapeHtml(tm.groomLabel || 'Pihak Mempelai Laki-Laki')}" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs font-semibold bg-white" />
-                  <label class="block text-[11px] text-stone-500">Daftar Nama Pihak Pria (1 baris = 1 nama/keluarga)</label>
-                  <textarea id="ed-turut-groom-names" rows="4" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs bg-white">${escapeHtml((tm.groomNames || []).join('\n'))}</textarea>
-                </div>
-                <div class="space-y-2">
-                  <label class="block text-xs font-bold text-stone-700">Label Pihak Wanita</label>
-                  <input id="ed-turut-bride-label" type="text" value="${escapeHtml(tm.brideLabel || 'Pihak Mempelai Wanita')}" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs font-semibold bg-white" />
-                  <label class="block text-[11px] text-stone-500">Daftar Nama Pihak Wanita (1 baris = 1 nama/keluarga)</label>
-                  <textarea id="ed-turut-bride-names" rows="4" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs bg-white">${escapeHtml((tm.brideNames || []).join('\n'))}</textarea>
-                </div>
-              </div>
+            <!-- Filter Pill Bar per Section (Hides via CSS class so all inputs stay in DOM) -->
+            <div class="flex flex-wrap items-center gap-1.5 p-3 rounded-2xl bg-stone-50 border border-stone-200">
+              <button type="button" data-sec-filter="all" class="px-3 py-1.5 rounded-full text-xs font-semibold transition ${secFilter === 'all' ? 'bg-stone-900 text-white' : 'bg-white text-stone-700 border border-stone-200'}">
+                Semua Section (8)
+              </button>
+              ${currentOrder.map((secKey, idx) => `
+                <button type="button" data-sec-filter="${secKey}" class="px-3 py-1.5 rounded-full text-xs font-semibold transition ${secFilter === secKey ? 'bg-amber-700 text-white' : 'bg-white text-stone-700 border border-stone-200'}">
+                  ${idx + 1}. ${escapeHtml(secLabels[secKey].split(' (')[0])}
+                </button>
+              `).join('')}
             </div>
 
-            <!-- Section Order & Visibility & Ornaments -->
-            <div class="space-y-3">
-              <div class="flex items-center justify-between">
-                <h4 class="font-heading text-xl font-bold text-stone-900">Atur Urutan Letak, Judul &amp; Ornamen Setiap Section</h4>
-                <button type="button" id="btn-reset-section-order" class="text-xs text-amber-700 font-semibold hover:underline">Reset Urutan Bawaan</button>
-              </div>
+            <div class="space-y-5">
+              ${currentOrder.map((secKey, idx) => {
+                const isVis = couple.sectionsVisible[secKey] !== false;
+                const typo = (couple.sectionTypography && couple.sectionTypography[secKey]) || { titleFont: 'inherit', bodyFont: 'inherit', scriptFont: 'inherit', titleScale: 'normal', bodyScale: 'normal' };
+                const anim = (couple.sectionAnimations && couple.sectionAnimations[secKey]) || { mode: 'global', boxAnim: 'anim-in-fade-up', titleAnim: 'anim-in-blur-clear', bodyAnim: 'anim-in-fade-up', mediaAnim: 'anim-in-scale-up', delayMs: 200, durationMs: 950 };
+                const orn = (couple.sectionOrnaments && couple.sectionOrnaments[secKey]) || { motif: 'none', position: 'corners', anim: 'sway' };
+                const bg = (couple.sectionBackgrounds && couple.sectionBackgrounds[secKey]) || { image: '', fadeStyle: 'white-shadow' };
+                const isHiddenByFilter = secFilter !== 'all' && secFilter !== secKey;
 
-              <div class="space-y-2.5">
-                ${currentOrder.map((secKey, idx) => {
-                  const isVis = couple.sectionsVisible[secKey] !== false;
-                  const orn = (couple.sectionOrnaments && couple.sectionOrnaments[secKey]) || { motif: 'none', position: 'corners', anim: 'sway' };
-                  const bg = (couple.sectionBackgrounds && couple.sectionBackgrounds[secKey]) || { image: '', fadeStyle: 'white-shadow' };
-                  return `
-                    <div class="p-4 rounded-2xl border border-stone-200 bg-stone-50 space-y-3">
-                      <div class="flex flex-wrap items-center justify-between gap-2">
-                        <div class="flex items-center gap-2.5">
-                          <span class="w-6 h-6 rounded-full bg-stone-900 text-white text-[11px] font-bold flex items-center justify-center">${idx + 1}</span>
-                          <strong class="text-xs font-bold text-stone-900">${escapeHtml(secLabels[secKey] || secKey)}</strong>
-                          ${secKey !== 'turut' ? `
-                            <label class="flex items-center gap-1.5 text-xs font-semibold text-stone-700 cursor-pointer ml-2">
-                              <input type="checkbox" id="ed-vis-${secKey}" ${isVis ? 'checked' : ''} class="accent-amber-700" />
-                              <span>Tampil</span>
-                            </label>
-                          ` : ''}
+                return `
+                  <div data-sec-card="${secKey}" class="${isHiddenByFilter ? 'hidden' : ''} p-5 rounded-3xl border border-stone-200 bg-stone-50/70 space-y-4">
+                    <!-- Section Card Header: Order, Name, Visibility, Move Up/Down -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-stone-200">
+                      <div class="flex items-center gap-2.5">
+                        <span class="w-7 h-7 rounded-full bg-stone-900 text-white text-xs font-bold flex items-center justify-center">${idx + 1}</span>
+                        <div>
+                          <h4 class="font-heading text-xl font-bold text-stone-900 leading-none">${escapeHtml(secLabels[secKey] || secKey)}</h4>
+                          <span class="text-[10px] font-mono text-stone-400">#sec-${secKey}</span>
                         </div>
-
-                        <div class="flex items-center gap-1.5">
-                          <button type="button" data-move-sec="${secKey}" data-move-dir="up" ${idx === 0 ? 'disabled' : ''} class="px-2.5 py-1 rounded-lg bg-white border border-stone-300 text-xs font-bold disabled:opacity-30">↑ Naik</button>
-                          <button type="button" data-move-sec="${secKey}" data-move-dir="down" ${idx === currentOrder.length - 1 ? 'disabled' : ''} class="px-2.5 py-1 rounded-lg bg-white border border-stone-300 text-xs font-bold disabled:opacity-30">↓ Turun</button>
-                        </div>
+                        <label class="flex items-center gap-1.5 text-xs font-bold text-stone-800 cursor-pointer ml-3 px-2.5 py-1 rounded-full bg-white border border-stone-200">
+                          <input type="checkbox" id="ed-vis-${secKey}" ${isVis ? 'checked' : ''} class="accent-amber-700" />
+                          <span>Tampilkan</span>
+                        </label>
                       </div>
 
-                      <div class="grid sm:grid-cols-4 gap-2">
-                        ${secKey !== 'hero' && secKey !== 'turut' ? `
-                          <input id="ed-title-${secKey}" type="text" value="${escapeHtml(couple.sectionTitles[secKey] || '')}" placeholder="Judul Section" class="px-3 py-1.5 rounded-xl border border-stone-300 text-xs font-semibold bg-white" />
-                        ` : `<div class="px-3 py-1.5 text-[11px] text-stone-400 italic">Judul diatur di atas</div>`}
+                      <div class="flex items-center gap-1.5">
+                        <button type="button" data-move-sec="${secKey}" data-move-dir="up" ${idx === 0 ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl bg-white border border-stone-300 text-xs font-bold hover:bg-stone-100 disabled:opacity-30">↑ Naik</button>
+                        <button type="button" data-move-sec="${secKey}" data-move-dir="down" ${idx === currentOrder.length - 1 ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl bg-white border border-stone-300 text-xs font-bold hover:bg-stone-100 disabled:opacity-30">↓ Turun</button>
+                      </div>
+                    </div>
 
-                        <select id="ed-orn-motif-${secKey}" class="px-2.5 py-1.5 rounded-xl border border-stone-300 text-xs bg-white">
-                          ${Object.entries(ORNAMENT_MOTIFS).map(([mKey, mObj]) => `<option value="${mKey}" ${orn.motif === mKey ? 'selected' : ''}>Ornamen: ${escapeHtml(mObj.label)}</option>`).join('')}
-                        </select>
+                    <!-- A. Pengaturan Semua Teks (Judul & Isi Section) -->
+                    <div class="p-4 rounded-2xl bg-white border border-stone-200 space-y-2.5">
+                      <p class="text-[11px] uppercase tracking-wider font-bold text-amber-800">A. Konten Teks (Judul &amp; Isi Section)</p>
+                      ${renderSectionTextFieldsHtml(couple, secKey)}
+                    </div>
 
-                        <select id="ed-orn-pos-${secKey}" class="px-2.5 py-1.5 rounded-xl border border-stone-300 text-xs bg-white">
-                          <option value="corners" ${orn.position === 'corners' ? 'selected' : ''}>Posisi: 4 Sudut</option>
-                          <option value="top-corners" ${orn.position === 'top-corners' ? 'selected' : ''}>Posisi: Sudut Atas</option>
-                          <option value="bottom-corners" ${orn.position === 'bottom-corners' ? 'selected' : ''}>Posisi: Sudut Bawah</option>
-                          <option value="sides" ${orn.position === 'sides' ? 'selected' : ''}>Posisi: Kiri &amp; Kanan</option>
-                        </select>
-
-                        <div class="flex gap-1.5">
-                          <input id="ed-bg-img-${secKey}" type="text" value="${escapeHtml(bg.image || '')}" placeholder="URL Foto Latar" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-xl border border-stone-300 text-[11px] bg-white" />
-                          <label class="cursor-pointer px-2.5 py-1.5 rounded-xl bg-stone-800 text-white text-[10px] font-semibold whitespace-nowrap">
-                            Foto
-                            <input type="file" accept="image/*" data-upload-target="ed-bg-img-${secKey}" class="hidden" />
-                          </label>
+                    <!-- B. Pengaturan Font Khusus Section -->
+                    <div class="p-4 rounded-2xl bg-white border border-stone-200 space-y-2.5">
+                      <p class="text-[11px] uppercase tracking-wider font-bold text-stone-800">B. Tipografi / Font Khusus Section Ini</p>
+                      <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+                        <div>
+                          <label class="block text-[10px] font-bold text-stone-600 mb-1">Font Judul (Heading)</label>
+                          <select id="ed-typo-title-${secKey}" class="w-full px-2.5 py-1.5 rounded-xl border border-stone-300 text-xs bg-stone-50">
+                            ${ALL_FONT_OPTIONS.map((f) => `<option value="${escapeHtml(f.value)}" ${typo.titleFont === f.value ? 'selected' : ''}>${escapeHtml(f.label)}</option>`).join('')}
+                          </select>
+                        </div>
+                        <div>
+                          <label class="block text-[10px] font-bold text-stone-600 mb-1">Font Teks Isi (Body)</label>
+                          <select id="ed-typo-body-${secKey}" class="w-full px-2.5 py-1.5 rounded-xl border border-stone-300 text-xs bg-stone-50">
+                            ${ALL_FONT_OPTIONS.map((f) => `<option value="${escapeHtml(f.value)}" ${typo.bodyFont === f.value ? 'selected' : ''}>${escapeHtml(f.label)}</option>`).join('')}
+                          </select>
+                        </div>
+                        <div>
+                          <label class="block text-[10px] font-bold text-stone-600 mb-1">Font Kaligrafi (Script)</label>
+                          <select id="ed-typo-script-${secKey}" class="w-full px-2.5 py-1.5 rounded-xl border border-stone-300 text-xs bg-stone-50">
+                            ${ALL_FONT_OPTIONS.map((f) => `<option value="${escapeHtml(f.value)}" ${typo.scriptFont === f.value ? 'selected' : ''}>${escapeHtml(f.label)}</option>`).join('')}
+                          </select>
+                        </div>
+                        <div>
+                          <label class="block text-[10px] font-bold text-stone-600 mb-1">Ukuran Judul</label>
+                          <select id="ed-typo-tscale-${secKey}" class="w-full px-2.5 py-1.5 rounded-xl border border-stone-300 text-xs bg-stone-50">
+                            <option value="sm" ${typo.titleScale === 'sm' ? 'selected' : ''}>Kecil (Compact)</option>
+                            <option value="normal" ${!typo.titleScale || typo.titleScale === 'normal' ? 'selected' : ''}>Normal (Default)</option>
+                            <option value="lg" ${typo.titleScale === 'lg' ? 'selected' : ''}>Besar (Editorial)</option>
+                          </select>
+                        </div>
+                        <div>
+                          <label class="block text-[10px] font-bold text-stone-600 mb-1">Ukuran Teks Isi</label>
+                          <select id="ed-typo-bscale-${secKey}" class="w-full px-2.5 py-1.5 rounded-xl border border-stone-300 text-xs bg-stone-50">
+                            <option value="sm" ${typo.bodyScale === 'sm' ? 'selected' : ''}>Kecil</option>
+                            <option value="normal" ${!typo.bodyScale || typo.bodyScale === 'normal' ? 'selected' : ''}>Normal (Default)</option>
+                            <option value="lg" ${typo.bodyScale === 'lg' ? 'selected' : ''}>Besar</option>
+                          </select>
                         </div>
                       </div>
                     </div>
-                  `;
-                }).join('')}
-              </div>
+
+                    <!-- C. Pengaturan Animasi Masuk Section -->
+                    <div class="p-4 rounded-2xl bg-white border border-stone-200 space-y-2.5">
+                      <div class="flex flex-wrap items-center justify-between gap-2">
+                        <p class="text-[11px] uppercase tracking-wider font-bold text-emerald-800">C. Animasi Masuk Section</p>
+                        <div class="flex items-center gap-2">
+                          <select id="ed-sec-anim-mode-${secKey}" data-toggle-anim-mode="${secKey}" class="px-3 py-1 rounded-xl border border-stone-300 text-xs font-semibold bg-stone-50">
+                            <option value="global" ${anim.mode !== 'custom' ? 'selected' : ''}>Ikuti Animasi Global Tema</option>
+                            <option value="custom" ${anim.mode === 'custom' ? 'selected' : ''}>Kustom Animasi Section Ini</option>
+                          </select>
+                          <button type="button" data-copy-anim-all="${secKey}" class="px-2.5 py-1 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-[11px] font-semibold border border-emerald-200">
+                            Terapkan ke Semua
+                          </button>
+                        </div>
+                      </div>
+
+                      <div id="ed-sec-anim-fields-${secKey}" class="${anim.mode === 'custom' ? '' : 'opacity-65'} grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5 pt-1">
+                        <div>
+                          <label class="block text-[10px] font-bold text-stone-600 mb-1">Animasi Judul</label>
+                          <select id="ed-sec-anim-title-${secKey}" class="w-full px-2.5 py-1.5 rounded-xl border border-stone-300 text-xs bg-stone-50">
+                            ${ENTRANCE_ANIMATIONS.map((a) => `<option value="${a.id}" ${anim.titleAnim === a.id ? 'selected' : ''}>${escapeHtml(a.label)}</option>`).join('')}
+                          </select>
+                        </div>
+                        <div>
+                          <label class="block text-[10px] font-bold text-stone-600 mb-1">Animasi Kotak / Kartu</label>
+                          <select id="ed-sec-anim-box-${secKey}" class="w-full px-2.5 py-1.5 rounded-xl border border-stone-300 text-xs bg-stone-50">
+                            ${ENTRANCE_ANIMATIONS.map((a) => `<option value="${a.id}" ${anim.boxAnim === a.id ? 'selected' : ''}>${escapeHtml(a.label)}</option>`).join('')}
+                          </select>
+                        </div>
+                        <div>
+                          <label class="block text-[10px] font-bold text-stone-600 mb-1">Animasi Teks Isi</label>
+                          <select id="ed-sec-anim-body-${secKey}" class="w-full px-2.5 py-1.5 rounded-xl border border-stone-300 text-xs bg-stone-50">
+                            ${ENTRANCE_ANIMATIONS.map((a) => `<option value="${a.id}" ${anim.bodyAnim === a.id ? 'selected' : ''}>${escapeHtml(a.label)}</option>`).join('')}
+                          </select>
+                        </div>
+                        <div>
+                          <label class="block text-[10px] font-bold text-stone-600 mb-1">Animasi Foto / Media</label>
+                          <select id="ed-sec-anim-media-${secKey}" class="w-full px-2.5 py-1.5 rounded-xl border border-stone-300 text-xs bg-stone-50">
+                            ${ENTRANCE_ANIMATIONS.map((a) => `<option value="${a.id}" ${anim.mediaAnim === a.id ? 'selected' : ''}>${escapeHtml(a.label)}</option>`).join('')}
+                          </select>
+                        </div>
+                        <div>
+                          <label class="block text-[10px] font-bold text-stone-600 mb-1">Jeda / Delay (ms)</label>
+                          <input id="ed-sec-anim-delay-${secKey}" type="number" min="0" max="1500" step="50" value="${anim.delayMs ?? 200}" class="w-full px-2.5 py-1.5 rounded-xl border border-stone-300 text-xs bg-stone-50" />
+                        </div>
+                        <div>
+                          <label class="block text-[10px] font-bold text-stone-600 mb-1">Durasi Animasi (ms)</label>
+                          <input id="ed-sec-anim-duration-${secKey}" type="number" min="300" max="2500" step="50" value="${anim.durationMs ?? 950}" class="w-full px-2.5 py-1.5 rounded-xl border border-stone-300 text-xs bg-stone-50" />
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- D. Ornamen Sudut & Foto Latar Section -->
+                    <div class="grid sm:grid-cols-3 gap-2">
+                      <select id="ed-orn-motif-${secKey}" class="px-2.5 py-1.5 rounded-xl border border-stone-300 text-xs bg-white">
+                        ${Object.entries(ORNAMENT_MOTIFS).map(([mKey, mObj]) => `<option value="${mKey}" ${orn.motif === mKey ? 'selected' : ''}>Ornamen: ${escapeHtml(mObj.label)}</option>`).join('')}
+                      </select>
+
+                      <select id="ed-orn-pos-${secKey}" class="px-2.5 py-1.5 rounded-xl border border-stone-300 text-xs bg-white">
+                        <option value="corners" ${orn.position === 'corners' ? 'selected' : ''}>Posisi Ornamen: 4 Sudut</option>
+                        <option value="top-corners" ${orn.position === 'top-corners' ? 'selected' : ''}>Posisi Ornamen: Sudut Atas</option>
+                        <option value="bottom-corners" ${orn.position === 'bottom-corners' ? 'selected' : ''}>Posisi Ornamen: Sudut Bawah</option>
+                        <option value="sides" ${orn.position === 'sides' ? 'selected' : ''}>Posisi Ornamen: Kiri &amp; Kanan</option>
+                      </select>
+
+                      <div class="flex gap-1.5">
+                        <input id="ed-bg-img-${secKey}" type="text" value="${escapeHtml(bg.image || '')}" placeholder="URL Foto Latar Section" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-xl border border-stone-300 text-[11px] bg-white" />
+                        <label class="cursor-pointer px-2.5 py-1.5 rounded-xl bg-stone-800 text-white text-[10px] font-semibold whitespace-nowrap">
+                          Foto Latar
+                          <input type="file" accept="image/*" data-upload-target="ed-bg-img-${secKey}" class="hidden" />
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
             </div>
           </div>
         `;
@@ -4396,37 +4862,115 @@
       }
 
       if (tab === 'sections-ornaments') {
-        const visTurut = document.getElementById('ed-vis-turut');
-        if (visTurut) {
-          couple.sectionsVisible.turut = visTurut.checked;
-          couple.sectionTitles.turut = document.getElementById('ed-title-turut')?.value || 'Turut Mengundang';
+        const checkHeroVis = document.getElementById('ed-vis-hero');
+        if (checkHeroVis) {
+          // 1. Hero texts
+          const coverSubInp = document.getElementById('ed-sec-hero-coverSub');
+          if (coverSubInp) couple.coverSubtitle = coverSubInp.value;
+          if (!couple.sectionTexts.hero) couple.sectionTexts.hero = {};
+          couple.sectionTexts.hero.coverToLabel = document.getElementById('ed-sec-hero-coverToLabel')?.value ?? couple.sectionTexts.hero.coverToLabel;
+          couple.sectionTexts.hero.openBtnText = document.getElementById('ed-sec-hero-openBtnText')?.value ?? couple.sectionTexts.hero.openBtnText;
+          couple.sectionTexts.hero.countdownLabel = document.getElementById('ed-sec-hero-countdownLabel')?.value ?? couple.sectionTexts.hero.countdownLabel;
+          couple.sectionTexts.hero.footerNote = document.getElementById('ed-sec-hero-footerNote')?.value ?? couple.sectionTexts.hero.footerNote;
+          couple.sectionTexts.hero.quote = document.getElementById('ed-sec-hero-quote')?.value ?? couple.sectionTexts.hero.quote;
+
+          // 2. Couple texts
+          if (!couple.sectionTexts.couple) couple.sectionTexts.couple = {};
+          couple.sectionTexts.couple.opening = document.getElementById('ed-sec-couple-opening')?.value ?? couple.sectionTexts.couple.opening;
+          couple.sectionTexts.couple.groomRole = document.getElementById('ed-sec-couple-groomRole')?.value ?? couple.sectionTexts.couple.groomRole;
+          couple.sectionTexts.couple.brideRole = document.getElementById('ed-sec-couple-brideRole')?.value ?? couple.sectionTexts.couple.brideRole;
+          couple.sectionTexts.couple.ampersand = document.getElementById('ed-sec-couple-ampersand')?.value ?? couple.sectionTexts.couple.ampersand;
+
+          // 3. Story texts
+          if (!couple.sectionTexts.story) couple.sectionTexts.story = {};
+          couple.sectionTexts.story.subtitle = document.getElementById('ed-sec-story-subtitle')?.value ?? couple.sectionTexts.story.subtitle;
+
+          // 4. Event texts
+          if (!couple.sectionTexts.event) couple.sectionTexts.event = {};
+          couple.sectionTexts.event.subtitle = document.getElementById('ed-sec-event-subtitle')?.value ?? couple.sectionTexts.event.subtitle;
+          couple.sectionTexts.event.mapBtnText = document.getElementById('ed-sec-event-mapBtnText')?.value ?? couple.sectionTexts.event.mapBtnText;
+
+          // 5. Gallery texts
+          if (!couple.sectionTexts.gallery) couple.sectionTexts.gallery = {};
+          couple.sectionTexts.gallery.subtitle = document.getElementById('ed-sec-gallery-subtitle')?.value ?? couple.sectionTexts.gallery.subtitle;
+
+          // 6. Turut Mengundang texts & names
           if (!couple.sectionTexts.turut) couple.sectionTexts.turut = {};
-          couple.sectionTexts.turut.subtitle = document.getElementById('ed-sub-turut')?.value || '';
+          couple.sectionTexts.turut.subtitle = document.getElementById('ed-sec-turut-subtitle')?.value ?? couple.sectionTexts.turut.subtitle;
           couple.turutMengundang = {
             groomLabel: document.getElementById('ed-turut-groom-label')?.value || 'Pihak Mempelai Laki-Laki',
             groomNames: (document.getElementById('ed-turut-groom-names')?.value || '').split('\n').map((s) => s.trim()).filter(Boolean),
             brideLabel: document.getElementById('ed-turut-bride-label')?.value || 'Pihak Mempelai Wanita',
             brideNames: (document.getElementById('ed-turut-bride-names')?.value || '').split('\n').map((s) => s.trim()).filter(Boolean)
           };
-        }
 
-        ALL_SECTION_KEYS.forEach((secKey) => {
-          const visEl = document.getElementById(`ed-vis-${secKey}`);
-          if (visEl) couple.sectionsVisible[secKey] = visEl.checked;
-          const titleEl = document.getElementById(`ed-title-${secKey}`);
-          if (titleEl) couple.sectionTitles[secKey] = titleEl.value;
-          const motifEl = document.getElementById(`ed-orn-motif-${secKey}`);
-          if (motifEl) {
-            if (!couple.sectionOrnaments[secKey]) couple.sectionOrnaments[secKey] = {};
-            couple.sectionOrnaments[secKey].motif = motifEl.value;
-            couple.sectionOrnaments[secKey].position = document.getElementById(`ed-orn-pos-${secKey}`)?.value || 'corners';
-          }
-          const bgEl = document.getElementById(`ed-bg-img-${secKey}`);
-          if (bgEl) {
-            if (!couple.sectionBackgrounds[secKey]) couple.sectionBackgrounds[secKey] = { opacity: 0.28, fadeStyle: 'white-shadow' };
-            couple.sectionBackgrounds[secKey].image = bgEl.value.trim();
-          }
-        });
+          // 7. Gift texts
+          if (!couple.sectionTexts.gift) couple.sectionTexts.gift = {};
+          couple.sectionTexts.gift.subtitle = document.getElementById('ed-sec-gift-subtitle')?.value ?? couple.sectionTexts.gift.subtitle;
+          couple.sectionTexts.gift.copyBtnText = document.getElementById('ed-sec-gift-copyBtnText')?.value ?? couple.sectionTexts.gift.copyBtnText;
+
+          // 8. Wishes texts
+          if (!couple.sectionTexts.wishes) couple.sectionTexts.wishes = {};
+          couple.sectionTexts.wishes.subtitle = document.getElementById('ed-sec-wishes-subtitle')?.value ?? couple.sectionTexts.wishes.subtitle;
+          couple.sectionTexts.wishes.nameLabel = document.getElementById('ed-sec-wishes-nameLabel')?.value ?? couple.sectionTexts.wishes.nameLabel;
+          couple.sectionTexts.wishes.attendanceLabel = document.getElementById('ed-sec-wishes-attendanceLabel')?.value ?? couple.sectionTexts.wishes.attendanceLabel;
+          couple.sectionTexts.wishes.messageLabel = document.getElementById('ed-sec-wishes-messageLabel')?.value ?? couple.sectionTexts.wishes.messageLabel;
+          couple.sectionTexts.wishes.messagePlaceholder = document.getElementById('ed-sec-wishes-messagePlaceholder')?.value ?? couple.sectionTexts.wishes.messagePlaceholder;
+          couple.sectionTexts.wishes.submitBtnText = document.getElementById('ed-sec-wishes-submitBtnText')?.value ?? couple.sectionTexts.wishes.submitBtnText;
+
+          // Loop all 8 sections for visibility, title, typography, animation, ornament & background
+          if (!couple.sectionTypography) couple.sectionTypography = createDefaultSectionTypography();
+          if (!couple.sectionAnimations) couple.sectionAnimations = createDefaultSectionAnimations();
+
+          ALL_SECTION_KEYS.forEach((secKey) => {
+            const visEl = document.getElementById(`ed-vis-${secKey}`);
+            if (visEl) couple.sectionsVisible[secKey] = visEl.checked;
+
+            const titleEl = document.getElementById(`ed-title-${secKey}`);
+            if (titleEl) couple.sectionTitles[secKey] = titleEl.value;
+
+            // Typography per section
+            const tFontEl = document.getElementById(`ed-typo-title-${secKey}`);
+            if (tFontEl) {
+              couple.sectionTypography[secKey] = {
+                titleFont: tFontEl.value || 'inherit',
+                bodyFont: document.getElementById(`ed-typo-body-${secKey}`)?.value || 'inherit',
+                scriptFont: document.getElementById(`ed-typo-script-${secKey}`)?.value || 'inherit',
+                titleScale: document.getElementById(`ed-typo-tscale-${secKey}`)?.value || 'normal',
+                bodyScale: document.getElementById(`ed-typo-bscale-${secKey}`)?.value || 'normal'
+              };
+            }
+
+            // Animation per section
+            const animModeEl = document.getElementById(`ed-sec-anim-mode-${secKey}`);
+            if (animModeEl) {
+              couple.sectionAnimations[secKey] = {
+                mode: animModeEl.value || 'global',
+                titleAnim: document.getElementById(`ed-sec-anim-title-${secKey}`)?.value || 'anim-in-blur-clear',
+                boxAnim: document.getElementById(`ed-sec-anim-box-${secKey}`)?.value || 'anim-in-fade-up',
+                bodyAnim: document.getElementById(`ed-sec-anim-body-${secKey}`)?.value || 'anim-in-fade-up',
+                mediaAnim: document.getElementById(`ed-sec-anim-media-${secKey}`)?.value || 'anim-in-scale-up',
+                delayMs: Number(document.getElementById(`ed-sec-anim-delay-${secKey}`)?.value) || 200,
+                durationMs: Number(document.getElementById(`ed-sec-anim-duration-${secKey}`)?.value) || 950
+              };
+            }
+
+            // Ornaments
+            const motifEl = document.getElementById(`ed-orn-motif-${secKey}`);
+            if (motifEl) {
+              if (!couple.sectionOrnaments[secKey]) couple.sectionOrnaments[secKey] = {};
+              couple.sectionOrnaments[secKey].motif = motifEl.value;
+              couple.sectionOrnaments[secKey].position = document.getElementById(`ed-orn-pos-${secKey}`)?.value || 'corners';
+            }
+
+            // Background image
+            const bgEl = document.getElementById(`ed-bg-img-${secKey}`);
+            if (bgEl) {
+              if (!couple.sectionBackgrounds[secKey]) couple.sectionBackgrounds[secKey] = { opacity: 0.28, fadeStyle: 'white-shadow' };
+              couple.sectionBackgrounds[secKey].image = bgEl.value.trim();
+            }
+          });
+        }
       }
 
       if (tab === 'guests-excel') {
@@ -4481,6 +5025,18 @@
         ['gift_secondHolder', couple.gift.secondHolder || '']
       ];
       XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(mainRows), 'Data_Utama');
+
+      const secMetaRows = [['Section', 'Judul', 'Isi_JSON', 'Font_JSON', 'Animasi_JSON']];
+      ALL_SECTION_KEYS.forEach((secKey) => {
+        secMetaRows.push([
+          secKey,
+          couple.sectionTitles?.[secKey] || '',
+          JSON.stringify(couple.sectionTexts?.[secKey] || {}),
+          JSON.stringify(couple.sectionTypography?.[secKey] || {}),
+          JSON.stringify(couple.sectionAnimations?.[secKey] || {})
+        ]);
+      });
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(secMetaRows), 'Teks_Font_Animasi_Section');
 
       const storyRows = [['Tahun', 'Judul', 'Deskripsi'], ...(couple.stories || []).map((s) => [s.year, s.title, s.desc])];
       XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(storyRows), 'Kisah_Cinta');
@@ -4560,6 +5116,18 @@
           existing.gift.secondNumber = kv.gift_secondNumber || existing.gift.secondNumber;
           existing.gift.secondHolder = kv.gift_secondHolder || existing.gift.secondHolder;
 
+          if (wb.Sheets['Teks_Font_Animasi_Section']) {
+            const mRows = XLSX.utils.sheet_to_json(wb.Sheets['Teks_Font_Animasi_Section'], { header: 1 }).slice(1);
+            mRows.forEach((r) => {
+              const sKey = String(r[0] || '').trim();
+              if (!ALL_SECTION_KEYS.includes(sKey)) return;
+              if (r[1] !== undefined) existing.sectionTitles[sKey] = String(r[1]);
+              try { if (r[2]) existing.sectionTexts[sKey] = JSON.parse(String(r[2])); } catch (e) {}
+              try { if (r[3]) existing.sectionTypography[sKey] = JSON.parse(String(r[3])); } catch (e) {}
+              try { if (r[4]) existing.sectionAnimations[sKey] = JSON.parse(String(r[4])); } catch (e) {}
+            });
+          }
+
           if (wb.Sheets['Kisah_Cinta']) {
             const sRows = XLSX.utils.sheet_to_json(wb.Sheets['Kisah_Cinta'], { header: 1 }).slice(1);
             const parsedStories = sRows.filter((r) => r[0] || r[1]).map((r) => ({
@@ -4618,7 +5186,6 @@
       const invitationView = document.getElementById('invitation-view');
       const dashboardView = document.getElementById('dashboard-view');
 
-      // 1. LANDING PAGE (#/ or empty)
       if (segments.length === 0) {
         stopAllMusic();
         landingView?.classList.remove('hidden');
@@ -4629,7 +5196,6 @@
         return;
       }
 
-      // 2. ADMIN / STUDIO DASHBOARD (#/admin, #/dashboard, #/landing-admin, #/admin/<slug>)
       const firstSeg = segments[0].toLowerCase();
       if (firstSeg === 'admin' || firstSeg === 'dashboard' || firstSeg === 'landing-admin') {
         stopAllMusic();
@@ -4652,7 +5218,6 @@
         return;
       }
 
-      // 3. COUPLE DIRECT ADMIN (#/<slug>/admin)
       if (segments[1] && segments[1].toLowerCase() === 'admin') {
         stopAllMusic();
         const slugTarget = segments[0];
@@ -4669,7 +5234,6 @@
         return;
       }
 
-      // 4. WEDDING INVITATION (#/<couple-slug>/ or #/<couple-slug>/<guest-slug>/)
       const coupleSlug = segments[0];
       const guestSlug = segments[1] || '';
       const couple = APP_STATE.couples[coupleSlug] || Object.values(APP_STATE.couples)[0];
@@ -4691,7 +5255,6 @@
     // 13. GLOBAL DELEGATED EVENT LISTENERS (ALL BUTTONS, FORMS & UPLOADS)
     // =========================================================================
     document.addEventListener('click', (e) => {
-      // Smooth scroll links on Landing Page
       const scrollLink = e.target.closest('[data-scroll-id]');
       if (scrollLink) {
         e.preventDefault();
@@ -4701,7 +5264,6 @@
         return;
       }
 
-      // Route navigation buttons
       const routeBtn = e.target.closest('[data-route]');
       if (routeBtn) {
         e.preventDefault();
@@ -4710,7 +5272,6 @@
         return;
       }
 
-      // Landing Page Theme Category Filter
       const filterBtn = e.target.closest('[data-lp-filter]');
       if (filterBtn) {
         APP_STATE.landingThemeFilter = filterBtn.getAttribute('data-lp-filter') || 'all';
@@ -4718,7 +5279,6 @@
         return;
       }
 
-      // Landing Page Preview Theme Button
       const previewThemeBtn = e.target.closest('[data-preview-theme]');
       if (previewThemeBtn) {
         const themeId = previewThemeBtn.getAttribute('data-preview-theme');
@@ -4735,7 +5295,6 @@
         return;
       }
 
-      // Open Invitation Button on Cover Gate
       if (e.target.closest('#btn-open-invitation')) {
         const coverGate = document.getElementById('cover-gate');
         const floatCtrls = document.getElementById('inv-floating-controls');
@@ -4747,7 +5306,6 @@
         return;
       }
 
-      // Floating Music & Auto-Scroll Controls
       if (e.target.closest('#btn-toggle-music')) {
         toggleWeddingMusic();
         return;
@@ -4757,7 +5315,6 @@
         return;
       }
 
-      // Bottom Floating Icon Nav Bar
       const navSecBtn = e.target.closest('[data-nav-sec]');
       if (navSecBtn) {
         const secId = navSecBtn.getAttribute('data-nav-sec');
@@ -4766,7 +5323,6 @@
         return;
       }
 
-      // Copy to Clipboard (Bank Account / Guest Link)
       const copyBtn = e.target.closest('[data-copy-text]');
       if (copyBtn) {
         const txt = copyBtn.getAttribute('data-copy-text');
@@ -4774,7 +5330,6 @@
         return;
       }
 
-      // Gallery Lightbox
       const lbOpen = e.target.closest('[data-lightbox-src]');
       if (lbOpen) {
         const src = lbOpen.getAttribute('data-lightbox-src');
@@ -4791,7 +5346,6 @@
         return;
       }
 
-      // Dashboard Mode Switcher
       if (e.target.closest('#btn-mode-couples')) {
         APP_STATE.dashboardMode = 'couples';
         renderDashboardView(false);
@@ -4820,7 +5374,6 @@
         return;
       }
 
-      // Create New Couple
       if (e.target.closest('#btn-create-couple')) {
         const gShort = document.getElementById('new-groom-short')?.value.trim();
         const bShort = document.getElementById('new-bride-short')?.value.trim();
@@ -4843,14 +5396,12 @@
         return;
       }
 
-      // Download Sample Excel
       if (e.target.closest('#btn-download-sample-excel')) {
         const sampleCouple = APP_STATE.couples['raditya-sekar'] || Object.values(APP_STATE.couples)[0];
         exportCoupleToExcel(sampleCouple);
         return;
       }
 
-      // Edit or Delete Couple in Registry Grid
       const editCoupleBtn = e.target.closest('[data-edit-couple]');
       if (editCoupleBtn) {
         APP_STATE.editingCoupleSlug = editCoupleBtn.getAttribute('data-edit-couple');
@@ -4872,7 +5423,6 @@
         return;
       }
 
-      // Couple Editor Tabs
       const edTabBtn = e.target.closest('[data-editor-tab]');
       if (edTabBtn) {
         saveCurrentEditorForm();
@@ -4882,7 +5432,33 @@
         return;
       }
 
-      // Reset Theme Colors
+      // Tab 6 Section Filter Pill (Keeps all inputs in DOM so nothing is lost)
+      const secFilterBtn = e.target.closest('[data-sec-filter]');
+      if (secFilterBtn) {
+        saveCurrentEditorForm();
+        APP_STATE.activeSectionFilter = secFilterBtn.getAttribute('data-sec-filter') || 'all';
+        renderCoupleEditor();
+        return;
+      }
+
+      // Tab 6 Apply One Section's Animation to All Sections
+      const copyAnimAllBtn = e.target.closest('[data-copy-anim-all]');
+      if (copyAnimAllBtn) {
+        saveCurrentEditorForm();
+        const srcKey = copyAnimAllBtn.getAttribute('data-copy-anim-all');
+        const c = APP_STATE.couples[APP_STATE.editingCoupleSlug];
+        if (c && c.sectionAnimations && c.sectionAnimations[srcKey]) {
+          const srcAnim = { ...c.sectionAnimations[srcKey], mode: 'custom' };
+          ALL_SECTION_KEYS.forEach((k) => {
+            c.sectionAnimations[k] = { ...srcAnim };
+          });
+          saveStateToStorage(c.slug);
+          renderCoupleEditor();
+          showToast(`Animasi "${srcKey}" diterapkan ke seluruh section!`);
+        }
+        return;
+      }
+
       if (e.target.closest('#btn-reset-theme-colors')) {
         const c = APP_STATE.couples[APP_STATE.editingCoupleSlug];
         if (c) {
@@ -4896,7 +5472,6 @@
         return;
       }
 
-      // Tab 4: Add / Remove Story & Gallery
       if (e.target.closest('#btn-add-story')) {
         saveCurrentEditorForm();
         const c = APP_STATE.couples[APP_STATE.editingCoupleSlug];
@@ -4939,7 +5514,6 @@
         return;
       }
 
-      // Tab 6: Move Section Up / Down & Reset Order
       const moveSecBtn = e.target.closest('[data-move-sec]');
       if (moveSecBtn) {
         saveCurrentEditorForm();
@@ -4972,7 +5546,6 @@
         return;
       }
 
-      // Tab 7: Add / Remove Guest
       if (e.target.closest('#btn-add-guest')) {
         const gInp = document.getElementById('input-new-guest-name');
         const c = APP_STATE.couples[APP_STATE.editingCoupleSlug];
@@ -4996,7 +5569,6 @@
         return;
       }
 
-      // Tab 8: Wish Moderation Filter, Toggle Hidden & Delete
       const wishFilterBtn = e.target.closest('[data-wish-filter]');
       if (wishFilterBtn) {
         APP_STATE.wishModFilter = wishFilterBtn.getAttribute('data-wish-filter') || 'all';
@@ -5037,7 +5609,6 @@
         return;
       }
 
-      // Couple Editor Save & Export Excel
       if (e.target.closest('#btn-editor-save')) {
         saveCurrentEditorForm();
         saveStateToStorage(APP_STATE.editingCoupleSlug);
@@ -5050,7 +5621,6 @@
         return;
       }
 
-      // Landing Page Editor Tabs & Presets & List Actions
       const lpTabBtn = e.target.closest('[data-lp-tab]');
       if (lpTabBtn) {
         saveLandingEditorForm();
@@ -5148,7 +5718,6 @@
       }
     });
 
-    // Auto-fill slug when creating new couple
     document.addEventListener('input', (e) => {
       if (e.target.id === 'new-groom-short' || e.target.id === 'new-bride-short') {
         const g = document.getElementById('new-groom-short')?.value.trim() || '';
@@ -5158,9 +5727,21 @@
       }
     });
 
-    // File uploads & Excel import
     document.addEventListener('change', (e) => {
-      // Import Excel
+      // Visual dim/highlight when toggling per-section animation mode
+      const animModeKey = e.target.getAttribute('data-toggle-anim-mode');
+      if (animModeKey) {
+        const box = document.getElementById(`ed-sec-anim-fields-${animModeKey}`);
+        if (box) {
+          if (e.target.value === 'custom') {
+            box.classList.remove('opacity-65');
+          } else {
+            box.classList.add('opacity-65');
+          }
+        }
+        return;
+      }
+
       if (e.target.id === 'input-import-excel') {
         const file = e.target.files && e.target.files[0];
         if (file) importCoupleFromExcel(file);
@@ -5168,7 +5749,6 @@
         return;
       }
 
-      // Square 1:1 Catalog Thumbnail Upload
       const catUploadIdx = e.target.getAttribute('data-lp-cat-upload');
       if (catUploadIdx !== null) {
         const file = e.target.files && e.target.files[0];
@@ -5187,7 +5767,6 @@
         return;
       }
 
-      // Single Image Upload to Input Target
       const uploadTargetId = e.target.getAttribute('data-upload-target');
       if (uploadTargetId) {
         const file = e.target.files && e.target.files[0];
@@ -5203,7 +5782,6 @@
         return;
       }
 
-      // Multiple Gallery Files Upload
       if (e.target.id === 'input-gallery-files') {
         const files = Array.from(e.target.files || []);
         const c = APP_STATE.couples[APP_STATE.editingCoupleSlug];
@@ -5226,7 +5804,6 @@
         return;
       }
 
-      // MP3 Audio Upload
       if (e.target.id === 'input-music-file') {
         const file = e.target.files && e.target.files[0];
         const urlInp = document.getElementById('ed-music-url');
@@ -5242,7 +5819,6 @@
       }
     });
 
-    // Guest Wish Submission Form
     document.addEventListener('submit', (e) => {
       if (e.target.id !== 'guest-wish-form') return;
       e.preventDefault();
@@ -5299,7 +5875,6 @@
       showToast('Terima kasih! Ucapan & konfirmasi kehadiran Anda telah terkirim.');
     });
 
-    // Boot Application
     function bootApp() {
       loadStateFromStorage();
       handleRouteChange();
