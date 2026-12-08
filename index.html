@@ -399,7 +399,7 @@
 <body class="antialiased selection:bg-amber-200 selection:text-stone-900" style="background-color: #faf7f2; color: #1c1917;">
 
   <!-- Toast Notification -->
-  <div id="toast-box" class="fixed top-4 left-1/2 -translate-x-1/2 z-[120] hidden px-4 py-2.5 rounded-full bg-stone-900 text-white text-xs sm:text-sm font-medium shadow-xl border border-stone-700/70 transition-all"></div>
+  <div id="toast-box" class="fixed top-4 left-1/2 -translate-x-1/2 z-[120] hidden max-w-[92vw] text-center px-4 py-2.5 rounded-full bg-stone-900 text-white text-xs sm:text-sm font-medium shadow-xl border border-stone-700/70 transition-all"></div>
 
   <!-- =========================================================================
        VIEW 1: SS INVITIA SAAS LANDING PAGE (CLEAN & HIGH-CONVERTING STOREFRONT)
@@ -700,7 +700,7 @@
     document.documentElement.classList.add('js-anim-ready');
 
     // =========================================================================
-    // 1. UTILITY HELPERS & AUDIO / AUTO-SCROLL ENGINE
+    // 1. UTILITY HELPERS, SMART IMAGE COMPRESSOR & AUDIO / AUTO-SCROLL ENGINE
     // =========================================================================
     function escapeHtml(str) {
       if (str === null || str === undefined) return '';
@@ -730,7 +730,7 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
         box.classList.add('hidden');
-      }, 3200);
+      }, 3800);
     }
 
     function copyToClipboard(text, label) {
@@ -745,6 +745,97 @@
         document.body.removeChild(ta);
         showToast(label || 'Berhasil disalin!');
       }
+    }
+
+    // Adaptive Canvas Image Compressor so images stay sharp AND fit comfortably inside Firestore 1MB limit
+    function compressImageDataUrl(rawDataUrl, opts) {
+      const maxDim = (opts && opts.maxDim) || 800;
+      const maxBytes = (opts && opts.maxBytes) || 68000;
+      const squareCrop = Boolean(opts && opts.squareCrop);
+
+      return new Promise((resolve) => {
+        if (!rawDataUrl || typeof rawDataUrl !== 'string' || !rawDataUrl.startsWith('data:image/')) {
+          resolve(rawDataUrl);
+          return;
+        }
+        const img = new Image();
+        img.onload = () => {
+          try {
+            let srcX = 0;
+            let srcY = 0;
+            let srcW = img.width;
+            let srcH = img.height;
+            let dstW = img.width;
+            let dstH = img.height;
+
+            if (squareCrop) {
+              const minSide = Math.min(img.width, img.height);
+              srcX = Math.floor((img.width - minSide) / 2);
+              srcY = Math.floor((img.height - minSide) / 2);
+              srcW = minSide;
+              srcH = minSide;
+              dstW = maxDim;
+              dstH = maxDim;
+            } else if (Math.max(dstW, dstH) > maxDim) {
+              if (dstW >= dstH) {
+                dstH = Math.round((dstH * maxDim) / dstW);
+                dstW = maxDim;
+              } else {
+                dstW = Math.round((dstW * maxDim) / dstH);
+                dstH = maxDim;
+              }
+            }
+
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.max(1, dstW);
+            canvas.height = Math.max(1, dstH);
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(img, srcX, srcY, srcW, srcH, 0, 0, canvas.width, canvas.height);
+
+            const qualities = [0.76, 0.64, 0.52, 0.40];
+            let bestUrl = canvas.toDataURL('image/jpeg', qualities[0]);
+            for (let i = 0; i < qualities.length; i++) {
+              const candidate = canvas.toDataURL('image/jpeg', qualities[i]);
+              bestUrl = candidate;
+              if (candidate.length <= maxBytes) break;
+            }
+
+            // If still above maxBytes, scale down dimensions by 25% once more
+            if (bestUrl.length > maxBytes && canvas.width > 280) {
+              const smallCanvas = document.createElement('canvas');
+              smallCanvas.width = Math.round(canvas.width * 0.72);
+              smallCanvas.height = Math.round(canvas.height * 0.72);
+              const sCtx = smallCanvas.getContext('2d');
+              sCtx.fillStyle = '#ffffff';
+              sCtx.fillRect(0, 0, smallCanvas.width, smallCanvas.height);
+              sCtx.drawImage(canvas, 0, 0, smallCanvas.width, smallCanvas.height);
+              bestUrl = smallCanvas.toDataURL('image/jpeg', 0.58);
+            }
+
+            resolve(bestUrl);
+          } catch (e) {
+            resolve(rawDataUrl);
+          }
+        };
+        img.onerror = () => resolve(rawDataUrl);
+        img.src = rawDataUrl;
+      });
+    }
+
+    function compressImageFile(file, opts, callback) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (ev) => {
+        const compressed = await compressImageDataUrl(ev.target.result, opts);
+        callback(compressed);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function processSquareCatalogImage(file, callback) {
+      compressImageFile(file, { maxDim: 400, maxBytes: 26000, squareCrop: true }, callback);
     }
 
     // Music State
@@ -1814,21 +1905,18 @@
         wishes: 'Konfirmasi Kehadiran & Ucapan'
       }, merged.sectionTitles || {});
 
-      // Deep-merge sectionTexts per section key
       const mergedTexts = {};
       ALL_SECTION_KEYS.forEach((k) => {
         mergedTexts[k] = Object.assign({}, defaultSecTexts[k] || {}, (overrides && overrides.sectionTexts && overrides.sectionTexts[k]) || {});
       });
       merged.sectionTexts = mergedTexts;
 
-      // Deep-merge sectionTypography per section key
       const mergedTypo = {};
       ALL_SECTION_KEYS.forEach((k) => {
         mergedTypo[k] = Object.assign({}, defaultSecTypo[k], (overrides && overrides.sectionTypography && overrides.sectionTypography[k]) || {});
       });
       merged.sectionTypography = mergedTypo;
 
-      // Deep-merge sectionAnimations per section key
       const mergedAnim = {};
       ALL_SECTION_KEYS.forEach((k) => {
         mergedAnim[k] = Object.assign({}, defaultSecAnim[k], (overrides && overrides.sectionAnimations && overrides.sectionAnimations[k]) || {});
@@ -2120,48 +2208,20 @@
       };
     }
 
-    function processSquareCatalogImage(file, callback) {
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        const rawDataUrl = ev.target.result;
-        const img = new Image();
-        img.onload = () => {
-          try {
-            const targetSize = 640;
-            const canvas = document.createElement('canvas');
-            canvas.width = targetSize;
-            canvas.height = targetSize;
-            const ctx = canvas.getContext('2d');
-            const minSide = Math.min(img.width, img.height);
-            const sx = Math.floor((img.width - minSide) / 2);
-            const sy = Math.floor((img.height - minSide) / 2);
-            ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, targetSize, targetSize);
-            callback(canvas.toDataURL('image/jpeg', 0.85));
-          } catch (err) {
-            callback(rawDataUrl);
-          }
-        };
-        img.onerror = () => callback(rawDataUrl);
-        img.src = rawDataUrl;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function saveLandingConfigToStorage() {
+    function saveLandingConfigToStorage(skipCloudPush) {
       try {
         localStorage.setItem(LANDING_STORAGE_KEY, JSON.stringify(APP_STATE.landingConfig));
       } catch (e) {}
-      if (window.FirebaseSync && typeof window.FirebaseSync.pushLandingConfig === 'function') {
+      if (!skipCloudPush && window.FirebaseSync && typeof window.FirebaseSync.pushLandingConfig === 'function') {
         window.FirebaseSync.pushLandingConfig(APP_STATE.landingConfig);
       }
     }
 
-    function saveStateToStorage(specificSlug) {
+    function saveStateToStorage(specificSlug, skipCloudPush) {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(APP_STATE.couples));
       } catch (e) {}
-      if (window.FirebaseSync && typeof window.FirebaseSync.pushCouples === 'function') {
+      if (!skipCloudPush && window.FirebaseSync && typeof window.FirebaseSync.pushCouples === 'function') {
         window.FirebaseSync.pushCouples(APP_STATE.couples, specificSlug);
       }
     }
@@ -2863,7 +2923,7 @@
                 <input id="lp-hero-cta2" type="text" value="${escapeHtml(cfg.heroCtaSecondary)}" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-xs bg-white" />
               </div>
               <div class="sm:col-span-2">
-                <label class="block text-xs font-bold text-stone-700 mb-1">Foto Showcase Mockup Hero</label>
+                <label class="block text-xs font-bold text-stone-700 mb-1">Foto Showcase Mockup Hero (Otomatis dikompresi ringan)</label>
                 <div class="flex gap-2">
                   <input id="lp-hero-img" type="text" value="${escapeHtml(cfg.hero.showcaseImage)}" class="flex-1 px-3.5 py-2 rounded-xl border border-stone-300 text-xs bg-white" />
                   <label class="cursor-pointer px-4 py-2 rounded-xl bg-stone-900 text-white text-xs font-semibold">
@@ -2913,7 +2973,7 @@
           <div class="space-y-6">
             <div>
               <h3 class="font-heading text-2xl font-bold text-stone-900">3. Kelola Katalog Tema (Thumbnail Persegi 1:1 &amp; Judul)</h3>
-              <p class="text-xs text-stone-500">Upload foto thumbnail untuk masing-masing katalog (otomatis dipotong persegi 1:1 resolusi 640×640px agar seragam &amp; tajam) serta edit judul maupun kategorinya.</p>
+              <p class="text-xs text-stone-500">Upload foto thumbnail untuk masing-masing katalog (otomatis dipotong persegi 1:1 dan dikompresi ringan agar sinkron cepat ke Cloud).</p>
             </div>
 
             <div class="grid sm:grid-cols-2 gap-3 p-4 rounded-2xl bg-stone-50 border border-stone-200">
@@ -3235,7 +3295,6 @@
       const frameStyle = theme.frameStyle || 'arch';
       const ordered = getOrderedCoupleProfiles(couple);
 
-      // Resolve Guest Name
       let displayGuest = 'Tamu Undangan';
       if (guestSlug) {
         const matched = (couple.guests || []).find((g) => slugify(g) === slugify(guestSlug));
@@ -3250,7 +3309,6 @@
       }
       APP_STATE.activeGuestName = displayGuest;
 
-      // Update Cover Gate (including Hero section typography & customizable texts)
       const heroTypo = (couple.sectionTypography && couple.sectionTypography.hero) || {};
       const coverGate = document.getElementById('cover-gate');
       if (coverGate) {
@@ -3278,11 +3336,9 @@
         coverBg.style.backgroundImage = `url('${couple.coverImage}')`;
       }
 
-      // Build Section HTML Map
       const orderList = normalizeSectionOrder(couple.sectionOrder);
       const visibleKeys = orderList.filter((k) => couple.sectionsVisible[k] !== false);
 
-      // Update Floating Bottom Nav Bar
       const navBar = document.getElementById('quick-nav-bar');
       if (navBar) {
         navBar.innerHTML = visibleKeys.map((secKey) => {
@@ -4246,7 +4302,7 @@
           <div class="space-y-6">
             <div>
               <h3 class="font-heading text-2xl font-bold text-stone-900">2. Biodata Kedua Mempelai &amp; Sampul Undangan</h3>
-              <p class="text-xs text-stone-500">Atur urutan penulisan nama (Pria dulu atau Wanita dulu), foto sampul, dan biodata orang tua.</p>
+              <p class="text-xs text-stone-500">Semua foto yang diunggah otomatis dikompresi ringan agar cepat dimuat tamu dan aman tersimpan di Cloud Firestore.</p>
             </div>
 
             <div class="grid sm:grid-cols-2 gap-3 p-4 rounded-2xl bg-stone-50 border border-stone-200">
@@ -4292,7 +4348,7 @@
                   <input id="ed-groom-photo" type="text" value="${escapeHtml(couple.groom.photo)}" placeholder="URL Foto Pria" class="flex-1 px-3 py-2 rounded-xl border border-stone-300 text-xs bg-white" />
                   <label class="cursor-pointer px-3 py-2 rounded-xl bg-stone-900 text-white text-xs font-semibold">
                     Upload
-                    <input type="file" accept="image/*" data-upload-target="ed-groom-photo" class="hidden" />
+                    <input type="file" accept="image/*" data-upload-target="ed-groom-photo" data-upload-preset="portrait" class="hidden" />
                   </label>
                 </div>
               </div>
@@ -4307,7 +4363,7 @@
                   <input id="ed-bride-photo" type="text" value="${escapeHtml(couple.bride.photo)}" placeholder="URL Foto Wanita" class="flex-1 px-3 py-2 rounded-xl border border-stone-300 text-xs bg-white" />
                   <label class="cursor-pointer px-3 py-2 rounded-xl bg-stone-900 text-white text-xs font-semibold">
                     Upload
-                    <input type="file" accept="image/*" data-upload-target="ed-bride-photo" class="hidden" />
+                    <input type="file" accept="image/*" data-upload-target="ed-bride-photo" data-upload-preset="portrait" class="hidden" />
                   </label>
                 </div>
               </div>
@@ -4358,7 +4414,7 @@
           <div class="space-y-6">
             <div>
               <h3 class="font-heading text-2xl font-bold text-stone-900">4. Kisah Cinta &amp; Galeri Prewedding</h3>
-              <p class="text-xs text-stone-500">Kelola lini masa kisah perjalanan cinta dan foto-foto galeri pasangan.</p>
+              <p class="text-xs text-stone-500">Foto galeri otomatis dikompresi ringan (~60 KB/foto) agar maksimal hingga 8–10 foto tetap lancar tersimpan di Cloud Firestore.</p>
             </div>
 
             <div class="space-y-3">
@@ -4436,11 +4492,11 @@
             <div class="p-4 rounded-2xl border border-stone-200 bg-stone-50 space-y-3">
               <h4 class="font-heading text-lg font-bold text-stone-900">Musik Latar &amp; Kecepatan Auto-Scroll</h4>
               <div>
-                <label class="block text-xs font-bold text-stone-700 mb-1">URL Audio MP3 (Kosongkan untuk melodi piano lembut bawaan)</label>
+                <label class="block text-xs font-bold text-stone-700 mb-1">URL Audio MP3 (Disarankan memakai tautan URL .mp3 langsung agar tidak membebani kuota 1 MB Firestore)</label>
                 <div class="flex gap-2">
-                  <input id="ed-music-url" type="text" value="${escapeHtml(couple.musicUrl || '')}" placeholder="https://.../lagu-pernikahan.mp3" class="flex-1 px-3.5 py-2 rounded-xl border border-stone-300 text-xs bg-white" />
+                  <input id="ed-music-url" type="text" value="${escapeHtml(couple.musicUrl || '')}" placeholder="https://.../lagu-pernikahan.mp3 (Kosong = melodi piano lembut)" class="flex-1 px-3.5 py-2 rounded-xl border border-stone-300 text-xs bg-white" />
                   <label class="cursor-pointer px-4 py-2 rounded-xl bg-stone-900 text-white text-xs font-semibold">
-                    Upload MP3
+                    Upload MP3 (&lt;350KB)
                     <input id="input-music-file" type="file" accept="audio/*" class="hidden" />
                   </label>
                 </div>
@@ -4460,7 +4516,7 @@
         return;
       }
 
-      // TAB 6: KUSTOMISASI LENGKAP SETIAP SECTION (JUDUL, ISI TEKS, FONT, ANIMASI, ORNAMEN & URUTAN)
+      // TAB 6: KUSTOMISASI LENGKAP SETIAP SECTION
       if (tab === 'sections-ornaments') {
         const currentOrder = normalizeSectionOrder(couple.sectionOrder);
         const secFilter = APP_STATE.activeSectionFilter || 'all';
@@ -4485,7 +4541,6 @@
               <button type="button" id="btn-reset-section-order" class="px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-xs text-stone-800 font-semibold">Reset Urutan Bawaan</button>
             </div>
 
-            <!-- Filter Pill Bar per Section (Hides via CSS class so all inputs stay in DOM) -->
             <div class="flex flex-wrap items-center gap-1.5 p-3 rounded-2xl bg-stone-50 border border-stone-200">
               <button type="button" data-sec-filter="all" class="px-3 py-1.5 rounded-full text-xs font-semibold transition ${secFilter === 'all' ? 'bg-stone-900 text-white' : 'bg-white text-stone-700 border border-stone-200'}">
                 Semua Section (8)
@@ -4508,7 +4563,6 @@
 
                 return `
                   <div data-sec-card="${secKey}" class="${isHiddenByFilter ? 'hidden' : ''} p-5 rounded-3xl border border-stone-200 bg-stone-50/70 space-y-4">
-                    <!-- Section Card Header: Order, Name, Visibility, Move Up/Down -->
                     <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-stone-200">
                       <div class="flex items-center gap-2.5">
                         <span class="w-7 h-7 rounded-full bg-stone-900 text-white text-xs font-bold flex items-center justify-center">${idx + 1}</span>
@@ -4528,13 +4582,11 @@
                       </div>
                     </div>
 
-                    <!-- A. Pengaturan Semua Teks (Judul & Isi Section) -->
                     <div class="p-4 rounded-2xl bg-white border border-stone-200 space-y-2.5">
                       <p class="text-[11px] uppercase tracking-wider font-bold text-amber-800">A. Konten Teks (Judul &amp; Isi Section)</p>
                       ${renderSectionTextFieldsHtml(couple, secKey)}
                     </div>
 
-                    <!-- B. Pengaturan Font Khusus Section -->
                     <div class="p-4 rounded-2xl bg-white border border-stone-200 space-y-2.5">
                       <p class="text-[11px] uppercase tracking-wider font-bold text-stone-800">B. Tipografi / Font Khusus Section Ini</p>
                       <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
@@ -4575,7 +4627,6 @@
                       </div>
                     </div>
 
-                    <!-- C. Pengaturan Animasi Masuk Section -->
                     <div class="p-4 rounded-2xl bg-white border border-stone-200 space-y-2.5">
                       <div class="flex flex-wrap items-center justify-between gap-2">
                         <p class="text-[11px] uppercase tracking-wider font-bold text-emerald-800">C. Animasi Masuk Section</p>
@@ -4626,7 +4677,6 @@
                       </div>
                     </div>
 
-                    <!-- D. Ornamen Sudut & Foto Latar Section -->
                     <div class="grid sm:grid-cols-3 gap-2">
                       <select id="ed-orn-motif-${secKey}" class="px-2.5 py-1.5 rounded-xl border border-stone-300 text-xs bg-white">
                         ${Object.entries(ORNAMENT_MOTIFS).map(([mKey, mObj]) => `<option value="${mKey}" ${orn.motif === mKey ? 'selected' : ''}>Ornamen: ${escapeHtml(mObj.label)}</option>`).join('')}
@@ -4864,7 +4914,6 @@
       if (tab === 'sections-ornaments') {
         const checkHeroVis = document.getElementById('ed-vis-hero');
         if (checkHeroVis) {
-          // 1. Hero texts
           const coverSubInp = document.getElementById('ed-sec-hero-coverSub');
           if (coverSubInp) couple.coverSubtitle = coverSubInp.value;
           if (!couple.sectionTexts.hero) couple.sectionTexts.hero = {};
@@ -4874,27 +4923,22 @@
           couple.sectionTexts.hero.footerNote = document.getElementById('ed-sec-hero-footerNote')?.value ?? couple.sectionTexts.hero.footerNote;
           couple.sectionTexts.hero.quote = document.getElementById('ed-sec-hero-quote')?.value ?? couple.sectionTexts.hero.quote;
 
-          // 2. Couple texts
           if (!couple.sectionTexts.couple) couple.sectionTexts.couple = {};
           couple.sectionTexts.couple.opening = document.getElementById('ed-sec-couple-opening')?.value ?? couple.sectionTexts.couple.opening;
           couple.sectionTexts.couple.groomRole = document.getElementById('ed-sec-couple-groomRole')?.value ?? couple.sectionTexts.couple.groomRole;
           couple.sectionTexts.couple.brideRole = document.getElementById('ed-sec-couple-brideRole')?.value ?? couple.sectionTexts.couple.brideRole;
           couple.sectionTexts.couple.ampersand = document.getElementById('ed-sec-couple-ampersand')?.value ?? couple.sectionTexts.couple.ampersand;
 
-          // 3. Story texts
           if (!couple.sectionTexts.story) couple.sectionTexts.story = {};
           couple.sectionTexts.story.subtitle = document.getElementById('ed-sec-story-subtitle')?.value ?? couple.sectionTexts.story.subtitle;
 
-          // 4. Event texts
           if (!couple.sectionTexts.event) couple.sectionTexts.event = {};
           couple.sectionTexts.event.subtitle = document.getElementById('ed-sec-event-subtitle')?.value ?? couple.sectionTexts.event.subtitle;
           couple.sectionTexts.event.mapBtnText = document.getElementById('ed-sec-event-mapBtnText')?.value ?? couple.sectionTexts.event.mapBtnText;
 
-          // 5. Gallery texts
           if (!couple.sectionTexts.gallery) couple.sectionTexts.gallery = {};
           couple.sectionTexts.gallery.subtitle = document.getElementById('ed-sec-gallery-subtitle')?.value ?? couple.sectionTexts.gallery.subtitle;
 
-          // 6. Turut Mengundang texts & names
           if (!couple.sectionTexts.turut) couple.sectionTexts.turut = {};
           couple.sectionTexts.turut.subtitle = document.getElementById('ed-sec-turut-subtitle')?.value ?? couple.sectionTexts.turut.subtitle;
           couple.turutMengundang = {
@@ -4904,12 +4948,10 @@
             brideNames: (document.getElementById('ed-turut-bride-names')?.value || '').split('\n').map((s) => s.trim()).filter(Boolean)
           };
 
-          // 7. Gift texts
           if (!couple.sectionTexts.gift) couple.sectionTexts.gift = {};
           couple.sectionTexts.gift.subtitle = document.getElementById('ed-sec-gift-subtitle')?.value ?? couple.sectionTexts.gift.subtitle;
           couple.sectionTexts.gift.copyBtnText = document.getElementById('ed-sec-gift-copyBtnText')?.value ?? couple.sectionTexts.gift.copyBtnText;
 
-          // 8. Wishes texts
           if (!couple.sectionTexts.wishes) couple.sectionTexts.wishes = {};
           couple.sectionTexts.wishes.subtitle = document.getElementById('ed-sec-wishes-subtitle')?.value ?? couple.sectionTexts.wishes.subtitle;
           couple.sectionTexts.wishes.nameLabel = document.getElementById('ed-sec-wishes-nameLabel')?.value ?? couple.sectionTexts.wishes.nameLabel;
@@ -4918,7 +4960,6 @@
           couple.sectionTexts.wishes.messagePlaceholder = document.getElementById('ed-sec-wishes-messagePlaceholder')?.value ?? couple.sectionTexts.wishes.messagePlaceholder;
           couple.sectionTexts.wishes.submitBtnText = document.getElementById('ed-sec-wishes-submitBtnText')?.value ?? couple.sectionTexts.wishes.submitBtnText;
 
-          // Loop all 8 sections for visibility, title, typography, animation, ornament & background
           if (!couple.sectionTypography) couple.sectionTypography = createDefaultSectionTypography();
           if (!couple.sectionAnimations) couple.sectionAnimations = createDefaultSectionAnimations();
 
@@ -4929,7 +4970,6 @@
             const titleEl = document.getElementById(`ed-title-${secKey}`);
             if (titleEl) couple.sectionTitles[secKey] = titleEl.value;
 
-            // Typography per section
             const tFontEl = document.getElementById(`ed-typo-title-${secKey}`);
             if (tFontEl) {
               couple.sectionTypography[secKey] = {
@@ -4941,7 +4981,6 @@
               };
             }
 
-            // Animation per section
             const animModeEl = document.getElementById(`ed-sec-anim-mode-${secKey}`);
             if (animModeEl) {
               couple.sectionAnimations[secKey] = {
@@ -4955,7 +4994,6 @@
               };
             }
 
-            // Ornaments
             const motifEl = document.getElementById(`ed-orn-motif-${secKey}`);
             if (motifEl) {
               if (!couple.sectionOrnaments[secKey]) couple.sectionOrnaments[secKey] = {};
@@ -4963,7 +5001,6 @@
               couple.sectionOrnaments[secKey].position = document.getElementById(`ed-orn-pos-${secKey}`)?.value || 'corners';
             }
 
-            // Background image
             const bgEl = document.getElementById(`ed-bg-img-${secKey}`);
             if (bgEl) {
               if (!couple.sectionBackgrounds[secKey]) couple.sectionBackgrounds[secKey] = { opacity: 0.28, fadeStyle: 'white-shadow' };
@@ -5432,7 +5469,6 @@
         return;
       }
 
-      // Tab 6 Section Filter Pill (Keeps all inputs in DOM so nothing is lost)
       const secFilterBtn = e.target.closest('[data-sec-filter]');
       if (secFilterBtn) {
         saveCurrentEditorForm();
@@ -5441,7 +5477,6 @@
         return;
       }
 
-      // Tab 6 Apply One Section's Animation to All Sections
       const copyAnimAllBtn = e.target.closest('[data-copy-anim-all]');
       if (copyAnimAllBtn) {
         saveCurrentEditorForm();
@@ -5612,7 +5647,7 @@
       if (e.target.closest('#btn-editor-save')) {
         saveCurrentEditorForm();
         saveStateToStorage(APP_STATE.editingCoupleSlug);
-        showToast('Perubahan undangan berhasil disimpan!');
+        showToast('Perubahan undangan disimpan!');
         return;
       }
       if (e.target.closest('#btn-editor-export-excel')) {
@@ -5706,7 +5741,7 @@
       }
       if (e.target.closest('#btn-lp-save')) {
         saveLandingEditorForm();
-        showToast('Pengaturan Landing Page berhasil disimpan!');
+        showToast('Pengaturan Landing Page disimpan!');
         return;
       }
       if (e.target.closest('#btn-lp-reset-default')) {
@@ -5728,7 +5763,6 @@
     });
 
     document.addEventListener('change', (e) => {
-      // Visual dim/highlight when toggling per-section animation mode
       const animModeKey = e.target.getAttribute('data-toggle-anim-mode');
       if (animModeKey) {
         const box = document.getElementById(`ed-sec-anim-fields-${animModeKey}`);
@@ -5753,6 +5787,7 @@
       if (catUploadIdx !== null) {
         const file = e.target.files && e.target.files[0];
         if (file) {
+          showToast('Mengoptimalkan ukuran thumbnail...');
           processSquareCatalogImage(file, (squareDataUrl) => {
             saveLandingEditorForm();
             const item = APP_STATE.landingConfig.themeCatalog[Number(catUploadIdx)];
@@ -5760,7 +5795,8 @@
               item.thumbnailUrl = squareDataUrl;
               saveLandingConfigToStorage();
               renderLandingEditor();
-              showToast(`Thumbnail persegi "${item.title}" berhasil diperbarui!`);
+              const kb = Math.round(squareDataUrl.length / 1024);
+              showToast(`Thumbnail "${item.title}" berhasil diunggah (${kb} KB)!`);
             }
           });
         }
@@ -5771,13 +5807,17 @@
       if (uploadTargetId) {
         const file = e.target.files && e.target.files[0];
         const targetInput = document.getElementById(uploadTargetId);
+        const preset = e.target.getAttribute('data-upload-preset');
         if (file && targetInput) {
-          const reader = new FileReader();
-          reader.onload = (ev) => {
-            targetInput.value = ev.target.result;
-            showToast('Foto berhasil diunggah! Klik Simpan untuk menerapkan.');
-          };
-          reader.readAsDataURL(file);
+          showToast('Mengompresi foto agar ringan untuk Cloud...');
+          const opts = preset === 'portrait'
+            ? { maxDim: 520, maxBytes: 48000 }
+            : { maxDim: 820, maxBytes: 72000 };
+          compressImageFile(file, opts, (compressedDataUrl) => {
+            targetInput.value = compressedDataUrl;
+            const kb = Math.round(compressedDataUrl.length / 1024);
+            showToast(`Foto siap (${kb} KB)! Klik Simpan untuk menyinkronkan ke Cloud.`);
+          });
         }
         return;
       }
@@ -5786,19 +5826,18 @@
         const files = Array.from(e.target.files || []);
         const c = APP_STATE.couples[APP_STATE.editingCoupleSlug];
         if (c && files.length > 0) {
+          showToast(`Mengompresi ${files.length} foto galeri...`);
           let loaded = 0;
           files.forEach((f) => {
-            const r = new FileReader();
-            r.onload = (ev) => {
-              c.gallery.push(ev.target.result);
+            compressImageFile(f, { maxDim: 760, maxBytes: 62000 }, (compressedDataUrl) => {
+              c.gallery.push(compressedDataUrl);
               loaded++;
               if (loaded === files.length) {
                 saveStateToStorage(c.slug);
                 renderCoupleEditor();
-                showToast(`${files.length} foto ditambahkan ke galeri!`);
+                showToast(`${files.length} foto galeri berhasil dikompresi & disimpan!`);
               }
-            };
-            r.readAsDataURL(f);
+            });
           });
         }
         return;
@@ -5808,6 +5847,11 @@
         const file = e.target.files && e.target.files[0];
         const urlInp = document.getElementById('ed-music-url');
         if (file && urlInp) {
+          if (file.size > 380 * 1024) {
+            showToast('File audio > 350 KB terlalu besar untuk Cloud Firestore. Gunakan link URL .mp3 langsung agar sinkronisasi lancar.');
+            e.target.value = '';
+            return;
+          }
           const r = new FileReader();
           r.onload = (ev) => {
             urlInp.value = ev.target.result;
@@ -5854,7 +5898,7 @@
 
       if (!Array.isArray(couple.wishes)) couple.wishes = [];
       couple.wishes.unshift(newWish);
-      saveStateToStorage(couple.slug);
+      saveStateToStorage(couple.slug, true);
       if (window.FirebaseSync && typeof window.FirebaseSync.submitGuestWish === 'function') {
         window.FirebaseSync.submitGuestWish(couple.slug, newWish);
       }
@@ -5932,6 +5976,64 @@
     let activeWishUnsub = null;
     let activeWishSlug = '';
 
+    // Recursively compresses any oversized Base64 image inside an object so Firestore 1MB limit is never exceeded
+    async function compactObjectImages(node, maxDim, maxBytes, parentKey) {
+      if (!node) return node;
+      if (typeof node === 'string') {
+        if (node.startsWith('data:image/') && node.length > maxBytes) {
+          const isThumb = parentKey === 'thumbnailUrl';
+          return await compressImageDataUrl(node, {
+            maxDim: isThumb ? 380 : maxDim,
+            maxBytes: isThumb ? 24000 : maxBytes,
+            squareCrop: isThumb
+          });
+        }
+        return node;
+      }
+      if (Array.isArray(node)) {
+        const out = [];
+        for (let i = 0; i < node.length; i++) {
+          out.push(await compactObjectImages(node[i], maxDim, maxBytes, parentKey));
+        }
+        return out;
+      }
+      if (typeof node === 'object') {
+        const out = {};
+        const keys = Object.keys(node);
+        for (let i = 0; i < keys.length; i++) {
+          const k = keys[i];
+          out[k] = await compactObjectImages(node[k], maxDim, maxBytes, k);
+        }
+        return out;
+      }
+      return node;
+    }
+
+    function getUtf8ByteSize(obj) {
+      try {
+        return new TextEncoder().encode(JSON.stringify(obj)).length;
+      } catch (e) {
+        return JSON.stringify(obj).length;
+      }
+    }
+
+    function formatCloudSyncError(err, payloadBytes) {
+      const code = (err && err.code) ? String(err.code) : '';
+      const msg = (err && err.message) ? String(err.message) : '';
+      const kb = payloadBytes ? Math.round(payloadBytes / 1024) : 0;
+
+      if (code === 'permission-denied' || msg.includes('Missing or insufficient permissions')) {
+        return 'Gagal sinkron: Izin Firestore ditolak (permission-denied). Pastikan Rules sudah di-publish di Firebase Console.';
+      }
+      if (code === 'invalid-argument' || msg.includes('exceeds the maximum allowed size') || kb > 1000) {
+        return `Gagal sinkron: Ukuran total dokumen (${kb} KB) melebihi batas 1 MB Firestore. Kurangi jumlah foto galeri atau gunakan URL gambar.`;
+      }
+      if (code === 'unavailable' || msg.includes('offline')) {
+        return 'Gagal sinkron: Koneksi internet terputus / Cloud Firestore tidak terjangkau.';
+      }
+      return `Gagal sinkron Cloud (${code || 'error'}): ${msg.slice(0, 90)}`;
+    }
+
     const FirebaseSync = {
       app,
       auth,
@@ -5951,7 +6053,7 @@
         if (this.isAdmin && this.currentUser) {
           dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500';
           title.textContent = `Terhubung ke Cloud Firestore • Admin: ${this.currentUser.email}`;
-          desc.textContent = 'Setiap perubahan tema, tamu, landing page & moderasi ucapan otomatis tersimpan ke Firebase.';
+          desc.textContent = 'Gambar otomatis dikompresi ringan (<1 MB) dan tersinkron real-time ke Firebase.';
           loginForm.classList.add('hidden');
           loggedInBox.classList.remove('hidden');
         } else {
@@ -5964,49 +6066,100 @@
       },
 
       async pushLandingConfig(cfg) {
-        if (!this.isAdmin || !cfg) return;
+        if (!this.isAdmin || !cfg) return false;
+        let payloadBytes = 0;
         try {
-          const cleanPayload = JSON.parse(JSON.stringify(cfg));
+          let cleanPayload = JSON.parse(JSON.stringify(cfg));
+          cleanPayload = await compactObjectImages(cleanPayload, 760, 58000, '');
+          payloadBytes = getUtf8ByteSize(cleanPayload);
+
+          // Second pass tighter compression if 22 catalog thumbnails still push total near 920 KB
+          if (payloadBytes > 900 * 1024) {
+            cleanPayload = await compactObjectImages(cleanPayload, 560, 22000, '');
+            payloadBytes = getUtf8ByteSize(cleanPayload);
+          }
+
           cleanPayload.updatedAtMs = Date.now();
           await setDoc(publicDoc('landing_settings', 'main'), cleanPayload, { merge: true });
+
+          // Update local state with compacted images so subsequent saves are instant
+          APP_STATE.landingConfig = mergeLandingConfig(cleanPayload);
+          saveLandingConfigToStorage(true);
+
+          const kb = Math.round(payloadBytes / 1024);
+          showToast(`Landing Page tersinkron ke Cloud (${kb} KB)!`);
+          return true;
         } catch (err) {
-          console.warn('Gagal menyinkronkan landing_settings ke Firestore:', err);
-          showToast('Peringatan: Ukuran data melebihi batas atau izin Cloud ditolak.');
+          console.error('Gagal menyinkronkan landing_settings ke Firestore:', err);
+          showToast(formatCloudSyncError(err, payloadBytes));
+          return false;
         }
       },
 
-      async pushSingleCouple(coupleObj) {
-        if (!this.isAdmin || !coupleObj || !coupleObj.slug) return;
+      async pushSingleCouple(coupleObj, silentSuccess) {
+        if (!this.isAdmin || !coupleObj || !coupleObj.slug) return false;
+        let payloadBytes = 0;
         try {
-          const cleanCouple = JSON.parse(JSON.stringify(coupleObj));
+          let cleanCouple = JSON.parse(JSON.stringify(coupleObj));
           delete cleanCouple.wishes;
-          cleanCouple.updatedAtMs = Date.now();
 
+          cleanCouple = await compactObjectImages(cleanCouple, 760, 62000, '');
+          payloadBytes = getUtf8ByteSize(cleanCouple);
+
+          // If many gallery photos were uploaded, apply adaptive tighter compression automatically
+          if (payloadBytes > 900 * 1024) {
+            cleanCouple = await compactObjectImages(cleanCouple, 600, 38000, '');
+            payloadBytes = getUtf8ByteSize(cleanCouple);
+          }
+          if (payloadBytes > 950 * 1024) {
+            cleanCouple = await compactObjectImages(cleanCouple, 480, 26000, '');
+            payloadBytes = getUtf8ByteSize(cleanCouple);
+          }
+
+          cleanCouple.updatedAtMs = Date.now();
           await setDoc(publicDoc('invitation_settings', coupleObj.slug), cleanCouple, { merge: true });
-          const ordered = getOrderedCoupleProfiles(coupleObj);
+
+          const ordered = getOrderedCoupleProfiles(cleanCouple);
           await setDoc(publicDoc('couples_registry', coupleObj.slug), {
-            slug: coupleObj.slug,
+            slug: cleanCouple.slug,
             pairTitle: ordered.pairTitle,
-            themeId: coupleObj.themeId,
-            displayDate: coupleObj.displayDate,
+            themeId: cleanCouple.themeId,
+            displayDate: cleanCouple.displayDate,
             updatedAtMs: Date.now()
           }, { merge: true });
+
+          // Persist compacted images locally so future syncs are instant
+          const preservedWishes = APP_STATE.couples[coupleObj.slug]?.wishes || [];
+          APP_STATE.couples[coupleObj.slug] = createDefaultCoupleData({
+            ...cleanCouple,
+            wishes: preservedWishes
+          });
+          saveStateToStorage(coupleObj.slug, true);
+
+          if (!silentSuccess) {
+            const kb = Math.round(payloadBytes / 1024);
+            showToast(`Undangan "${ordered.pairTitle}" tersinkron ke Cloud (${kb} KB)!`);
+          }
+          return true;
         } catch (err) {
-          console.warn('Gagal menyinkronkan invitation_settings ke Firestore:', err);
-          showToast('Peringatan: Gagal menyimpan ke Cloud (cek ukuran foto atau koneksi).');
+          console.error('Gagal menyinkronkan invitation_settings ke Firestore:', err);
+          showToast(formatCloudSyncError(err, payloadBytes));
+          return false;
         }
       },
 
       async pushCouples(couplesMap, specificSlug) {
-        if (!this.isAdmin || !couplesMap) return;
+        if (!this.isAdmin || !couplesMap) return false;
         if (specificSlug && couplesMap[specificSlug]) {
-          await this.pushSingleCouple(couplesMap[specificSlug]);
-          return;
+          return await this.pushSingleCouple(couplesMap[specificSlug], false);
         }
         const slugs = Object.keys(couplesMap);
+        let allOk = true;
         for (const s of slugs) {
-          await this.pushSingleCouple(couplesMap[s]);
+          const ok = await this.pushSingleCouple(couplesMap[s], true);
+          if (!ok) allOk = false;
         }
+        return allOk;
       },
 
       async submitGuestWish(coupleSlug, wishObj) {
@@ -6227,10 +6380,12 @@
           showToast('Silakan login sebagai Admin terlebih dahulu.');
           return;
         }
-        showToast('Menyinkronkan seluruh data ke Cloud Firestore...');
-        await FirebaseSync.pushLandingConfig(APP_STATE.landingConfig);
-        await FirebaseSync.pushCouples(APP_STATE.couples);
-        showToast('Seluruh data Undangan & Landing Page berhasil tersinkron ke Cloud!');
+        showToast('Mengompresi gambar & menyinkronkan ke Cloud Firestore...');
+        const okLanding = await FirebaseSync.pushLandingConfig(APP_STATE.landingConfig);
+        const okCouples = await FirebaseSync.pushCouples(APP_STATE.couples);
+        if (okLanding && okCouples) {
+          showToast('Seluruh data Undangan & Landing Page berhasil tersinkron ke Cloud!');
+        }
       }
     });
   </script>
