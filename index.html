@@ -402,9 +402,9 @@
   <div id="toast-box" class="fixed top-4 left-1/2 -translate-x-1/2 z-[120] hidden max-w-[92vw] text-center px-4 py-2.5 rounded-full bg-stone-900 text-white text-xs sm:text-sm font-medium shadow-xl border border-stone-700/70 transition-all"></div>
 
   <!-- =========================================================================
-       VIEW 1: SS INVITIA SAAS LANDING PAGE (CLEAN & HIGH-CONVERTING STOREFRONT)
+       VIEW 1: SS INVITIA SAAS LANDING PAGE (HIDDEN BY DEFAULT UNTIL ROUTED TO #/)
        ========================================================================= -->
-  <div id="landing-view" class="min-h-screen relative">
+  <div id="landing-view" class="hidden min-h-screen relative">
     <!-- Clean Sticky Navbar (Zero Admin Buttons on Public Storefront) -->
     <header class="sticky top-0 z-40 backdrop-blur-md border-b" style="background-color: color-mix(in srgb, var(--lp-bg) 90%, transparent); border-color: var(--lp-border);">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
@@ -464,20 +464,20 @@
       </button>
     </div>
 
-    <!-- COVER GATE (SEAMLESS EDITORIAL COVER — NO LANDING OR ADMIN LINKS) -->
-    <div id="cover-gate" class="fixed inset-0 z-50 flex flex-col items-center justify-center p-5 text-center transition-all duration-700 overflow-y-auto" style="background-color: var(--bg-primary, #f3f4f6); color: var(--text-primary, #23262d);">
+    <!-- COVER GATE (HIDDEN BY DEFAULT & NO HARDCODED DEFAULT COUPLE TEXT) -->
+    <div id="cover-gate" class="hidden fixed inset-0 z-50 flex flex-col items-center justify-center p-5 text-center transition-all duration-700 overflow-y-auto" style="background-color: var(--bg-primary, #f3f4f6); color: var(--text-primary, #23262d);">
       <div class="absolute inset-0 bg-cover bg-center opacity-30 pointer-events-none" id="cover-bg-image"></div>
       <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(circle at 50% 35%, transparent 0%, var(--bg-primary) 88%);"></div>
 
       <!-- Cover Center Container -->
       <div id="cover-card-box" class="cover-card-shell relative z-10 max-w-sm w-full rounded-3xl p-7 sm:p-9 space-y-5 overflow-hidden" style="background: var(--bg-card); backdrop-filter: blur(14px);">
-        <p id="cover-subtitle" class="text-[11px] uppercase tracking-[0.28em] font-semibold" style="color: var(--accent);">The Wedding of</p>
-        <h1 id="cover-couple-names" class="font-script text-5xl sm:text-6xl leading-tight py-1" style="color: var(--text-primary);">Raditya &amp; Sekar</h1>
-        <p id="cover-date-text" class="font-heading text-base sm:text-lg font-semibold tracking-wide" style="color: var(--text-secondary);">Sabtu, 24 Oktober 2026</p>
+        <p id="cover-subtitle" class="text-[11px] uppercase tracking-[0.28em] font-semibold" style="color: var(--accent);"></p>
+        <h1 id="cover-couple-names" class="font-script text-5xl sm:text-6xl leading-tight py-1" style="color: var(--text-primary);"></h1>
+        <p id="cover-date-text" class="font-heading text-base sm:text-lg font-semibold tracking-wide" style="color: var(--text-secondary);"></p>
 
         <div class="py-3.5 px-4 rounded-2xl" style="background: var(--bg-secondary);">
-          <p id="cover-to-label" class="text-[10px] uppercase tracking-[0.18em]" style="color: var(--text-secondary);">Kepada Yth. Bapak/Ibu/Saudara/i</p>
-          <p id="cover-guest-name" class="font-heading text-xl font-bold mt-1" style="color: var(--text-primary);">Tamu Undangan</p>
+          <p id="cover-to-label" class="text-[10px] uppercase tracking-[0.18em]" style="color: var(--text-secondary);"></p>
+          <p id="cover-guest-name" class="font-heading text-xl font-bold mt-1" style="color: var(--text-primary);"></p>
         </div>
 
         <button type="button" id="btn-open-invitation" class="w-full py-3.5 px-6 rounded-full text-white text-xs uppercase tracking-[0.18em] font-semibold shadow-lg transition transform hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-2" style="background: var(--accent);">
@@ -491,7 +491,7 @@
     <main id="invitation-content" class="max-w-[480px] mx-auto px-0 pt-0 space-y-2"></main>
 
     <!-- BOTTOM FLOATING ICON NAVIGATION BAR (DYNAMICALLY ORDERED & AUTO-HIDES DISABLED SECTIONS) -->
-    <nav id="quick-nav-bar" class="fixed bottom-3.5 left-1/2 -translate-x-1/2 z-40 max-w-[95vw] overflow-x-auto px-2.5 py-1.5 rounded-full shadow-2xl backdrop-blur-md flex items-center gap-1" style="background: var(--bg-card);"></nav>
+    <nav id="quick-nav-bar" class="hidden fixed bottom-3.5 left-1/2 -translate-x-1/2 z-40 max-w-[95vw] overflow-x-auto px-2.5 py-1.5 rounded-full shadow-2xl backdrop-blur-md flex items-center gap-1" style="background: var(--bg-card);"></nav>
   </div>
 
   <!-- =========================================================================
@@ -673,7 +673,7 @@
       <div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-3xl px-4 py-3 rounded-2xl bg-stone-900 text-white shadow-2xl flex items-center justify-between gap-3">
         <div class="text-xs">
           <span class="text-stone-400">Mengedit:</span>
-          <strong id="editor-footer-couple-name" class="text-amber-300 ml-1">Raditya &amp; Sekar</strong>
+          <strong id="editor-footer-couple-name" class="text-amber-300 ml-1"></strong>
         </div>
         <div class="flex items-center gap-2">
           <button type="button" id="btn-editor-export-excel" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition">
@@ -1980,7 +1980,9 @@
     }
 
     const APP_STATE = {
-      activeCoupleSlug: 'raditya-sekar',
+      requestedCoupleSlug: '',
+      pendingCoupleSlug: '',
+      activeCoupleSlug: '',
       activeGuestSlug: '',
       activeGuestName: 'Tamu Undangan',
       editingCoupleSlug: 'raditya-sekar',
@@ -2234,7 +2236,8 @@
         APP_STATE.couples = createSeedCouples();
       }
       const validSlugs = Object.keys(APP_STATE.couples);
-      if (!APP_STATE.couples[APP_STATE.activeCoupleSlug]) {
+      // Jangan timpa activeCoupleSlug jika user sedang membuka link #/pasangan tertentu
+      if (!APP_STATE.requestedCoupleSlug && !APP_STATE.couples[APP_STATE.activeCoupleSlug]) {
         APP_STATE.activeCoupleSlug = validSlugs[0];
       }
       if (!APP_STATE.couples[APP_STATE.editingCoupleSlug]) {
@@ -3278,8 +3281,73 @@
     }
 
     // =========================================================================
-    // 8. RENDER INVITATION PAGE (WITH PER-SECTION TEXTS, FONTS & ANIMATIONS)
+    // 8. RENDER INVITATION PAGE (DIRECT COUPLE LOAD — ZERO DEFAULT DISPLAY)
     // =========================================================================
+    function renderInvitationLoadingState(coupleSlug) {
+      const coverGate = document.getElementById('cover-gate');
+      const floatCtrls = document.getElementById('inv-floating-controls');
+      const navBar = document.getElementById('quick-nav-bar');
+      const mainEl = document.getElementById('invitation-content');
+
+      if (coverGate) coverGate.classList.add('hidden');
+      if (floatCtrls) floatCtrls.classList.add('hidden');
+      if (navBar) navBar.classList.add('hidden');
+
+      const invView = document.getElementById('invitation-view');
+      if (invView) {
+        invView.style.backgroundColor = '#faf7f2';
+        invView.style.color = '#1c1917';
+        invView.className = 'min-h-screen relative pb-24';
+      }
+
+      if (mainEl) {
+        mainEl.innerHTML = `
+          <div class="min-h-screen flex flex-col items-center justify-center p-6 text-center space-y-3">
+            <div class="w-9 h-9 rounded-full border-2 border-stone-300 border-t-stone-800 animate-spin"></div>
+            <p class="font-heading text-xl font-bold text-stone-800">Memuat Undangan...</p>
+            <p class="text-[11px] font-mono text-stone-400">#/${escapeHtml(coupleSlug)}/</p>
+          </div>
+        `;
+      }
+    }
+
+    function renderInvitationNotFoundState(coupleSlug) {
+      const coverGate = document.getElementById('cover-gate');
+      const floatCtrls = document.getElementById('inv-floating-controls');
+      const navBar = document.getElementById('quick-nav-bar');
+      const mainEl = document.getElementById('invitation-content');
+
+      if (coverGate) coverGate.classList.add('hidden');
+      if (floatCtrls) floatCtrls.classList.add('hidden');
+      if (navBar) navBar.classList.add('hidden');
+
+      const invView = document.getElementById('invitation-view');
+      if (invView) {
+        invView.style.backgroundColor = '#faf7f2';
+        invView.style.color = '#1c1917';
+        invView.className = 'min-h-screen relative pb-24';
+      }
+
+      if (mainEl) {
+        mainEl.innerHTML = `
+          <div class="min-h-screen flex flex-col items-center justify-center p-6 text-center">
+            <div class="max-w-sm w-full bg-white rounded-3xl p-8 shadow-xl border border-stone-200 space-y-4">
+              <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-800 mx-auto flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+              </div>
+              <h2 class="font-heading text-2xl font-bold text-stone-900">Undangan Tidak Ditemukan</h2>
+              <p class="text-xs text-stone-500 leading-relaxed">
+                Tautan undangan <span class="font-mono font-semibold text-stone-700">#/${escapeHtml(coupleSlug)}/</span> belum tersedia atau telah dihapus.
+              </p>
+              <button type="button" data-route="#/" class="w-full py-3 px-5 rounded-full bg-stone-900 hover:bg-stone-800 text-white text-xs font-bold transition">
+                Kembali ke Beranda
+              </button>
+            </div>
+          </div>
+        `;
+      }
+    }
+
     function renderPublicWishesListHtml(couple) {
       const visibleWishes = (couple.wishes || []).filter((w) => !w.hidden);
       if (visibleWishes.length === 0) {
@@ -3311,6 +3379,8 @@
 
     function renderInvitationPage(couple, guestSlug) {
       if (!couple) return;
+      APP_STATE.requestedCoupleSlug = couple.slug;
+      APP_STATE.pendingCoupleSlug = '';
       APP_STATE.activeCoupleSlug = couple.slug;
       APP_STATE.activeGuestSlug = guestSlug || '';
 
@@ -3356,8 +3426,8 @@
       if (coverToLbl) coverToLbl.textContent = couple.sectionTexts?.hero?.coverToLabel || 'Kepada Yth. Bapak/Ibu/Saudara/i';
       if (coverGuest) coverGuest.textContent = displayGuest;
       if (coverOpenBtnLbl) coverOpenBtnLbl.textContent = couple.sectionTexts?.hero?.openBtnText || 'Buka Undangan';
-      if (coverBg && couple.coverImage) {
-        coverBg.style.backgroundImage = `url('${couple.coverImage}')`;
+      if (coverBg) {
+        coverBg.style.backgroundImage = couple.coverImage ? `url('${couple.coverImage}')` : 'none';
       }
 
       const orderList = normalizeSectionOrder(couple.sectionOrder);
@@ -3365,6 +3435,7 @@
 
       const navBar = document.getElementById('quick-nav-bar');
       if (navBar) {
+        navBar.classList.remove('hidden');
         navBar.innerHTML = visibleKeys.map((secKey) => {
           const meta = NAV_ICON_META[secKey];
           if (!meta) return '';
@@ -5230,7 +5301,7 @@
     }
 
     // =========================================================================
-    // 12. HASH ROUTER & VIEW CONTROLLER
+    // 12. HASH ROUTER & VIEW CONTROLLER (DIRECT COUPLE ROUTE WITHOUT DEFAULT)
     // =========================================================================
     function navigateToRoute(newHash) {
       window.location.hash = newHash;
@@ -5248,6 +5319,8 @@
       const dashboardView = document.getElementById('dashboard-view');
 
       if (segments.length === 0) {
+        APP_STATE.requestedCoupleSlug = '';
+        APP_STATE.pendingCoupleSlug = '';
         stopAllMusic();
         landingView?.classList.remove('hidden');
         invitationView?.classList.add('hidden');
@@ -5259,6 +5332,8 @@
 
       const firstSeg = segments[0].toLowerCase();
       if (firstSeg === 'admin' || firstSeg === 'dashboard' || firstSeg === 'landing-admin') {
+        APP_STATE.requestedCoupleSlug = '';
+        APP_STATE.pendingCoupleSlug = '';
         stopAllMusic();
         landingView?.classList.add('hidden');
         invitationView?.classList.add('hidden');
@@ -5280,6 +5355,8 @@
       }
 
       if (segments[1] && segments[1].toLowerCase() === 'admin') {
+        APP_STATE.requestedCoupleSlug = '';
+        APP_STATE.pendingCoupleSlug = '';
         stopAllMusic();
         const slugTarget = segments[0];
         if (!APP_STATE.couples[slugTarget]) {
@@ -5295,9 +5372,13 @@
         return;
       }
 
+      // Direct couple route: #/pasangan or #/pasangan/tamu
       const coupleSlug = segments[0];
       const guestSlug = segments[1] || '';
-      const couple = APP_STATE.couples[coupleSlug] || Object.values(APP_STATE.couples)[0];
+
+      APP_STATE.requestedCoupleSlug = coupleSlug;
+      APP_STATE.activeCoupleSlug = coupleSlug;
+      APP_STATE.activeGuestSlug = guestSlug;
 
       landingView?.classList.add('hidden');
       dashboardView?.classList.add('hidden');
@@ -5305,10 +5386,22 @@
 
       const coverGate = document.getElementById('cover-gate');
       const floatCtrls = document.getElementById('inv-floating-controls');
-      if (coverGate) coverGate.classList.remove('hidden');
       if (floatCtrls) floatCtrls.classList.add('hidden');
 
-      renderInvitationPage(couple, guestSlug);
+      const exactCouple = APP_STATE.couples[coupleSlug];
+      if (exactCouple) {
+        // Data pasangan sudah tersedia: langsung isi & tampilkan tanpa layar default
+        renderInvitationPage(exactCouple, guestSlug);
+        if (coverGate) coverGate.classList.remove('hidden');
+      } else {
+        // Data pasangan belum ada di cache lokal: muat langsung dari Cloud tanpa menampilkan pasangan default
+        renderInvitationLoadingState(coupleSlug);
+        APP_STATE.pendingCoupleSlug = coupleSlug;
+        if (window.FirebaseSync && typeof window.FirebaseSync.fetchCoupleBySlug === 'function') {
+          window.FirebaseSync.fetchCoupleBySlug(coupleSlug);
+        }
+      }
+
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
@@ -5483,7 +5576,6 @@
           return;
         }
 
-        // Jika pasangan ini tersimpan di Cloud Firestore, wajib login Admin Cloud agar tidak muncul lagi saat sinkron
         if (
           window.FirebaseSync &&
           !window.FirebaseSync.isAdmin &&
@@ -5494,7 +5586,6 @@
           return;
         }
 
-        // Konfirmasi 2-klik aman di semua browser/iframe tanpa terblokir window.confirm()
         if (delCoupleBtn.dataset.confirmPending !== 'true') {
           delCoupleBtn.dataset.confirmPending = 'true';
           delCoupleBtn.textContent = 'Yakin?';
@@ -6009,6 +6100,7 @@
     import {
       getFirestore,
       doc,
+      getDoc,
       setDoc,
       addDoc,
       updateDoc,
@@ -6105,6 +6197,46 @@
 
       hasCloudCouple(slug) {
         return cloudCoupleSlugs.has(slug);
+      },
+
+      async fetchCoupleBySlug(slug) {
+        if (!slug) return false;
+        try {
+          const docSnap = await getDoc(publicDoc('invitation_settings', slug));
+          if (docSnap.exists()) {
+            const existingWishes = APP_STATE.couples[slug] ? APP_STATE.couples[slug].wishes : [];
+            const coupleObj = createDefaultCoupleData({
+              ...docSnap.data(),
+              slug,
+              wishes: existingWishes
+            });
+            APP_STATE.couples[slug] = coupleObj;
+            cloudCoupleSlugs.add(slug);
+            try {
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(APP_STATE.couples));
+            } catch (e) {}
+
+            if (APP_STATE.requestedCoupleSlug === slug) {
+              const invView = document.getElementById('invitation-view');
+              const coverGate = document.getElementById('cover-gate');
+              invView?.classList.remove('hidden');
+              renderInvitationPage(coupleObj, APP_STATE.activeGuestSlug);
+              if (coverGate) coverGate.classList.remove('hidden');
+            }
+            return true;
+          } else {
+            if (APP_STATE.requestedCoupleSlug === slug && !APP_STATE.couples[slug]) {
+              renderInvitationNotFoundState(slug);
+            }
+            return false;
+          }
+        } catch (err) {
+          console.warn('Gagal mengambil data pasangan langsung:', err.message);
+          if (APP_STATE.requestedCoupleSlug === slug && !APP_STATE.couples[slug]) {
+            renderInvitationNotFoundState(slug);
+          }
+          return false;
+        }
       },
 
       updateAuthUI() {
@@ -6352,6 +6484,10 @@
 
     window.FirebaseSync = FirebaseSync;
 
+    if (APP_STATE.pendingCoupleSlug) {
+      FirebaseSync.fetchCoupleBySlug(APP_STATE.pendingCoupleSlug);
+    }
+
     onAuthStateChanged(auth, (user) => {
       FirebaseSync.currentUser = user;
       FirebaseSync.isAdmin = Boolean(user && !user.isAnonymous);
@@ -6424,14 +6560,18 @@
       const dashView = document.getElementById('dashboard-view');
 
       if (invView && !invView.classList.contains('hidden')) {
-        const currentCouple = APP_STATE.couples[APP_STATE.activeCoupleSlug];
+        const targetSlug = APP_STATE.requestedCoupleSlug || APP_STATE.activeCoupleSlug;
+        const currentCouple = APP_STATE.couples[targetSlug];
         const coverGate = document.getElementById('cover-gate');
-        const wasCoverOpened = coverGate && coverGate.classList.contains('hidden');
+        const wasPending = Boolean(APP_STATE.pendingCoupleSlug === targetSlug);
+        const wasCoverOpened = !wasPending && coverGate && coverGate.classList.contains('hidden');
         if (currentCouple) {
           renderInvitationPage(currentCouple, APP_STATE.activeGuestSlug);
           if (wasCoverOpened && coverGate) {
             coverGate.classList.add('hidden');
             document.getElementById('inv-floating-controls')?.classList.remove('hidden');
+          } else if (coverGate) {
+            coverGate.classList.remove('hidden');
           }
         }
       } else if (dashView && !dashView.classList.contains('hidden') && APP_STATE.dashboardMode === 'couples' && !isTyping) {
