@@ -540,7 +540,7 @@
           <span id="fb-status-dot" class="w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse"></span>
           <div>
             <p id="fb-status-title" class="text-xs font-bold text-stone-900">Menghubungkan ke Firebase (ssinvitia)...</p>
-            <p id="fb-status-desc" class="text-[11px] text-stone-500">Login dengan akun Email/Password Admin Firebase untuk menyimpan perubahan ke Cloud.</p>
+            <p id="fb-status-desc" class="text-[11px] text-stone-500">Login dengan akun Email/Password Admin Firebase untuk menyimpan &amp; menghapus data di Cloud.</p>
           </div>
         </div>
 
@@ -747,7 +747,6 @@
       }
     }
 
-    // Adaptive Canvas Image Compressor so images stay sharp AND fit comfortably inside Firestore 1MB limit
     function compressImageDataUrl(rawDataUrl, opts) {
       const maxDim = (opts && opts.maxDim) || 800;
       const maxBytes = (opts && opts.maxBytes) || 68000;
@@ -802,7 +801,6 @@
               if (candidate.length <= maxBytes) break;
             }
 
-            // If still above maxBytes, scale down dimensions by 25% once more
             if (bestUrl.length > maxBytes && canvas.width > 280) {
               const smallCanvas = document.createElement('canvas');
               smallCanvas.width = Math.round(canvas.width * 0.72);
@@ -1933,19 +1931,8 @@
       return merged;
     }
 
-    const APP_STATE = {
-      activeCoupleSlug: 'raditya-sekar',
-      activeGuestSlug: '',
-      activeGuestName: 'Tamu Undangan',
-      editingCoupleSlug: 'raditya-sekar',
-      activeEditorTab: 'theme-anim',
-      activeSectionFilter: 'all',
-      wishModFilter: 'all',
-      dashboardMode: 'couples',
-      activeLpTab: 'brand-wa-color',
-      landingThemeFilter: 'all',
-      landingConfig: null,
-      couples: {
+    function createSeedCouples() {
+      return {
         'raditya-sekar': createDefaultCoupleData({ slug: 'raditya-sekar' }),
         'andi-maya': createDefaultCoupleData({
           slug: 'andi-maya',
@@ -1989,7 +1976,22 @@
           },
           choreography: { ...WEDDING_THEMES['midnight-velvet'].choreography }
         })
-      }
+      };
+    }
+
+    const APP_STATE = {
+      activeCoupleSlug: 'raditya-sekar',
+      activeGuestSlug: '',
+      activeGuestName: 'Tamu Undangan',
+      editingCoupleSlug: 'raditya-sekar',
+      activeEditorTab: 'theme-anim',
+      activeSectionFilter: 'all',
+      wishModFilter: 'all',
+      dashboardMode: 'couples',
+      activeLpTab: 'brand-wa-color',
+      landingThemeFilter: 'all',
+      landingConfig: null,
+      couples: createSeedCouples()
     };
 
     const STORAGE_KEY = 'ss_invitia_couples_v7';
@@ -2226,18 +2228,35 @@
       }
     }
 
+    function ensureValidActiveCoupleSlugs() {
+      const slugs = Object.keys(APP_STATE.couples);
+      if (slugs.length === 0) {
+        APP_STATE.couples = createSeedCouples();
+      }
+      const validSlugs = Object.keys(APP_STATE.couples);
+      if (!APP_STATE.couples[APP_STATE.activeCoupleSlug]) {
+        APP_STATE.activeCoupleSlug = validSlugs[0];
+      }
+      if (!APP_STATE.couples[APP_STATE.editingCoupleSlug]) {
+        APP_STATE.editingCoupleSlug = validSlugs[0];
+      }
+    }
+
     function loadStateFromStorage() {
       try {
         const rawCouples = localStorage.getItem(STORAGE_KEY);
         if (rawCouples) {
           const parsed = JSON.parse(rawCouples);
-          if (parsed && typeof parsed === 'object') {
+          if (parsed && typeof parsed === 'object' && Object.keys(parsed).length > 0) {
+            const nextCouples = {};
             Object.keys(parsed).forEach((slug) => {
-              APP_STATE.couples[slug] = createDefaultCoupleData({ ...parsed[slug], slug });
+              nextCouples[slug] = createDefaultCoupleData({ ...parsed[slug], slug });
             });
+            APP_STATE.couples = nextCouples;
           }
         }
       } catch (e) {}
+      ensureValidActiveCoupleSlugs();
 
       try {
         const rawLanding = localStorage.getItem(LANDING_STORAGE_KEY);
@@ -2472,6 +2491,11 @@
       const bodyEl = document.getElementById('landing-dynamic-body');
       if (!bodyEl) return;
 
+      const demoCoupleSlug = Object.keys(APP_STATE.couples)[0] || 'raditya-sekar';
+      const demoCouple = APP_STATE.couples[demoCoupleSlug];
+      const demoCoupleTitle = demoCouple ? getOrderedCoupleProfiles(demoCouple).pairTitle : 'Raditya & Sekar';
+      const demoCoupleDate = demoCouple ? demoCouple.displayDate : 'Sabtu, 24 Oktober 2026';
+
       const waSvg = '<svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>';
 
       const featureIcons = [
@@ -2507,7 +2531,7 @@
                   ${waSvg}
                   <span>${escapeHtml(cfg.heroCtaPrimary)}</span>
                 </a>
-                <button type="button" data-route="#/raditya-sekar/" class="px-6 py-3.5 rounded-full lp-surface border text-xs sm:text-sm font-bold hover:opacity-80 transition flex items-center gap-2">
+                <button type="button" data-route="#/${escapeHtml(demoCoupleSlug)}/" class="px-6 py-3.5 rounded-full lp-surface border text-xs sm:text-sm font-bold hover:opacity-80 transition flex items-center gap-2">
                   <svg class="w-4 h-4 lp-accent-text" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                   <span>${escapeHtml(cfg.heroCtaSecondary)}</span>
                 </button>
@@ -2536,9 +2560,9 @@
                     <img src="${escapeHtml(cfg.hero.showcaseImage)}" alt="Pratinjau Undangan Digital" class="w-full h-full object-cover" />
                     <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent flex flex-col justify-end p-6 text-white text-center">
                       <span class="text-[10px] uppercase tracking-[0.25em] text-amber-200 font-semibold">The Wedding of</span>
-                      <p class="font-script text-4xl mt-1">Raditya &amp; Sekar</p>
-                      <p class="text-[11px] text-white/85 mt-1">Sabtu, 24 Oktober 2026</p>
-                      <button type="button" data-route="#/raditya-sekar/" class="mt-4 w-full py-2.5 rounded-full bg-white text-stone-900 text-xs font-bold shadow hover:bg-stone-100 transition">
+                      <p class="font-script text-4xl mt-1">${escapeHtml(demoCoupleTitle)}</p>
+                      <p class="text-[11px] text-white/85 mt-1">${escapeHtml(demoCoupleDate)}</p>
+                      <button type="button" data-route="#/${escapeHtml(demoCoupleSlug)}/" class="mt-4 w-full py-2.5 rounded-full bg-white text-stone-900 text-xs font-bold shadow hover:bg-stone-100 transition">
                         Buka Contoh Undangan →
                       </button>
                     </div>
@@ -5319,7 +5343,8 @@
       const previewThemeBtn = e.target.closest('[data-preview-theme]');
       if (previewThemeBtn) {
         const themeId = previewThemeBtn.getAttribute('data-preview-theme');
-        const demoCouple = APP_STATE.couples['raditya-sekar'] || Object.values(APP_STATE.couples)[0];
+        const firstSlug = Object.keys(APP_STATE.couples)[0];
+        const demoCouple = APP_STATE.couples['raditya-sekar'] || (firstSlug ? APP_STATE.couples[firstSlug] : null);
         if (demoCouple && WEDDING_THEMES[themeId]) {
           demoCouple.themeId = themeId;
           demoCouple.customShape = null;
@@ -5434,7 +5459,8 @@
       }
 
       if (e.target.closest('#btn-download-sample-excel')) {
-        const sampleCouple = APP_STATE.couples['raditya-sekar'] || Object.values(APP_STATE.couples)[0];
+        const firstSlug = Object.keys(APP_STATE.couples)[0];
+        const sampleCouple = APP_STATE.couples['raditya-sekar'] || APP_STATE.couples[firstSlug];
         exportCoupleToExcel(sampleCouple);
         return;
       }
@@ -5446,17 +5472,53 @@
         renderDashboardView(true);
         return;
       }
+
       const delCoupleBtn = e.target.closest('[data-delete-couple]');
       if (delCoupleBtn) {
         const slugToDel = delCoupleBtn.getAttribute('data-delete-couple');
+        if (!slugToDel || !APP_STATE.couples[slugToDel]) return;
+
         if (Object.keys(APP_STATE.couples).length <= 1) {
           showToast('Minimal harus menyisakan 1 undangan pasangan.');
           return;
         }
+
+        // Jika pasangan ini tersimpan di Cloud Firestore, wajib login Admin Cloud agar tidak muncul lagi saat sinkron
+        if (
+          window.FirebaseSync &&
+          !window.FirebaseSync.isAdmin &&
+          typeof window.FirebaseSync.hasCloudCouple === 'function' &&
+          window.FirebaseSync.hasCloudCouple(slugToDel)
+        ) {
+          showToast('Data ini tersimpan di Cloud Firebase. Login Admin Cloud terlebih dahulu untuk menghapus permanen.');
+          return;
+        }
+
+        // Konfirmasi 2-klik aman di semua browser/iframe tanpa terblokir window.confirm()
+        if (delCoupleBtn.dataset.confirmPending !== 'true') {
+          delCoupleBtn.dataset.confirmPending = 'true';
+          delCoupleBtn.textContent = 'Yakin?';
+          delCoupleBtn.className = 'py-2 px-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition';
+          setTimeout(() => {
+            if (delCoupleBtn && delCoupleBtn.isConnected && delCoupleBtn.dataset.confirmPending === 'true') {
+              delCoupleBtn.dataset.confirmPending = 'false';
+              delCoupleBtn.textContent = 'Hapus';
+              delCoupleBtn.className = 'py-2 px-2 rounded-xl bg-red-100 hover:bg-red-200 text-red-700 text-xs font-semibold transition';
+            }
+          }, 3500);
+          return;
+        }
+
         delete APP_STATE.couples[slugToDel];
-        saveStateToStorage();
+        ensureValidActiveCoupleSlugs();
+        saveStateToStorage(null, true);
         renderCouplesRegistryGrid();
-        showToast(`Undangan "${slugToDel}" telah dihapus.`);
+
+        if (window.FirebaseSync && typeof window.FirebaseSync.deleteCouple === 'function') {
+          window.FirebaseSync.deleteCouple(slugToDel);
+        } else {
+          showToast(`Undangan "${slugToDel}" telah dihapus.`);
+        }
         return;
       }
 
@@ -5975,8 +6037,8 @@
 
     let activeWishUnsub = null;
     let activeWishSlug = '';
+    const cloudCoupleSlugs = new Set();
 
-    // Recursively compresses any oversized Base64 image inside an object so Firestore 1MB limit is never exceeded
     async function compactObjectImages(node, maxDim, maxBytes, parentKey) {
       if (!node) return node;
       if (typeof node === 'string') {
@@ -6041,6 +6103,10 @@
       currentUser: null,
       isAdmin: false,
 
+      hasCloudCouple(slug) {
+        return cloudCoupleSlugs.has(slug);
+      },
+
       updateAuthUI() {
         const dot = document.getElementById('fb-status-dot');
         const title = document.getElementById('fb-status-title');
@@ -6053,13 +6119,13 @@
         if (this.isAdmin && this.currentUser) {
           dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500';
           title.textContent = `Terhubung ke Cloud Firestore • Admin: ${this.currentUser.email}`;
-          desc.textContent = 'Gambar otomatis dikompresi ringan (<1 MB) dan tersinkron real-time ke Firebase.';
+          desc.textContent = 'Perubahan (tambah, edit, maupun hapus) tersinkron permanen ke Firebase Cloud.';
           loginForm.classList.add('hidden');
           loggedInBox.classList.remove('hidden');
         } else {
           dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-500';
           title.textContent = 'Firebase Aktif (Mode Baca Publik / Tamu)';
-          desc.textContent = 'Login dengan akun Email/Password Admin Firebase untuk menyinkronkan edit ke Cloud.';
+          desc.textContent = 'Login dengan akun Email/Password Admin Firebase untuk menyimpan & menghapus data di Cloud.';
           loginForm.classList.remove('hidden');
           loggedInBox.classList.add('hidden');
         }
@@ -6073,7 +6139,6 @@
           cleanPayload = await compactObjectImages(cleanPayload, 760, 58000, '');
           payloadBytes = getUtf8ByteSize(cleanPayload);
 
-          // Second pass tighter compression if 22 catalog thumbnails still push total near 920 KB
           if (payloadBytes > 900 * 1024) {
             cleanPayload = await compactObjectImages(cleanPayload, 560, 22000, '');
             payloadBytes = getUtf8ByteSize(cleanPayload);
@@ -6082,7 +6147,6 @@
           cleanPayload.updatedAtMs = Date.now();
           await setDoc(publicDoc('landing_settings', 'main'), cleanPayload, { merge: true });
 
-          // Update local state with compacted images so subsequent saves are instant
           APP_STATE.landingConfig = mergeLandingConfig(cleanPayload);
           saveLandingConfigToStorage(true);
 
@@ -6106,7 +6170,6 @@
           cleanCouple = await compactObjectImages(cleanCouple, 760, 62000, '');
           payloadBytes = getUtf8ByteSize(cleanCouple);
 
-          // If many gallery photos were uploaded, apply adaptive tighter compression automatically
           if (payloadBytes > 900 * 1024) {
             cleanCouple = await compactObjectImages(cleanCouple, 600, 38000, '');
             payloadBytes = getUtf8ByteSize(cleanCouple);
@@ -6128,7 +6191,8 @@
             updatedAtMs: Date.now()
           }, { merge: true });
 
-          // Persist compacted images locally so future syncs are instant
+          cloudCoupleSlugs.add(coupleObj.slug);
+
           const preservedWishes = APP_STATE.couples[coupleObj.slug]?.wishes || [];
           APP_STATE.couples[coupleObj.slug] = createDefaultCoupleData({
             ...cleanCouple,
@@ -6160,6 +6224,25 @@
           if (!ok) allOk = false;
         }
         return allOk;
+      },
+
+      async deleteCouple(slug) {
+        if (!slug) return false;
+        if (!this.isAdmin) {
+          showToast(`Undangan "${slug}" dihapus dari penyimpanan lokal browser.`);
+          return false;
+        }
+        try {
+          await deleteDoc(publicDoc('invitation_settings', slug));
+          await deleteDoc(publicDoc('couples_registry', slug));
+          cloudCoupleSlugs.delete(slug);
+          showToast(`Undangan "${slug}" berhasil dihapus permanen dari Cloud & Lokal!`);
+          return true;
+        } catch (err) {
+          console.error('Gagal menghapus pasangan di Firestore:', err);
+          showToast(formatCloudSyncError(err, 0));
+          return false;
+        }
       },
 
       async submitGuestWish(coupleSlug, wishObj) {
@@ -6302,23 +6385,34 @@
     });
 
     onSnapshot(publicCol('invitation_settings'), (snapshot) => {
-      if (snapshot.empty) return;
-      let hasChanges = false;
-
+      cloudCoupleSlugs.clear();
       snapshot.forEach((docSnap) => {
-        const slug = docSnap.id;
-        const data = docSnap.data();
-        const existingWishes = APP_STATE.couples[slug] ? APP_STATE.couples[slug].wishes : [];
-        APP_STATE.couples[slug] = createDefaultCoupleData({
-          ...data,
-          slug,
-          wishes: existingWishes
-        });
-        hasChanges = true;
+        cloudCoupleSlugs.add(docSnap.id);
+      });
+
+      let hasChanges = false;
+      snapshot.docChanges().forEach((change) => {
+        const slug = change.doc.id;
+        if (change.type === 'added' || change.type === 'modified') {
+          const data = change.doc.data();
+          const existingWishes = APP_STATE.couples[slug] ? APP_STATE.couples[slug].wishes : [];
+          APP_STATE.couples[slug] = createDefaultCoupleData({
+            ...data,
+            slug,
+            wishes: existingWishes
+          });
+          hasChanges = true;
+        } else if (change.type === 'removed') {
+          if (APP_STATE.couples[slug] && Object.keys(APP_STATE.couples).length > 1) {
+            delete APP_STATE.couples[slug];
+            hasChanges = true;
+          }
+        }
       });
 
       if (!hasChanges) return;
 
+      ensureValidActiveCoupleSlugs();
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(APP_STATE.couples));
       } catch (e) {}
